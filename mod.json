@@ -1,0 +1,48 @@
+{
+  "$schema": "https://tinkerglass.org/contract/mod.schema.json",
+  "schema": 3,
+  "platforms": {
+    "zv300": "1.0.900"
+  },
+  "sdk": "^1.0.0",
+  "id": "wingsofovnia_locale",
+  "name": "Locale",
+  "version": "0.1.0",
+  "summary": "The goggles' own DJI menus in languages DJI doesn't ship.",
+  "description": "Translates the text of DJI's stock menus, settings and messages on the goggles into languages the factory firmware does not offer. Text without a translation stays in the goggles' own language. The translation is applied in the running UI; nothing on the goggles' system partitions is changed.",
+  "authors": [
+    {
+      "name": "Illia Ovchynnikov",
+      "github": "https://github.com/wingsofovnia"
+    }
+  ],
+  "license": "AGPL-3.0-or-later",
+  "maturity": "alpha",
+  "default": false,
+  "capabilities": [
+    "replaces the text of DJI's menus, settings and messages inside dji_glasses with translations while the UI runs"
+  ],
+  "build": {
+    "preload": {
+      "src": [
+        "template.c"
+      ],
+      "cflags": [
+        "-U_FORTIFY_SOURCE"
+      ]
+    }
+  },
+  "config": {
+    "language": {
+      "type": "enum",
+      "label": "Language",
+      "default": "Off (stock)",
+      "options": ["Off (stock)", "Ukrainian"],
+      "help": "DJI's menus in this language, in place of Russian. Off keeps DJI's own text."
+    }
+  },
+  "links": {
+    "source": "https://github.com/wingsofovnia/tinkerglass-mod-locale",
+    "issues": "https://github.com/wingsofovnia/tinkerglass-mod-locale/issues"
+  }
+}
