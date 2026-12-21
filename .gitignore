@@ -76,3 +76,6 @@ __pycache__/
 *.o
 *.so
 *.zip
+
+### rumdl ###
+.rumdl_cache/

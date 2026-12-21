@@ -1,0 +1,15 @@
+# Markdown style, applied with `rumdl fmt .` (https://github.com/rvben/rumdl).
+
+[MD013]
+line-length = 120
+reflow = true
+# Rewrap every paragraph to the full width, not only those with a line over it.
+reflow-mode = "normalize"
+
+[per-file-ignores]
+# CLAUDE.md files start with an @import, not a heading.
+"**/CLAUDE.md" = ["MD041"]
+
+[MD060]
+enabled = true
+style = "aligned"
