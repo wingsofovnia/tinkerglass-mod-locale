@@ -100,6 +100,13 @@ All of this works on the goggles. *(live)*
 ## Open questions
 
 - Whether `DuStrings*` names stay the same across builds (only one build dumped).
-- Single-language texts: some visible text is `XStringRes` (the language names, at least), which the hook does not
-  reach. Which texts is not surveyed; a debug build that logs every text `EwLoadString` returns while browsing the menus
-  would list them. Translating them could only be keyed by address, per build.
+
+- Single-language texts: some visible text is `XStringRes`, which the hook does not reach. A survey logged every text
+  `libew_gls.so` loaded through its own `EwLoadString` while the menus were browsed: 1,066 texts, nearly all log
+  messages, object names, menu-tree IDs and enum names. *(live)* The ones that are probably visible:
+  - units in the OSD: `Mbps`, `ms`, `V`, `x`, `°`, `%`, `- m`;
+  - the language names in the picker (each in its own language, as intended);
+  - camera format and codec names (`RAW`, `JPEG`, `H.264`, `H.265`…) and `CH1`…`CH8`, `60 MHz`, `50Hz` / `60Hz`;
+  - a few words: `Screen Recording...`, `Unknown`, `MAX`, `SELinux Error`.
+
+  Translating them could only be keyed by address, per build.

@@ -64,14 +64,25 @@ The unused slots read back as English (stored 2), and are highlighted as index 2
 
 5. **Each `_ReInit`** fetches its strings again. That is EW's generated-code pattern, **unverified** class by class.
 
+Not everything follows: some page titles keep the old language until the UI restarts, e.g. Settings → Safety stays
+"Safety" after English → Deutsch. The menu definitions fetch their titles again on every pop-up
+(`UavZa5305UavMenuTree_DefineMenu`), so the stale text is in pages already built. DJI's own switch does this too; the
+mod's switch inherits it. *(live)*
+
 The language global is in the runtime's `.bss`, so `EwGetLanguage()` returns 0 until a language is set.
 
 ## Boot
 
 `gs_init_language` (in the `dji_glasses` executable) reads `us.db`, and `DeviceUserSettingsLanguageValue_Push` hands the
-value to EW. Both are **unverified** beyond their names and log strings. Then `DuLanguageLanguageData_updateIndex` maps
-`EwGetLanguage()` through T3 and stores the index at `obj+0x78` *(static)*. No code calls `updateIndex`, though: the
-index the list shows comes from the getter below. *(static)*
+value to EW (both **unverified** beyond their names and log strings). `DuOSDView_onLanguageChanged` then maps the stored
+value to an EW language with a jump table and calls `EwSetLanguage`. *(static; live: the `EwSetLanguage(4)` at start)*
+
+## Who reads the language
+
+Only seven functions call `EwGetLanguage`: `DuLanguageLanguageData`'s `OnGetIndex`, `updateIndex` (never called),
+`updateLanguage` and `saveLanguageSetting`; `DuOSDView_onLanguageChanged` (a trace after the switch) and
+`DuOSDView_onLanguageInit` (only tests for 0); and the first-boot dialog's `onStart`. No layout, format or font depends
+on the language number, so EW 1 behaves like any other language. *(static)*
 
 ## The index property
 
@@ -160,6 +171,5 @@ Verified on the goggles: chosen, power-cycled with tinkerglass starting at boot,
 
 ## Open questions
 
-- Code that switches on the language number (not surveyed).
 - The first-boot language dialog still lists only DJI's languages. Likely moot: it appears after setup or a factory
   reset, when tinkerglass is not running yet (a reset wipes `/data/tinkerglass`; **unverified**).

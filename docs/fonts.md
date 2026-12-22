@@ -67,5 +67,4 @@ Rejected: drawing only the missing letters in the added language. Two typefaces 
 
 ## Open questions
 
-- Text that no longer fits with Open Sans's widths and longer translations (only 7 strings tried).
 - Which faces all menus use.

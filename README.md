@@ -11,7 +11,9 @@ progress).
 
 The mod has no settings. It adds every language it ships to DJI's own language picker, next to DJI's eleven: pick one in
 **Settings → About → Language**, and the menus switch to it. The goggles come back in it after a restart. To go back,
-pick one of DJI's languages.
+pick one of DJI's languages. A few page titles keep the previous language until the goggles restart: DJI's menus do the
+same when switching between DJI's own languages. Units and a few words outside DJI's translatable texts
+(`Screen Recording...`, `Unknown`) stay in English ([ew-strings.md](docs/ew-strings.md#open-questions)).
 
 Translations can be incomplete or wrong: for safety messages, check DJI's English text and documentation.
 
@@ -36,21 +38,6 @@ pnpm tg mod apply --bundle=out/tinkerglass-<version>-zv300.zip out/tinkerglass-m
 For the Goggles 3 the archives have no `-zv300` suffix and `--platform` is left out. `mod apply` shows the plan and asks
 before installing. Follow the mod's log with `pnpm tg logs -f --mod=wingsofovnia_locale`.
 
-## Future work
-
-- **Goggles 3:** dump its strings, confirm the names match the N3's, and add it to `platforms`
-  ([ew-strings.md](docs/ew-strings.md#open-questions)).
-- **Single-language texts:** find which visible texts bypass the translation hook
-  ([ew-strings.md](docs/ew-strings.md#open-questions)).
-- **Fit:** check for text that no longer fits with longer translations and Open Sans
-  ([fonts.md](docs/fonts.md#open-questions)).
-- **Language number:** survey code that branches on it ([language-system.md](docs/language-system.md#open-questions)).
-- **First-boot dialog:** add the languages there too, if it can ever run with tinkerglass
-  ([language-system.md](docs/language-system.md#open-questions)).
-- **SELinux enforcing:** confirm the patching works there ([patching.md](docs/patching.md#writing)).
-- **Partial patches:** undo the patches already made when a later one fails.
-- **Translators without the NDK:** ship a prebuilt dumper with `tools/ew-dump`.
-
 ## Repository
 
 | Folder                                    | What                                                  |
@@ -62,6 +49,16 @@ before installing. Follow the mod's log with `pnpm tg logs -f --mod=wingsofovnia
 
 Releases are built by CI from a `v<version>` tag. Their Corresponding Source (AGPL §6) is this repository plus
 tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+## Future work
+
+- **Goggles 3:** dump its strings, confirm the names match the N3's, and add it to `platforms`
+  ([ew-strings.md](docs/ew-strings.md#open-questions)).
+- **First-boot dialog:** add the languages there too, if it can ever run with tinkerglass
+  ([language-system.md](docs/language-system.md#open-questions)).
+- **Stale titles after a switch:** rebuild the pages DJI keeps, or restart the UI after a pick
+  ([language-system.md](docs/language-system.md#switching-static)).
+- **Translators without the NDK:** ship a prebuilt dumper with `tools/ew-dump`.
 
 ## License
 
