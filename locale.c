@@ -225,14 +225,15 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
              got_poke(vmt_name, display_name, (void *)hook_display_name) &&
              got_poke(vmt_size, size, (void *)hook_size) &&
              got_patch("libew_gls.so", direct_size) == size_found;
-    if (!ok) { /* undo in reverse, Size first */
-        got_restore("libew_gls.so", direct_size);
-        got_poke(vmt_size, (void *)hook_size, size);
-        got_poke(vmt_name, (void *)hook_display_name, display_name);
-        got_restore("libew_gls.so", direct_name);
-        got_restore("libew_gls.so", slots);
-        got_restore("libewrte", font_slots());
-        TG_LOG(H, TG_ERROR, "not installed: a write failed; the slots written were put back");
+    if (!ok) { /* undo in reverse: DisplayNameForIndex only once no Size slot adds rows */
+        int size_back = got_restore("libew_gls.so", direct_size) == size_found &&
+                        (*vmt_size == size || got_poke(vmt_size, (void *)hook_size, size));
+        int back = size_back && (*vmt_name == display_name || got_poke(vmt_name, (void *)hook_display_name, display_name)) &&
+                   got_restore("libew_gls.so", direct_name) == name_found;
+        back = got_restore("libew_gls.so", slots) == 4 && back;
+        back = got_restore("libewrte", font_slots()) == 4 && back;
+        TG_LOG(H, TG_ERROR, "not installed: a write failed; %s", back ? "the slots written were put back" :
+               size_back ? "some slots could not be put back" : "the row count could not be put back");
         return 0;
     }
     TG_LOG(H, TG_INFO, "ready: %d language(s), chosen: %s, direct picker calls: %d/2", g_nlang,

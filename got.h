@@ -81,9 +81,10 @@ static inline void got_visit(uintptr_t base, const ElfW(Sym) *symtab, const char
         if (strcmp(s, sl->sym)) continue; /* every slot of the symbol */
         void **slot = (void **)(base + r_offset);
         sl->found++;
+        /* a slot already holding the target counts: a relocation table may list it twice */
         if (mode == GOT_CHECK) sl->done += *slot == sl->expect && got_in_relro(slot); /* what got_poke needs */
-        else if (mode == GOT_PATCH) sl->done += got_poke(slot, sl->expect, sl->hook);
-        else sl->done += got_poke(slot, sl->hook, sl->expect);
+        else if (mode == GOT_PATCH) sl->done += *slot == sl->hook || got_poke(slot, sl->expect, sl->hook);
+        else sl->done += *slot == sl->expect || got_poke(slot, sl->hook, sl->expect);
         return;
     }
 }
@@ -182,8 +183,8 @@ static inline int got_check(const char *lib, got_slot *slots) { return got_run(l
 /* Symbols whose every slot was patched. */
 static inline int got_patch(const char *lib, got_slot *slots) { return got_run(lib, slots, GOT_PATCH); }
 
-/* Puts expect back in every slot that holds the hook. */
-static inline void got_restore(const char *lib, got_slot *slots) { got_run(lib, slots, GOT_RESTORE); }
+/* Puts expect back in every slot that holds the hook. Symbols whose every slot holds expect again. */
+static inline int got_restore(const char *lib, got_slot *slots) { return got_run(lib, slots, GOT_RESTORE); }
 
 /* Symbols with at least one slot, after a check, patch or restore. */
 static inline int got_found(const got_slot *slots) {
