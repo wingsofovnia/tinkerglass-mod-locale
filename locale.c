@@ -1,0 +1,192 @@
+/*
+ * locale — DJI's stock UI (dji_glasses) in a language DJI does not ship.
+ *
+ * The added language runs in Embedded Wizard language 1, which DJI does not use
+ * (docs/README.md):
+ *   - text: EwGetVariantOfString (libew_gls.so PLT) answers from the chosen lang/<code>.tsv
+ *     (lang.c) while EW 1 is on; the rest fall through to the runtime, which shows their default
+ *     (English) entry. All added languages share EW 1;
+ *   - letters: from the mod's TrueType font (font.c), as DJI's fonts lack some;
+ *   - language list: a row per added language after DJI's 11 (the selector's vtable Size and
+ *     DisplayNameForIndex), and the list's index property (OnGetIndex / OnSetIndex, GLOB_DAT
+ *     slots) maps EW 1 to the chosen row and the rows to EW 1;
+ *   - persistence: DJI cannot store EW 1, so the chosen code is a file in the mod's data folder, and
+ *     EwSetLanguage (PLT) turns DJI's language into EW 1 at start while it is set.
+ * Picking a DJI language removes the file and gives DJI back its normal path. DJI's stored
+ * language (us.db) is not changed by picking the added one.
+ */
+#include <fcntl.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+
+#include "tg.h"
+#include "tg_sym.h"
+#include "got.h"
+#include "font.h"
+#include "lang.h"
+
+TG_MOD("wingsofovnia_locale");
+
+#define ADDED_EW_LANG 1
+#define FIRST_ROW 11          /* the first row after DJI's 11 */
+#define INDEX_OFFSET 0x78     /* DuLanguageLanguageData: the selected row */
+#define VMT_SIZE 0x58         /* __vmt_DuLanguageLanguageSelectorDataSource slots */
+#define VMT_DISPLAY_NAME 0x60
+#define CHOICE_FILE "language"
+
+static const tg_host *H;
+static lang g_lang[LANG_MAX];
+static int g_nlang;
+static int g_cur = -1;        /* the chosen added language, -1: a DJI language */
+static char g_choice[300];    /* <data>/language: the chosen code */
+
+static int (*ew_get_language)(void);
+static void *(*ew_new_string_utf8)(const unsigned char *utf8, int bytes);
+static void (*real_set_language)(int lang);
+static void *(*real_get_variant)(const void *variant);
+static int (*real_get_index)(void *self);
+static void (*real_set_index)(void *self, int index);
+static int (*real_size)(void *self);
+static void *(*real_display_name)(void *self, int index);
+
+static void *new_string(const char *s) { return ew_new_string_utf8((const unsigned char *)s, (int)strlen(s)); }
+
+static void choose(int k) {
+    if (g_cur == k) return;
+    g_cur = k;
+    if (!*g_choice) return;
+    if (k >= 0) {
+        int fd = open(g_choice, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        size_t len = strlen(g_lang[k].code);
+        if (fd < 0 || write(fd, g_lang[k].code, len) != (ssize_t)len) TG_LOG(H, TG_WARN, "cannot write %s; the choice lasts until restart", g_choice);
+        if (fd >= 0) close(fd);
+    } else if (unlink(g_choice) && access(g_choice, F_OK) == 0) {
+        TG_LOG(H, TG_WARN, "cannot remove %s", g_choice);
+    }
+}
+
+static int read_choice(void) {
+    char code[sizeof g_lang[0].code] = "";
+    int fd = *g_choice ? open(g_choice, O_RDONLY) : -1;
+    if (fd < 0) return -1;
+    ssize_t n = read(fd, code, sizeof code - 1);
+    close(fd);
+    if (n <= 0) return -1;
+    code[n] = '\0';
+    code[strcspn(code, "\r\n")] = '\0';
+    for (int k = 0; k < g_nlang; k++)
+        if (!strcmp(g_lang[k].code, code)) return k;
+    return -1;
+}
+
+static void hook_set_language(int lang) {
+    TG_LOG(H, TG_INFO, "EwSetLanguage(%d)%s%s", lang, g_cur >= 0 ? " -> " : "", g_cur >= 0 ? g_lang[g_cur].code : "");
+    real_set_language(g_cur >= 0 ? ADDED_EW_LANG : lang);
+}
+
+static void *hook_get_variant(const void *variant) {
+    if (g_cur >= 0 && ew_get_language() == ADDED_EW_LANG) {
+        const char *text = lang_find(&g_lang[g_cur], variant);
+        if (text) return new_string(text);
+    }
+    return real_get_variant(variant);
+}
+
+static int hook_get_index(void *self) {
+    if (g_cur < 0 || ew_get_language() != ADDED_EW_LANG) return real_get_index(self);
+    *(int *)((char *)self + INDEX_OFFSET) = FIRST_ROW + g_cur;
+    return FIRST_ROW + g_cur;
+}
+
+static void hook_set_index(void *self, int index) {
+    int *cur = (int *)((char *)self + INDEX_OFFSET);
+    int k = index - FIRST_ROW;
+    if (k >= 0 && k < g_nlang) {
+        TG_LOG(H, TG_INFO, "picked %s", g_lang[k].code);
+        int hop = g_cur >= 0 && g_cur != k && ew_get_language() == ADDED_EW_LANG;
+        *cur = index;
+        choose(k);
+        /* DJI's path would save it as English. EW ignores setting the current language, so a
+         * switch between two added languages goes through EW 2 (unused) to redraw. */
+        if (hop) real_set_language(2);
+        real_set_language(ADDED_EW_LANG);
+        return;
+    }
+    if (g_cur >= 0) {
+        TG_LOG(H, TG_INFO, "picked DJI's row %d", index);
+        choose(-1);
+        *cur = -1; /* the original skips an index equal to the stored one */
+    }
+    real_set_index(self, index);
+}
+
+static int hook_size(void *self) { return real_size(self) + g_nlang; }
+
+static void *hook_display_name(void *self, int index) {
+    int k = index - FIRST_ROW;
+    if (k >= 0 && k < g_nlang) return new_string(g_lang[k].name);
+    return real_display_name(self, index);
+}
+
+__attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
+    H = host;
+    ew_get_language = (int (*)(void))tg_sym_lookup("EwGetLanguage", NULL, 0);
+    ew_new_string_utf8 = (void *(*)(const unsigned char *, int))tg_sym_lookup("EwNewStringUtf8", NULL, 0);
+    void *set_language = tg_sym_lookup("EwSetLanguage", NULL, 0);
+    void *get_variant = tg_sym_lookup("EwGetVariantOfString", NULL, 0);
+    void *get_index = tg_sym_lookup("DuLanguageLanguageData_OnGetIndex", NULL, 0);
+    void *set_index = tg_sym_lookup("DuLanguageLanguageData_OnSetIndex", NULL, 0);
+    void *size = tg_sym_lookup("DuLanguageLanguageSelectorDataSource_Size", NULL, 0);
+    void *display_name = tg_sym_lookup("DuLanguageLanguageSelectorDataSource_DisplayNameForIndex", NULL, 0);
+    char *vmt = tg_sym_lookup("__vmt_DuLanguageLanguageSelectorDataSource", NULL, 0);
+    if (!ew_get_language || !ew_new_string_utf8 || !set_language || !get_variant || !get_index || !set_index ||
+        !size || !display_name || !vmt) {
+        TG_LOG(H, TG_ERROR, "a stock UI symbol is missing; not installed");
+        return 0;
+    }
+
+    char dir[256], path[300];
+    if (H->path(TG_PATH_KIND_FILES, NULL, dir, sizeof dir) > 0) {
+        snprintf(path, sizeof path, "%s/assets", dir);
+        g_nlang = lang_load_all(H, path, g_lang, LANG_MAX);
+    }
+    if (!g_nlang) {
+        TG_LOG(H, TG_ERROR, "no language files; not installed");
+        return 0;
+    }
+    if (H->path(TG_PATH_KIND_DATA, NULL, dir, sizeof dir) > 0) {
+        snprintf(g_choice, sizeof g_choice, "%s/" CHOICE_FILE, dir);
+        g_cur = read_choice();
+    } else {
+        TG_LOG(H, TG_WARN, "no data folder; the choice lasts until restart");
+    }
+
+    /* fonts before text: EW 1 is never set without them */
+    if (font_init(H, ew_get_language, ADDED_EW_LANG) != 0) {
+        TG_LOG(H, TG_ERROR, "no font; not installed");
+        return 0;
+    }
+
+    /* the string hook first, so no EW 1 fetch can miss it; the language switch last */
+    got_slot slots[] = {
+        { "EwGetVariantOfString", (void *)hook_get_variant, (void **)&real_get_variant, get_variant, 0 },
+        { "DuLanguageLanguageData_OnGetIndex", (void *)hook_get_index, (void **)&real_get_index, get_index, 0 },
+        { "DuLanguageLanguageData_OnSetIndex", (void *)hook_set_index, (void **)&real_set_index, set_index, 0 },
+        { "EwSetLanguage", (void *)hook_set_language, (void **)&real_set_language, set_language, 0 },
+        { NULL, NULL, NULL, NULL, 0 },
+    };
+    real_set_language = set_language; /* hook_set_index calls it even if its slot is not patched */
+    real_size = size;
+    real_display_name = display_name;
+    int n = got_patch("libew_gls.so", slots);
+    int vmt_ok = got_poke((void **)(vmt + VMT_DISPLAY_NAME), display_name, (void *)hook_display_name) &&
+                 got_poke((void **)(vmt + VMT_SIZE), size, (void *)hook_size);
+    if (n != 4 || !vmt_ok) {
+        /* shortcut: a partial patch is logged, not undone (PoC) */
+        TG_LOG(H, TG_ERROR, "partly installed: %d/4 GOT slots, vtable %s", n, vmt_ok ? "ok" : "not patched");
+        return 0;
+    }
+    TG_LOG(H, TG_INFO, "ready: %d language(s), chosen: %s", g_nlang, g_cur >= 0 ? g_lang[g_cur].code : "DJI's");
+    return 0;
+}
