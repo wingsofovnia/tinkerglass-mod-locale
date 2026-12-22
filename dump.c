@@ -152,6 +152,13 @@ static void run(void *arg) {
         fputc('\n', f);
         ok++;
     }
+    if (!ok) { /* keep the last good strings.tsv */
+        fclose(f);
+        unlink(tmp);
+        TG_LOG(H, TG_ERROR, "dump: none of %d strings could be read", g_n);
+        result("No UI strings could be read.", 0, 0);
+        return;
+    }
     if (fclose(f) || rename(tmp, out)) {
         TG_LOG(H, TG_ERROR, "dump: cannot write %s", out);
         result("Cannot write strings.tsv.", 0, 0);
