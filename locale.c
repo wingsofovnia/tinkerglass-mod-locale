@@ -42,6 +42,7 @@ static lang g_lang[LANG_MAX];
 static int g_nlang;
 static int g_cur = -1;        /* the chosen added language, -1: a DJI language */
 static char g_choice[300];    /* <data>/language: the chosen code */
+static int g_saved;           /* the file matches g_cur */
 
 static int (*ew_get_language)(void);
 static void *(*ew_new_string_utf8)(const unsigned char *utf8, int bytes);
@@ -56,7 +57,9 @@ static void *new_string(const char *s) { return ew_new_string_utf8((const unsign
 
 /* Written whole (a synced temporary file renamed over it), so a power cut leaves the old or the new choice. */
 static void choose(int k) {
+    if (k == g_cur && g_saved) return;
     g_cur = k;
+    g_saved = 0;
     if (!*g_choice) return;
     if (k >= 0) {
         char tmp[sizeof g_choice + 4];
@@ -68,9 +71,13 @@ static void choose(int k) {
         if (!ok || rename(tmp, g_choice)) {
             unlink(tmp);
             TG_LOG(H, TG_WARN, "cannot write %s; the choice lasts until restart", g_choice);
+        } else {
+            g_saved = 1;
         }
     } else if (unlink(g_choice) && access(g_choice, F_OK) == 0) {
         TG_LOG(H, TG_WARN, "cannot remove %s", g_choice);
+    } else {
+        g_saved = 1;
     }
 }
 
@@ -124,9 +131,9 @@ static void hook_set_index(void *self, int index) {
     }
     if (g_cur >= 0) {
         TG_LOG(H, TG_INFO, "picked DJI's row %d", index);
-        choose(-1);
         *cur = -1; /* the original skips an index equal to the stored one */
     }
+    choose(-1); /* also removes a choice naming a language that is not loaded */
     real_set_index(self, index);
 }
 
@@ -172,6 +179,7 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
     if (H->path(TG_PATH_KIND_DATA, NULL, dir, sizeof dir) > 0) {
         snprintf(g_choice, sizeof g_choice, "%s/" CHOICE_FILE, dir);
         g_cur = read_choice();
+        g_saved = g_cur >= 0; /* a file naming no loaded language goes at the next DJI pick */
     } else {
         TG_LOG(H, TG_WARN, "no data folder; the choice lasts until restart");
     }
