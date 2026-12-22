@@ -5,8 +5,7 @@
 </p>
 
 A [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod that adds languages DJI does not ship to the menus
-of the DJI Goggles N3 and Goggles 3. DJI's own languages are not changed, and no DJI or system file is: the mod works in
-the running UI's memory.
+of the DJI Goggles N3 and Goggles 3.
 
 **Status:** alpha, not released yet; tested on the Goggles N3, firmware 01.00.0900, only.
 
@@ -14,10 +13,11 @@ the running UI's memory.
 
 The languages the mod adds to the goggles:
 
-- Українська (Ukrainian) ![i18n: Refined](https://img.shields.io/badge/i18n-Refined-yellow)
-- Polski (Polish) ![i18n: Draft](https://img.shields.io/badge/i18n-Draft-lightgrey)
+- 🇺🇦 Українська (Ukrainian)
+- 🇵🇱 Polski (Polish)
 
-To add one, see [lang/README.md](lang/README.md#adding-a-language).
+**Your language 💬 is not here?** You can add it, no coding needed: export the UI texts from your goggles, translate them,
+and open a pull request. [How to add a language →](lang/README.md#adding-a-language)
 
 ## Use
 
@@ -38,27 +38,20 @@ Install it from the tinkerglass web app's mod list. Until tinkerglass attests a 
 ### From source
 
 Mods are built with the [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) CLI in a tinkerglass checkout,
-which packs this repo wherever it is. In the tinkerglass checkout, for the N3 (`zv300`):
+which packs this repo wherever it is. In the tinkerglass checkout, for the Goggles 3:
 
 ```sh
-tg dev pack --dir=<this repo>                       # out/tinkerglass-mod-zv300.zip
-tg dev build --core-only --platform=zv300           # out/tinkerglass-<version>-zv300.zip
-tg mod apply --bundle=out/tinkerglass-<version>-zv300.zip out/tinkerglass-mod-zv300.zip --allow-untrusted
+tg dev pack --dir=<this repo>   # out/tinkerglass-mod.zip
+tg dev build --core-only        # out/tinkerglass-<version>.zip
+tg mod apply --allow-untrusted \
+  --bundle=out/tinkerglass-<version>.zip \
+  out/tinkerglass-mod.zip
 ```
 
-For the Goggles 3 the archives have no `-zv300` suffix and `--platform` is left out. `mod apply` shows the plan and asks
-before installing. Follow the mod's log with `tg logs -f --mod=wingsofovnia_locale`.
+For the N3, add `--platform=zv300` to `pack` and `build`; the archives then end in `-zv300.zip`. `mod apply` shows the
+plan and asks before installing. Follow the mod's log with `tg logs -f --mod=wingsofovnia_locale`.
 
-## Repository
-
-| Folder                                    | What                                                  |
-| ----------------------------------------- | ----------------------------------------------------- |
-| [lang/](lang/README.md)                   | the translations, and how to add a language           |
-| [fonts/](fonts/README.md)                 | the font added languages are drawn with               |
-| [docs/](docs/README.md)                   | how DJI's UI handles languages, and how the mod works |
-
-Releases are built by CI from a `v<version>` tag. Their Corresponding Source (AGPL §6) is this repository plus
-tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows/ci.yml).
+How the mod works, and how DJI's UI handles languages: [docs/](docs/README.md).
 
 ## Future work
 
@@ -72,7 +65,8 @@ tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows
 ## License
 
 AGPL-3.0-or-later ([LICENSE](LICENSE), [NOTICE](NOTICE)); third-party code and fonts in
-[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
+[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES). Releases are built by CI from a `v<version>` tag; their Corresponding Source
+(AGPL §6) is this repository plus tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## Disclaimer
 
