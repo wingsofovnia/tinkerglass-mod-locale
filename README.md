@@ -1,5 +1,9 @@
 # Locale, a tinkerglass mod
 
+<p align="center">
+  <img src="images/screenshot-custom-languages-native-picker.webp" alt="Custom system languages in the native language picker" width="600">
+</p>
+
 A [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod that adds languages DJI does not ship to the menus
 of the DJI Goggles N3 and Goggles 3. DJI's own languages are not changed, and no DJI or system file is: the mod works in
 the running UI's memory.

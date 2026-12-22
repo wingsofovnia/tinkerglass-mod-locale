@@ -27,6 +27,7 @@
     "remembers the picked language across restarts, in its data folder",
     "for translators, its page can export the English menu texts to its data folder"
   ],
+  "images": ["images/screenshot-custom-languages-native-picker.webp"],
   "build": {
     "preload": {
       "src": [
