@@ -1,0 +1,39 @@
+# Patching the stock UI
+
+How the mod changes the running UI: every patch is a pointer swapped in memory, found by name, checked first. No file on
+the goggles is modified.
+
+## What is patched
+
+| Library        | Slot                                                                                 | Kind   | Why                                                               |
+| -------------- | ------------------------------------------------------------------------------------ | ------ | ----------------------------------------------------------------- |
+| `libew_gls.so` | `EwGetVariantOfString`                                                               | PLT    | [the text](ew-strings.md#answering-strings-for-an-added-language) |
+| `libew_gls.so` | `EwSetLanguage`                                                                      | PLT    | [the choice at start](language-system.md#remembering-the-choice)  |
+| `libew_gls.so` | `DuLanguageLanguageData_OnGetIndex` / `_OnSetIndex`                                  | GOT    | [the rows](language-system.md#a-row-per-added-language)           |
+| `libew_gls.so` | `DuLanguageLanguageSelectorDataSource` `Size`, `DisplayNameForIndex`                 | vtable | [the rows](language-system.md#a-row-per-added-language)           |
+| `libewrte`     | `EwFntIsGlyphAvailable`, `EwFntGetGlyphMetrics`, `EwFntLoadGlyph`, `EwFntGetKerning` | PLT    | [the letters](fonts.md#drawing-other-letters)                     |
+
+A slot that does not hold the expected function (another mod's wrapper, other firmware) is left alone, and the mod logs
+it.
+
+## Finding slots
+
+- **GOT slots** (`got.h`): walk the library's dynamic section from `dl_iterate_phdr`, and match the symbol of each
+  `R_AARCH64_JUMP_SLOT` (PLT calls, `DT_JMPREL`) and `R_AARCH64_GLOB_DAT` (function addresses loaded from the GOT).
+  `libew_gls.so` keeps its `GLOB_DAT`s in Android's packed `DT_ANDROID_RELA` ("APS2"), not `DT_RELA`. After
+  tinkerglass's `device/core/display/doubletap.h`.
+- **Vtable slots:** `__vmt_<Class>` + offset, with `__vmt_*` found by `dlsym`.
+
+## Writing
+
+The GOT and the vtables are read-only after load (`BIND_NOW`, `PT_GNU_RELRO`): `mprotect` the page
+`PROT_READ | PROT_WRITE`, store, protect it again. No `PROT_EXEC`, so no SELinux `execmod`. Under SELinux enforcing it
+is **unverified**.
+
+## Timing in tinkerglass
+
+- `libew_gls.so` is `DT_NEEDED` by `dji_glasses`, and `libewrte` by `libew_gls.so`, so both are loaded before any
+  preload constructor, and `dlsym(RTLD_DEFAULT, …)` finds their symbols.
+- tinkerglass calls `tg_mod_init` from its loader's constructor, in the UI process only, before EW starts: no string
+  fetch or language switch escapes the hooks.
+- `EwGetLanguage()` is 0 at that point, so the hooks test it on every call.
