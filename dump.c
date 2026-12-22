@@ -55,7 +55,8 @@ static int collect(struct dl_phdr_info *info, size_t size, void *data) {
     (void)size;
     (void)data;
     const char *path = info->dlpi_name, *base = path ? strrchr(path, '/') : NULL;
-    if (!base || strcmp(base + 1, "libew_gls.so")) return 0;
+    base = base ? base + 1 : path;
+    if (!base || strcmp(base, "libew_gls.so")) return 0;
     uintptr_t b = (uintptr_t)info->dlpi_addr;
     const ElfW(Dyn) *dyn = NULL;
     for (int i = 0; i < info->dlpi_phnum; i++)
@@ -123,6 +124,11 @@ static void run(void *arg) {
     snprintf(tmp, sizeof tmp, "%s/" OUTPUT ".tmp", g_dir);
     snprintf(out, sizeof out, "%s/" OUTPUT, g_dir);
     if (!g_n) dl_iterate_phdr(collect, NULL);
+    if (!g_n) { /* keep the last good strings.tsv */
+        TG_LOG(H, TG_ERROR, "dump: no UI strings found in libew_gls.so");
+        result("No UI strings found.", 0, 0);
+        return;
+    }
     FILE *f = fopen(tmp, "w");
     if (!f) {
         TG_LOG(H, TG_ERROR, "dump: cannot write %s", tmp);
