@@ -4,10 +4,8 @@
   <img src="images/screenshot-custom-languages-native-picker.webp" alt="Custom system languages in the native language picker" width="600">
 </p>
 
-A [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod that adds languages DJI does not ship to the menus
-of the DJI Goggles N3 and Goggles 3.
-
-**Status:** alpha, not released yet; tested on the Goggles N3, firmware 01.00.0900, only.
+Your DJI Goggles 3 or N3, in your language. This [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod
+translates the goggles' own menus into languages DJI never shipped.
 
 ## Languages
 
@@ -16,8 +14,8 @@ The languages the mod adds to the goggles:
 - 🇺🇦 Українська (Ukrainian)
 - 🇵🇱 Polski (Polish)
 
-**Your language 💬 is not here?** You can add it, no coding needed: export the UI texts from your goggles, translate them,
-and open a pull request. [How to add a language →](lang/README.md#adding-a-language)
+**Your language 💬 is not here?** You can add it, no coding needed: export the UI texts from your goggles, translate
+them, and open a pull request. [How to add a language →](lang/README.md#adding-a-language)
 
 ## Use
 
@@ -32,8 +30,11 @@ Translations can be incomplete or wrong: for safety messages, check DJI's Englis
 
 ### From a release
 
-Install it from the tinkerglass web app's mod list. Until tinkerglass attests a release, turn on
-**Developer mode → Show and install untrusted mods** to see it.
+In the tinkerglass web app, turn on **Developer mode → Show and install untrusted mods**, then add this repository by
+its URL, `https://github.com/wingsofovnia/tinkerglass-mod-locale`. The app picks the latest release for your goggles.
+
+Untrusted only means no tinkerglass maintainer has vouched for a release yet. Once one does, the mod shows in the mod
+list without the setting.
 
 ### From source
 
@@ -53,20 +54,12 @@ plan and asks before installing. Follow the mod's log with `tg logs -f --mod=win
 
 How the mod works, and how DJI's UI handles languages: [docs/](docs/README.md).
 
-## Future work
-
-- **Goggles 3:** its strings match the N3's ([ew-strings.md](docs/ew-strings.md#across-builds)); confirm the language
-  picker works on one.
-- **First-boot dialog:** add the languages there too, if it can ever run with tinkerglass
-  ([language-system.md](docs/language-system.md#open-questions)).
-- **Stale titles after a switch:** rebuild the pages DJI keeps, or restart the UI after a pick
-  ([language-system.md](docs/language-system.md#switching-static)).
-
 ## License
 
 AGPL-3.0-or-later ([LICENSE](LICENSE), [NOTICE](NOTICE)); third-party code and fonts in
 [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES). Releases are built by CI from a `v<version>` tag; their Corresponding Source
-(AGPL §6) is this repository plus tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows/ci.yml).
+(AGPL §6) is this repository plus tinkerglass at the commit pinned in
+[.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## Disclaimer
 
