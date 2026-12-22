@@ -2,6 +2,7 @@
   "$schema": "https://tinkerglass.org/contract/mod.schema.json",
   "schema": 3,
   "platforms": {
+    "zv902": "1.0.1600",
     "zv300": "1.0.900"
   },
   "sdk": "^1.0.0",

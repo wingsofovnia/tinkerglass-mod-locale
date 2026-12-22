@@ -13,9 +13,9 @@ starting with `_` carry metadata (`_name`, the language's own name in the list),
 The repository holds only translations, none of DJI's own texts. You take the English texts to translate from your own
 goggles, with the mod installed:
 
-1. In the tinkerglass console (main menu → tinkerglass on the N3), open the mod's page and press
-   **Export for translation**, or run `tg dev open wingsofovnia_locale.0`. It writes every UI string in English to the
-   mod's data folder, whatever language the goggles are in.
+1. In the tinkerglass console (main menu → tinkerglass), open the mod's page and press **Export for translation**, or
+   run `tg dev open wingsofovnia_locale.0`. It writes every UI string in English to the mod's data folder, whatever
+   language the goggles are in.
 
 2. Pull the file:
 
