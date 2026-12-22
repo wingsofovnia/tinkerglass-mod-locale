@@ -17,11 +17,10 @@ To add one, see [lang/README.md](lang/README.md#adding-a-language).
 
 ## Use
 
-The mod has no settings. It adds every language it ships to DJI's own language picker, next to DJI's eleven: pick one in
-**Settings → About → Language**, and the menus switch to it. The goggles come back in it after a restart. To go back,
-pick one of DJI's languages. A few page titles keep the previous language until the goggles restart: DJI's menus do the
-same when switching between DJI's own languages. Units and a few words outside DJI's translatable texts
-(`Screen Recording...`, `Unknown`) stay in English ([ew-strings.md](docs/ew-strings.md#open-questions)).
+The languages appear in the native system language picker, **Settings → About → Language**, next to the languages DJI
+ships.
+
+Units and a few words DJI never made translatable stay in English.
 
 Translations can be incomplete or wrong: for safety messages, check DJI's English text and documentation.
 
