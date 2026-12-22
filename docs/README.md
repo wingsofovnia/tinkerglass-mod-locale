@@ -12,8 +12,8 @@ Strings without a translation stay in English. DJI's own languages are not chang
 
 The stock UI is an [Embedded Wizard](embedded-wizard.md) application. The mod changes it only in memory, in the running
 UI, by swapping pointers at start ([patching.md](patching.md)); no DJI or system file is modified. It works on the
-reference build *(live)*; the Goggles 3 is checked statically only
-([reference-builds.md](reference-builds.md#dji-goggles-3-zv902-firmware-01001600)).
+reference build *(live)*. On the Goggles 3 the strings were read live and the 01.00.1400 binaries checked; the picker is
+not tried there yet ([reference-builds.md](reference-builds.md#dji-goggles-3-zv902-firmware-01001600)).
 
 1. **Text.** DJI's UI keeps one entry per language in each translatable string, and three EW language numbers are
    unused. The mod switches the UI to unused EW 1 and answers every string from a language file; strings the file lacks

@@ -147,12 +147,9 @@ The language global is at 0x4d4cc (`.bss`, reached through the GOT at 0x4bac8). 
     (below); the mod takes them over anyway.
   - `libewrte_gfx_soft.11.00.so` is unchanged since 01.00.1400 and a different build from the N3's: the `EwFnt*`
     functions differ in size, and the runtime still calls them through its own PLT.
-- Other mods that run on this firmware rely on the same layouts as this mod *(unverified here)*:
-  [analog](https://github.com/tinkerglass-org/tinkerglass-mod-analog) patches a picker data source's vtable at +0x58
-  (`Size`) and +0x60, and takes over a property setter's GOT slot;
-  [aircraft-list](https://github.com/tinkerglass-org/tinkerglass-mod-aircraft-list) wraps a data source's `At` by symbol
-  and finds its fields at the N3's offsets; [osd-fonts](https://github.com/tinkerglass-org/tinkerglass-mod-osd-fonts)
-  reads the font resource (`dtnf` at `+0`, name at `+0x40`) and writes the glyph destination as `fonts.md` describes.
+- [osd-fonts](https://github.com/tinkerglass-org/tinkerglass-mod-osd-fonts), which runs on this firmware, reads the font
+  resource (`dtnf` at `+0`, name at `+0x40`) and writes the glyph destination as `fonts.md` describes
+  *(unverified here)*.
 - A tinkerglass issue reports stored 2 = English and 8 = Portuguese in `/data/us.db` on this firmware, as on the N3.
 
 ## DJI Goggles 3 (`zv902`), firmware 01.00.1400
