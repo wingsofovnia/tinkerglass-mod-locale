@@ -6,23 +6,22 @@
 - **EW language ID:** what `EwSetLanguage` / `EwGetLanguage` take and `XVariantOfString.LangId` holds, 0–13.
 - **Stored value:** what is saved.
 
-| UI index |   EW | Stored | Language  |
-| -------: | ---: | -----: | --------- |
-|        0 |   12 |     10 | 简体中文  |
-|        1 |   13 |     11 | 繁體中文  |
-|        2 |    4 |      2 | English   |
-|        3 |    3 |      1 | 日本語    |
-|        4 |    5 |      3 | 한국어    |
-|        5 |    8 |      6 | Français  |
-|        6 |    9 |      7 | Deutsch   |
-|        7 |    6 |      4 | Italiano  |
-|        8 |    7 |      5 | Español   |
-|        9 |   10 |      8 | Português |
-|       10 |   11 |      9 | Русский   |
+| UI index |   EW | Stored | Language            |
+| -------: | ---: | -----: | ------------------- |
+|        0 |   12 |     10 | 简体中文            |
+|        1 |   13 |     11 | 繁體中文            |
+|        2 |    4 |      2 | English             |
+|        3 |    3 |      1 | Deutsch             |
+|        4 |    5 |      3 | Español             |
+|        5 |    8 |      6 | 日本語              |
+|        6 |    9 |      7 | 한국어              |
+|        7 |    6 |      4 | Français            |
+|        8 |    7 |      5 | Italiano            |
+|        9 |   10 |      8 | Português do Brasil |
+|       10 |   11 |      9 | русский             |
 
-- The numbers are *static*: all three tables below were read.
-- English (EW 4, stored 2) is *live*; stored 8 = Portuguese was reported on a Goggles 3. The other names are
-  **unverified**: the picker shows Français directly above Italiano *(live)*, so rows 5–8 may be in another order.
+- The numbers are *static*: all three tables below were read. The names are the picker's rows, top to bottom *(live)*;
+  stored 8 = Portuguese was also reported on a Goggles 3.
 - EW 0, 1 and 2 are unused.
 
 Three tables in `libew_gls.so` `.rodata` map between the numbers *(static)*:
