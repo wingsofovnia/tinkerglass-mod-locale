@@ -50,6 +50,9 @@ DuStringschecklist_imu_joystick_illegal_accelerometer_noisy	Перезапуст
 DuStringschecklist_imu_joystick_posture_quaternion_abnormality	Перезапустіть контролер руху
 DuStringschecklist_remote_control_navigation_system_abnormal	Пристрій DJI відключено. Перевірте й перезапустіть контролер руху
 DuStringschecklist_remote_control_throttle_abnormal	Збій вводу стика газу апаратури. Відпустіть стик газу. Якщо проблема не зникає, відкалібруйте апаратуру
+DuStringsfly_uk_daylight_only_flight_dialog_confirm_btn	OK
+DuStringsfly_uk_daylight_only_flight_dialog_content	На дроні немає світлодіодного індикатора стану. Щоб дотримуватися правил і забезпечити безпеку польоту, не літайте вночі
+DuStringsfly_uk_daylight_only_flight_dialog_title	Не літайте вночі
 DuStringsfpv_about_dynamic_dialog_cancel_btn	Скасувати
 DuStringsfpv_about_dynamic_dialog_updating_btn	Оновити
 DuStringsfpv_about_dynamic_drone_update_low_capsule	Версія динамічної бази даних безпеки дрона застаріла
@@ -73,7 +76,7 @@ DuStringsfpv_about_dynamic_safedata_updating_dialog_content	Оновлення �
 DuStringsfpv_about_dynamic_update_fail_dialog_content	Збій оновлення бази безпеки
 DuStringsfpv_about_dynamic_update_successful_dialog_content	Динамічну базу безпеки оновлено
 DuStringsfpv_about_flight_dynamic_safedata_content	Динамічні дані безпеки дрона
-DuStringsfpv_acrobatic_drift_title	Дрейф 180°
+DuStringsfpv_acrobatic_drift_title	Дрифт 180°
 DuStringsfpv_acrobatic_error_avoidance_toast	Виявлено перешкоду. Спробуйте знову на відкритих місцях
 DuStringsfpv_acrobatic_error_head_tracking_unable_enable_toast	Easy ACRO неможливий, коли ввімкнено відстеження голови
 DuStringsfpv_acrobatic_error_limit_attitude_toast	Easy ACRO неможливий у поточному положенні дрона
@@ -91,15 +94,15 @@ DuStringsfpv_acrobatic_error_rth_toast	Дрон повертається дод�
 DuStringsfpv_acrobatic_error_s_mode_toast	Easy ACRO неможливий у спортивному режимі
 DuStringsfpv_acrobatic_error_vision_toast	Обхід перешкод недоступний під час Easy ACRO. Використовуйте на відкритих місцях
 DuStringsfpv_acrobatic_error_wind_velocity_toast	Сильний вітер. Easy ACRO неможливий
-DuStringsfpv_acrobatic_flip_back_flip_toast	Бекфліп
-DuStringsfpv_acrobatic_flip_front_flip_toast	Фронтфліп
-DuStringsfpv_acrobatic_flip_left_drift_toast	Дрейф ліворуч
-DuStringsfpv_acrobatic_flip_left_flip_toast	Крен ліворуч
-DuStringsfpv_acrobatic_flip_right_drift_toast	Дрейф праворуч
-DuStringsfpv_acrobatic_flip_right_flip_toast	Крен праворуч
-DuStringsfpv_acrobatic_flip_title	Переворот
+DuStringsfpv_acrobatic_flip_back_flip_toast	Сальто назад
+DuStringsfpv_acrobatic_flip_front_flip_toast	Сальто вперед
+DuStringsfpv_acrobatic_flip_left_drift_toast	Дрифт ліворуч
+DuStringsfpv_acrobatic_flip_left_flip_toast	Бочка ліворуч
+DuStringsfpv_acrobatic_flip_right_drift_toast	Дрифт праворуч
+DuStringsfpv_acrobatic_flip_right_flip_toast	Бочка праворуч
+DuStringsfpv_acrobatic_flip_title	Сальто
 DuStringsfpv_acrobatic_juicyflick_front_toast	Juicy Flick уперед
-DuStringsfpv_acrobatic_pan_title	Слайд
+DuStringsfpv_acrobatic_pan_title	Ковзання
 DuStringsfpv_acrobatic_powerdive_down_toast	Вертикальне пікірування
 DuStringsfpv_acrobatic_powerdive_title	Пікірування
 DuStringsfpv_acrobatic_powerdive_up_toast	Вертикальний підйом
@@ -129,6 +132,11 @@ DuStringsfpv_airunit_checklist_chips_temperature_warning_in_air	Air Unit пер�
 DuStringsfpv_airunit_low_power_unable_record_toast	Air Unit в енергоощадному режимі. Запис відео неможливий
 DuStringsfpv_airunit_tips_chips_temperature_dangerous	Air Unit довго простоює. Автоматичне вимкнення. Зачекайте, поки Air Unit охолоне
 DuStringsfpv_airunit_tips_chips_temperature_warning	Air Unit довго простоює. Подальше використання неможливе. Вимкніть дрон і зачекайте, поки він охолоне
+DuStringsfpv_alt_dialog_near_120_body_1	Наближення до дозволеної межі висоти польоту 120 м, що може порушувати правила. Переконайтеся, що отримано дозвіл на політ
+DuStringsfpv_alt_dialog_near_120_body_2	Наближення до дозволеної межі висоти польоту 393 фт, що може порушувати правила. Переконайтеся, що отримано дозвіл на політ
+DuStringsfpv_alt_dialog_near_120_btn	Усвідомлюю ризики
+DuStringsfpv_alt_dialog_near_300_body_1	Наближення до дозволеної межі висоти польоту 300 м, що може порушувати правила. Переконайтеся, що отримано дозвіл на політ
+DuStringsfpv_alt_dialog_near_300_body_2	Наближення до дозволеної межі висоти польоту 984 фт, що може порушувати правила. Переконайтеся, що отримано дозвіл на політ
 DuStringsfpv_attitude_mode_flying_capsule	Літайте обережно (немає супутникового/візуального позиціонування)
 DuStringsfpv_attitude_mode_flying_checklist	Супутникове й візуальне позиціонування недоступні. Зависання неможливе. Поверніться додому вручну
 DuStringsfpv_attitude_mode_ready_to_go_capsule	Злітайте обережно (немає супутникового/візуального позиціонування)
@@ -211,6 +219,7 @@ DuStringsfpv_camera_shortcut_panel_volume_title	Гучність
 DuStringsfpv_camera_shortcut_panel_wifi_screen_throwing_instruction_content	Щоб дивитися трансляцію з окулярів бездротово, торкніться картки в лівому нижньому куті головного екрана DJI Fly на мобільному пристрої й виберіть окуляри (трансляція через USB недоступна, коли це ввімкнено)
 DuStringsfpv_camera_shortcut_panel_wifi_screen_throwing_instruction_dont_show_btn	Не нагадувати
 DuStringsfpv_camera_shortcut_panel_wifi_screen_throwing_instruction_title	Транслювати зображення на мобільний пристрій через Wi-Fi
+DuStringsfpv_camera_shortcut_panel_wifi_screen_throwing_title	Транслювати зображення на мобільний пристрій через Wi-Fi
 DuStringsfpv_capsule_adsb_disconnect_error	Збій зв’язку AirSense
 DuStringsfpv_capsule_adsb_warning_level2	Дрони поблизу
 DuStringsfpv_capsule_adsb_warning_level3	Увага: наближається літальний апарат
@@ -221,20 +230,27 @@ DuStringsfpv_capsule_battery_high_temperature_warning_level1	Акумулято�
 DuStringsfpv_capsule_battery_installation_error	Збій встановлення акумулятора
 DuStringsfpv_capsule_battery_installation_error_air	Збій встановлення акумулятора
 DuStringsfpv_capsule_camera_emmc_unable_to_mount_unknown_error	Внутрішня пам’ять дрона недоступна
+DuStringsfpv_capsule_camera_stitchcalibration_failed	Погане зшивання
 DuStringsfpv_capsule_care_binding_device_not_match	Використовується не прив’язаний пристрій
 DuStringsfpv_capsule_care_binding_device_not_match_unable_fly	Використовується не прив’язаний пристрій
 DuStringsfpv_capsule_china_verification_not_complete_cancelled_can_fly	Реєстрацію на справжнє ім’я скасовано. Негайно зареєструйтесь
 DuStringsfpv_capsule_chips_temperature_dangerous_in_air	Дрон перегрівся
 DuStringsfpv_capsule_chips_temperature_warning_in_air	Дрон перегрівся
+DuStringsfpv_capsule_control_gimbalzero_failed	Калібрування центру гімбала
 DuStringsfpv_capsule_drone_auto_landing	Автопосадка...
+DuStringsfpv_capsule_drone_battery_low_power_air	Низький заряд
 DuStringsfpv_capsule_drone_critical_low_power_landing	Низький заряд. Посадка...
 DuStringsfpv_capsule_drone_returning_auto	RTH виконується...
 DuStringsfpv_capsule_drone_returning_climb	RTH: набір висоти...
 DuStringsfpv_capsule_drone_returning_dive	RTH: зниження...
 DuStringsfpv_capsule_drone_returning_tracback	RTH початковим маршрутом...
+DuStringsfpv_capsule_drone_severely_low_power_landing	Критично низький заряд
+DuStringsfpv_capsule_drone_severely_zero_power_landing	Акумулятор розряджено
 DuStringsfpv_capsule_gimbal_collision_need_initiation	Скидання гімбала...
 DuStringsfpv_capsule_goggles_sdcard_space_full	microSD окулярів повна
+DuStringsfpv_capsule_low_temperature_level1	Зарядіть або зігрійте акумулятор
 DuStringsfpv_capsule_need_upgrade_app	Спершу оновіть DJI Fly
+DuStringsfpv_capsule_sport_mode_obstacle_avoid_degrade	Виявлення перешкод погіршено. Під час польоту на високій швидкості перешкоди не виявляються
 DuStringsfpv_capsule_switch_aircraft_connecting_list	З’єднання з %@
 DuStringsfpv_capsule_us_mode_after_takeoff	Літайте обережно (без утримання)
 DuStringsfpv_checklist_adsb_disconnect_error	Збій зв’язку AirSense. Літайте обережно й зверніться до підтримки DJI
@@ -251,12 +267,19 @@ DuStringsfpv_checklist_battery_installation_error_air	Збій встановл�
 DuStringsfpv_checklist_battery_needs_maintenance_unbalanced_24h	Потрібне обслуговування акумулятора. Повністю зарядіть акумулятор і залиште на 24 год
 DuStringsfpv_checklist_battery_voltage_difference_very_large_suspend	Збій акумулятора. Негайно приземліться або поверніться додому. Перед повторним використанням залиште акумулятор на 1 год. Якщо проблема не зникає, зверніться до підтримки DJI
 DuStringsfpv_checklist_camera_emmc_unable_to_mount_unknown_error	Внутрішня пам’ять дрона недоступна. Підключіться до комп’ютера, щоб створити резервну копію файлів і відформатувати пам’ять
+DuStringsfpv_checklist_camera_stitchcalibration_failed	Погане зшивання. Відкалібруйте зшивання панорами. Якщо проблема не зникає, зверніться до сервісної служби
 DuStringsfpv_checklist_care_binding_device_not_match	Використовується не прив’язаний пристрій. Ви можете ще літати стільки разів: %@. Скористайтеся своїм прив’язаним пристроєм (SN: %@) або змініть прив’язаний пристрій у DJI Fly
 DuStringsfpv_checklist_care_binding_device_not_match_unable_fly	Використовується не прив’язаний пристрій. Політ заборонено. Скористайтеся своїм прив’язаним пристроєм (SN: %@) або змініть прив’язаний пристрій у DJI Fly
 DuStringsfpv_checklist_china_verification_not_complete_cancelled_can_fly	Реєстрацію на справжнє ім’я скасовано. Підключіться до DJI Fly і негайно зареєструйтесь згідно з вимогами CAAC
 DuStringsfpv_checklist_china_verification_not_complete_cannot_fly_goggles	Дрон не зареєстровано на справжнє ім’я. Перед польотом зареєструйте його в застосунку DJI Fly, як вимагає CAAC
 DuStringsfpv_checklist_chips_temperature_dangerous_in_air	Дрон перегрівся. Зменшення споживання енергії й автоматична посадка
 DuStringsfpv_checklist_chips_temperature_warning_in_air	Дрон перегрівся. Зменшення споживання енергії й автоматичне повернення додому
+DuStringsfpv_checklist_control_gimbalzero_failed	Збій центрування гімбала, через що корпус дрона може потрапляти в кадр. Відкалібруйте
+DuStringsfpv_checklist_control_gimbalzero_failed_button	Відкалібрувати
+DuStringsfpv_checklist_drone_battery_low_power	Критично низький заряд
+DuStringsfpv_checklist_drone_battery_low_power_air	Низький заряд. Негайно додому або на посадку
+DuStringsfpv_checklist_drone_severely_low_power_landing	Критично низький заряд. Дрон сідає автоматично
+DuStringsfpv_checklist_drone_severely_zero_power_landing	Акумулятор дрона розряджено. Триває автоматична посадка
 DuStringsfpv_checklist_geo_awareness_degrade_database_load_fail	Не вдалося завантажити динамічні дані безпеки. Функцію геообізнаності погіршено. Оновіть базу даних FlySafe через апаратуру (не контролер руху)
 DuStringsfpv_checklist_geo_awareness_degrade_database_load_fail_wa520	Не вдалося завантажити динамічні дані безпеки. Функцію геообізнаності погіршено. Підключіть окуляри до DJI Fly і оновіть базу даних FlySafe
 DuStringsfpv_checklist_geo_awareness_degrade_database_query_fail	Не вдалося запитати динамічні дані безпеки. Функцію геообізнаності погіршено
@@ -264,6 +287,7 @@ DuStringsfpv_checklist_geo_awareness_degrade_gps_signal_weak	Слабкий си
 DuStringsfpv_checklist_gimbal_collision_need_initiation	Скидання гімбала. Тримайте дрон нерухомо
 DuStringsfpv_checklist_glass_cn_oid_need_network	Очікується передавання даних у мережу. Підключіть окуляри до телефона для доступу до інтернету або перейдіть у Налаштування > Безпека > Передавання ідентифікації оператора дрона, щоб підключити дрон у DJI Fly
 DuStringsfpv_checklist_goggles_sdcard_space_full	Карта microSD окулярів заповнена. Замініть карту або видаліть файли
+DuStringsfpv_checklist_low_temperature_level1	Низький заряд акумулятора. Перевірте його стан, зарядіть або зігрійте акумулятор
 DuStringsfpv_checklist_switch_aircraft_dialog_cancel_btn	Скасувати
 DuStringsfpv_checklist_switch_aircraft_dialog_confirm_btn	Перемкнути
 DuStringsfpv_checklist_switch_aircraft_dialog_content	Після зміни моделі дрона потрібен його перезапуск. Змінити модель дрона?
@@ -300,6 +324,7 @@ DuStringsfpv_drone_mc_keep_level_toast	Тримайте контролер ру�
 DuStringsfpv_drone_mc_not_suitable_manual_landing_toast	Переконайтеся, що місце під дроном безпечне для посадки. Натисніть і втримуйте кнопку блокування для примусової посадки
 DuStringsfpv_drone_mc_not_suitable_manual_landing_toast_rc221	Місце під дроном непридатне для посадки. Відхиліть джойстик униз для примусової посадки
 DuStringsfpv_drone_mc_take_off_toast	Зліт...
+DuStringsfpv_drone_name_wa030	DJI Neo 3
 DuStringsfpv_drone_normal_checklist	Звичайний
 DuStringsfpv_drone_out_of_control_hover_capsule	Сигнал втрачено. Зависання...
 DuStringsfpv_drone_out_of_control_hover_checklist	Сигнал втрачено. Зависання...
@@ -324,6 +349,14 @@ DuStringsfpv_firmware_version_low_mc_dialog_content	Підключіть оку�
 DuStringsfpv_firmware_version_low_mc_dialog_title	Версія прошивки контролера руху застаріла. Функції обмежено
 DuStringsfpv_firmware_version_low_rc_dialog_content	Вимкніть окуляри. Підключіть телефон до апаратури DJI RC-N1. Відкрийте DJI Fly, торкніться "Посібник із підключення" й виконайте інструкції для оновлення прошивки
 DuStringsfpv_firmware_version_low_rc_dialog_title	Версія прошивки апаратури застаріла. Функції обмежено
+DuStringsfpv_gimbalzero_condition_notice_gps	Замало світла. Змініть місце перед калібруванням
+DuStringsfpv_gimbalzero_condition_notice_high	Почніть калібрування після зльоту
+DuStringsfpv_gimbalzero_condition_notice_power	Заряд акумулятора нижчий за 30%%. Зарядіть перед калібруванням
+DuStringsfpv_gimbalzero_condition_notice_record	Калібрування під час запису неможливе. Змініть налаштування перед калібруванням
+DuStringsfpv_gimbalzero_condition_notice_task	Дрон виконує інше завдання. Налаштуйте перед калібруванням
+DuStringsfpv_gimbalzero_exit_cancel_btn	Скасувати
+DuStringsfpv_gimbalzero_exit_confirm_btn	Вийти
+DuStringsfpv_gimbalzero_exit_desc	Вийти з калібрування?
 DuStringsfpv_glasses_not_support_4g_transmission_dialog_content	DJI Cellular Dongle не підтримується. Вимкніть розширене передавання перед зміною налаштувань на окулярах
 DuStringsfpv_glasses_not_support_4g_transmission_dialog_ok_btn	Без розширеної передачі
 DuStringsfpv_goggles_battery_excess_temperature2_capsule	Перегрів окулярів
@@ -436,7 +469,7 @@ DuStringsfpv_mc_flight_tutorial_environment_instruction_title1	Про політ
 DuStringsfpv_mc_flight_tutorial_environment_instruction_title2	Про політ (2/2)
 DuStringsfpv_mc_flight_tutorial_error_exit_window_title	Навчання несподівано завершилося. Щоб переглянути навчання знову, перейдіть у Налаштування > Керування
 DuStringsfpv_mc_flight_tutorial_finished	Завершити
-DuStringsfpv_mc_flight_tutorial_finished_content	Відточуйте навички в Академії DJI Fly, де можна навчитися дрейфу, перевороту й інших складних трюків. \nЩоб переглянути навчання польоту знову, перейдіть у Налаштування > Керування
+DuStringsfpv_mc_flight_tutorial_finished_content	Відточуйте навички в Академії DJI Fly, де можна навчитися дрифту, сальто й інших складних трюків. \nЩоб переглянути навчання польоту знову, перейдіть у Налаштування > Керування
 DuStringsfpv_mc_flight_tutorial_landing	Посадка
 DuStringsfpv_mc_flight_tutorial_landing_content	Натисніть і втримуйте кнопку блокування або відхиліть джойстик униз, щоб приземлити дрон
 DuStringsfpv_mc_flight_tutorial_overview_button	Натисніть кнопку 5D, щоб почати
@@ -1184,6 +1217,23 @@ DuStringsfpv_setting_control_diy_longpress_tk	FocusTrack
 DuStringsfpv_setting_control_gimbal_mode_follow_list	Слідування
 DuStringsfpv_setting_control_gimbal_mode_fpv_list	Режим FPV
 DuStringsfpv_setting_control_gimbal_mode_title_list	Режим гімбала
+DuStringsfpv_setting_control_gimbalzero_btn_cancel	Скасувати
+DuStringsfpv_setting_control_gimbalzero_btn_reset	Скинути
+DuStringsfpv_setting_control_gimbalzero_btn_start	Почати калібрування
+DuStringsfpv_setting_control_gimbalzero_desc_calibrating	Не керуйте дроном під час калібрування
+DuStringsfpv_setting_control_gimbalzero_faied_again	Повторити
+DuStringsfpv_setting_control_gimbalzero_notice_reset	Скинути налаштування центру гімбала до стандартних?
+DuStringsfpv_setting_control_gimbalzero_notice_standard1	Добре освітлене місце з однорідним тлом
+DuStringsfpv_setting_control_gimbalzero_notice_standard2	Підніміться вище 2 м
+DuStringsfpv_setting_control_gimbalzero_status_calibrating	Калібрування...
+DuStringsfpv_setting_control_gimbalzero_toast_check	OK
+DuStringsfpv_setting_control_gimbalzero_toast_exit	Вихід із калібрування центру гімбала
+DuStringsfpv_setting_control_gimbalzero_toast_failed	Збій калібрування
+DuStringsfpv_setting_control_gimbalzero_toast_failed1_desc	Місце непридатне для калібрування. Змініть місце й повторіть спробу
+DuStringsfpv_setting_control_gimbalzero_toast_failed2_desc	Не вдалося перемкнути камеру. Перемкніться вручну на панорамну камеру й повторіть спробу
+DuStringsfpv_setting_control_gimbalzero_toast_reset_failed	Збій скидання
+DuStringsfpv_setting_control_gimbalzero_toast_reset_success	Центр гімбала скинуто до стандартного
+DuStringsfpv_setting_control_gimbalzero_toast_success	Калібрування успішне
 DuStringsfpv_setting_more_btn	Більше
 DuStringsfpv_setting_more_virtual_flight_content	Підключіть окуляри до застосунку DJI Virtual Flight і потренуйтеся літати
 DuStringsfpv_setting_more_virtual_flight_description_list	Підключіть окуляри до мобільного пристрою кабелем USB і відкрийте застосунок DJI Virtual Flight
@@ -1229,6 +1279,7 @@ DuStringsfpv_setting_safe_downward_positioning_protection_dialogue_btn_cancle	С
 DuStringsfpv_setting_safe_downward_positioning_protection_dialogue_btn_off	Вимк.
 DuStringsfpv_setting_safe_downward_positioning_protection_dialogue_content	Якщо вимкнено, дрон не сповільнюватиметься на висоті 0,3 м над землею, що може спричинити зіткнення. Користуйтеся обережно
 DuStringsfpv_setting_safe_max_height_120m_check_dialogue_no_btn	Скасувати
+DuStringsfpv_setting_safe_max_height_120m_check_dialogue_title	Попередження щодо безпеки
 DuStringsfpv_setting_safe_max_height_120m_check_dialogue_yes_btn	Згода
 DuStringsfpv_setting_safe_max_height_500m_check_dialogue_content	Ви змінюєте максимальну висоту польоту. Зверніть увагу:\n1. Вживайте всіх можливих заходів, щоб тримати безпечну відстань від інших літальних апаратів, і будьте обережні, щоб уникнути зіткнення\n2. Піднімаючись на велику висоту, дрон може зіткнутися з високими хмарами, сильними потоками й низькими температурами. Це може вплинути на акумулятор і рушійні системи. Приділяйте особливу увагу безпеці польоту
 DuStringsfpv_setting_safe_obstacle_radar_show_list	Радарна карта
@@ -1309,6 +1360,7 @@ DuStringsfpv_tips_before_return_slam_disable_cannot_rth	Точка дому не
 DuStringsfpv_tips_camera_drone_video_failed	Не вдалося записати вигляд з камери дрона
 DuStringsfpv_tips_camera_glass_video_failed	Не вдалося записати зображення з екрана окулярів
 DuStringsfpv_tips_camera_insufficient_storage_takephoto_failed	Недостатньо пам’яті камери. Не вдалося зробити фото
+DuStringsfpv_tips_camera_stitchcalibration_failed	Погане зшивання. Відкалібруйте зшивання панорами. Якщо проблема не зникає, зверніться до сервісної служби
 DuStringsfpv_tips_camera_storage_insufficient_stop_record	Пам’ять заповнена. Запис незабаром зупиниться
 DuStringsfpv_tips_camera_takephoto_failed	Не вдалося зробити фото
 DuStringsfpv_tips_china_verification_not_complete_cannot_fly_goggles	Дрон не зареєстровано на справжнє ім’я. Зареєструйте якнайшвидше
@@ -1365,6 +1417,7 @@ DuStringsfpv_tips_smart_eye_error_over_exposured	Освітлення в пот�
 DuStringsfpv_tips_smart_eye_error_restricted_zone	Дрон у зоні GEO. FocusTrack недоступний
 DuStringsfpv_tips_smart_eye_error_returning	Дрон автоматично повертається додому. Вихід із FocusTrack
 DuStringsfpv_tips_smart_eye_error_under_exposured	Освітлення в поточному середовищі надто тьмяне. ActiveTrack недоступний
+DuStringsfpv_tips_sport_mode_obstacle_avoid_degrade	Виявлення перешкод недоступне під час польоту на високій швидкості. Летіть обережно
 DuStringsfpv_tips_timelapse_error_tracking_target_lost	Об’єкт втрачено. Виберіть об’єкт знову
 DuStringsfpv_tips_vision_unclear_textures	Обхід перешкод недоступний; стежте за перешкодами поблизу.
 DuStringsfpv_tips_visual_position_weak_visual_disable_signal	Низька точність візуального позиціонування. Повернення до точки зльоту неможливе. Стежте за обстановкою попереду
@@ -1389,7 +1442,7 @@ DuStringsfpv_version_esc_not_same_checklist_list	Версії прошивки �
 DuStringsfpv_version_esc_not_same_checklist_update_btn	Оновити
 DuStringsfpv_version_esc_not_same_dialog_cancel_btn	Скасувати
 DuStringsfpv_version_esc_not_same_dialog_confirm_btn	Підтвердити
-DuStringsfpv_version_esc_not_same_dialog_content	Версії прошивки акумулятора не збігаються. Безпека польоту під загрозою. Торкніться Підтвердити, щоб оновити до останньої версії (близько 1 хвилини)
+DuStringsfpv_version_esc_not_same_dialog_content	Версії прошивки не збігаються. Безпека польоту під загрозою. Торкніться Підтвердити, щоб оновити до останньої версії (близько 1 хвилини)
 DuStringsfpv_version_esc_not_same_low_power_dialog_content	Заряд акумулятора нижче 45%%. Оновлення неможливе
 DuStringsfpv_version_esc_not_same_updating_dialog_content	Оновлення прошивки. Переконайтеся, що дрон й окуляри залишаються ввімкненими
 DuStringsfpv_version_esc_not_same_updating_fail_dialog_content	Не вдалося оновити. Перезапустіть усі пристрої й повторіть спробу.
@@ -1499,7 +1552,7 @@ DuStringshms_capsule_airlink_rf_overheat_flying	Компоненти RF пере
 DuStringshms_capsule_airlink_rf_overheat_stop_fly	Компоненти RF перегріваються
 DuStringshms_capsule_airlink_signal_low_for_interference	Слабкий сигнал апаратури
 DuStringshms_capsule_airlink_wireless_signal_loss	Немає сигналу передавання зображення
-DuStringshms_capsule_airplane_in_flight_watch_out	Виявлено рух дрона
+DuStringshms_capsule_airplane_in_flight_watch_out	Тримайте дрон нерухомо
 DuStringshms_capsule_airplane_will_not_be_deployed	Гвинти складено. Зліт неможливий
 DuStringshms_capsule_augmented_mirror	Встановлено ширококутну лінзу
 DuStringshms_capsule_autofly_fail	Зліт неможливий
@@ -2138,7 +2191,7 @@ DuStringshms_checklist_airlink_rf_overheat_flying	Компоненти RF пер
 DuStringshms_checklist_airlink_rf_overheat_stop_fly	Дрон не може злетіти. Компоненти RF перегріваються. Вимкніть дрон або зачекайте, поки температура нормалізується
 DuStringshms_checklist_airlink_signal_low_for_interference	Слабкий сигнал апаратури. Не закривайте антени й змініть їх орієнтацію
 DuStringshms_checklist_airlink_wireless_signal_loss	Немає сигналу передавання зображення. Летіть у зоні з меншими перешкодами
-DuStringshms_checklist_airplane_in_flight_watch_out	Виявлено рух дрона. Зліт неможливий
+DuStringshms_checklist_airplane_in_flight_watch_out	Виявлено рух або нахил дрона. Тримайте дрон нерухомо перед зльотом
 DuStringshms_checklist_airplane_will_not_be_deployed	Зліт неможливий. Розкладіть гвинти
 DuStringshms_checklist_augmented_mirror	Встановлено ширококутну лінзу. Деякі функції недоступні
 DuStringshms_checklist_autofly_fail	Не вдалося виконати автозліт. Перевірте стан дрона або перезапустіть його
@@ -2867,6 +2920,9 @@ DuStringshms_tips_tof_low_visibility	Низька видимість. Літай
 DuStringshms_tips_vision_error_image_difference	Датчики зору закриті. Літайте обережно
 DuStringshms_tips_vision_manual_exposure_dark	Недоекспонування. Система зору й обхід перешкод порушено. Стежте за довкіллям
 DuStringshms_tips_vision_manual_exposure_light	Переекспонування. Система зору й обхід перешкод порушено. Стежте за довкіллям
+DuStringsinvalid_connection_shielding_page_btn	OK
+DuStringsinvalid_connection_shielding_page_subtitle	Сумісні окуляри й апаратуру для дрона дивіться на https://www.dji.com/
+DuStringsinvalid_connection_shielding_page_title	Підключення до цього дрона не підтримується. Змініть окуляри або апаратуру й повторіть спробу
 DuStringslow_power_consumption_exit_dialog_cancel_btn	Скасувати
 DuStringslow_power_consumption_exit_dialog_content	Вимкніть режим ECO перед використанням функції. Злітайте якнайшвидше після вимкнення режиму ECO
 DuStringslow_power_consumption_exit_dialog_content2	Злітайте якнайшвидше після вимкнення режиму ECO
@@ -2924,11 +2980,16 @@ DuStringssetting_camera_stitchcalibration_toast_failed_desc	Поточне се�
 DuStringssetting_camera_stitchcalibration_toast_reset_failed	Збій скидання
 DuStringssetting_camera_stitchcalibration_toast_reset_success	Параметри зшивання панорами вже скинуто до стандартних
 DuStringssetting_camera_stitchcalibration_toast_success	Калібрування успішне
+DuStringssetting_max_alt_over_120_dialog_body_1	Ви змінюєте максимальну висоту польоту. Зверніть увагу: політ вище 120 м може порушувати місцеві закони й правила або підпадати під обмеження, наприклад, потребувати дозволу відповідних органів. Усю відповідальність за наслідки польоту з порушенням несете лише ви. Летіть обережно
+DuStringssetting_max_alt_over_120_dialog_body_2	Ви змінюєте максимальну висоту польоту. Зверніть увагу: політ вище 393 фт може порушувати місцеві закони й правила або підпадати під обмеження, наприклад, потребувати дозволу відповідних органів. Усю відповідальність за наслідки польоту з порушенням несете лише ви. Летіть обережно
+DuStringssetting_max_alt_over_300_dialog_body_1	Ви змінюєте максимальну висоту польоту. Зверніть увагу: політ вище 300 м може порушувати місцеві закони й правила або підпадати під обмеження, наприклад, потребувати дозволу відповідних органів. Усю відповідальність за наслідки польоту з порушенням несете лише ви. Летіть обережно
+DuStringssetting_max_alt_over_300_dialog_body_2	Ви змінюєте максимальну висоту польоту. Зверніть увагу: політ вище 984 фт може порушувати місцеві закони й правила або підпадати під обмеження, наприклад, потребувати дозволу відповідних органів. Усю відповідальність за наслідки польоту з порушенням несете лише ви. Летіть обережно
+DuStringssetting_max_alt_over_500_dialog_body_3	Ви змінюєте максимальну висоту польоту. Зверніть увагу:\n1. Політ вище %@ може порушувати місцеві закони й правила або підпадати під обмеження (наприклад, потрібен дозвіл відповідних органів). Усю відповідальність за наслідки польоту з порушенням несете лише ви. Летіть обережно.\n2. Робіть усе, щоб тримати безпечну відстань від інших літальних апаратів, і летіть обережно, щоб уникнути зіткнень.\n3. На великій висоті зважайте на хмари, повітряні потоки й низьку температуру: вони можуть вплинути на акумулятор і силову систему та спричинити аварію.
 DuStringsstitchcalibration_condition_notice_Restricted_Fly	Висоту/відстань польоту дрона обмежено, або дрон у забороненій зоні. Перейдіть в інше місце, щоб почати калібрування
 DuStringsstitchcalibration_condition_notice_Restricted_obstacle	Поблизу перешкоди. Перейдіть в інше місце, щоб почати калібрування
 DuStringsstitchcalibration_condition_notice_Task	Дрон уже виконує завдання. Налаштуйте перед калібруванням
 DuStringsstitchcalibration_condition_notice_gps	Сигнал GPS або освітлення надто слабкі. Змініть місце перед калібруванням
-DuStringsstitchcalibration_condition_notice_high	Поточна висота польоту не більше 50 м. Змініть висоту перед калібруванням
+DuStringsstitchcalibration_condition_notice_high	Висота польоту не підходить. Змініть висоту перед калібруванням
 DuStringsstitchcalibration_condition_notice_power	Поточний заряд акумулятора не більше 30%%. Зарядіть перед калібруванням
 DuStringsstitchcalibration_condition_notice_record	Калібрування під час запису неможливе. Змініть налаштування перед калібруванням
 DuStringsstitchcalibration_exit_confirm_btn	Вийти

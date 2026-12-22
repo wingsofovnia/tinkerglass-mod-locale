@@ -132,5 +132,10 @@ The language global is at 0x4d4cc (`.bss`, reached through the GOT at 0x4bac8). 
 
 ## DJI Goggles 3 (`zv902`), firmware 01.00.1600
 
-Not examined yet. One external data point: a tinkerglass issue reports stored 2 = English and 8 = Portuguese in
-`/data/us.db` on this firmware, the same as on the N3.
+- The export reads 3,137 strings. 3,076 have the same names as on the N3, 61 are only here and 4 are only on the N3.
+  *(live)*
+- Five strings have different English on the two builds, among them `stitchcalibration_condition_notice_high`, which has
+  a `%@` here. On the N3, the code that shows it (`DuStitchCalibrationStitchCaliStartPage_onCaliAccessErrChanged`)
+  passes the text to the label as it is, with no substitution. *(static, N3)*
+- The binaries are not examined yet. One external data point: a tinkerglass issue reports stored 2 = English and 8 =
+  Portuguese in `/data/us.db` on this firmware, the same as on the N3.

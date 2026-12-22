@@ -97,9 +97,14 @@ static void *hook_get_variant(const void *variant) {
 
 All of this works on the goggles. *(live)*
 
-## Open questions
+## Across builds
 
-- Whether `DuStrings*` names stay the same across builds (only one build dumped).
+The `DuStrings*` names are the same on the N3 (01.00.0900) and the Goggles 3 (01.00.1600): 3,076 strings are on both, 61
+only on the Goggles 3 (newer features) and 4 only on the N3. Five strings share a name but have different English, so a
+translation of them has to be true on both
+([reference-builds.md](reference-builds.md#dji-goggles-3-zv902-firmware-01001600)). *(live)*
+
+## Open questions
 
 - Single-language texts: some visible text is `XStringRes`, which the hook does not reach. A survey logged every text
   `libew_gls.so` loaded through its own `EwLoadString` while the menus were browsed: 1,066 texts, nearly all log

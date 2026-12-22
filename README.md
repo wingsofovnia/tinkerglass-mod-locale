@@ -62,8 +62,8 @@ tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows
 
 ## Future work
 
-- **Goggles 3:** dump its strings, confirm the names match the N3's, and add it to `platforms`
-  ([ew-strings.md](docs/ew-strings.md#open-questions)).
+- **Goggles 3:** its strings match the N3's ([ew-strings.md](docs/ew-strings.md#across-builds)); confirm the language
+  picker works on one.
 - **First-boot dialog:** add the languages there too, if it can ever run with tinkerglass
   ([language-system.md](docs/language-system.md#open-questions)).
 - **Stale titles after a switch:** rebuild the pages DJI keeps, or restart the UI after a pick

@@ -49,7 +49,9 @@ screen by screen.
    the escapes (`\n`, `\t`, `\\`) stay as they are.
 
 2. Do not translate product and feature names: `DJI Fly`, `Air Unit`, `ActiveTrack`, `FocusTrack`, `Easy ACRO`, model
-   names, and codec or format names.
+   names, and codec or format names. Name Easy ACRO tricks with the language's own aerobatics words where one exists
+   (flip, roll, drift, slide). Keep FPV-only trick names in English: `Power Loop`, `Juicy Flick`. Use the same word in
+   every line that names the trick, including tutorials.
 
 3. Use one glossary. Before you translate, pick one term for each recurring concept (aircraft, goggles, remote
    controller, battery, return to home, and so on) and use it everywhere. Do not rename a term later without asking.
@@ -67,7 +69,8 @@ screen by screen.
 ## One file for every model
 
 The keys are the strings' names inside DJI's UI, not their addresses. Addresses change with every firmware and goggles
-model; the names are expected not to. So one file serves the N3, the Goggles 3 and their firmware updates alike.
+model; the names stay the same (checked on the N3 and the Goggles 3). So one file serves the N3, the Goggles 3 and their
+firmware updates alike.
 
 When the models differ, the file holds the strings of all of them. The goggles skip the lines they do not have, and show
 English for the strings the file lacks, so a line for one model never breaks another.
