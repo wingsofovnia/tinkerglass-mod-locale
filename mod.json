@@ -20,7 +20,7 @@
   "maturity": "alpha",
   "default": false,
   "capabilities": [
-    "adds a language to DJI's language list and shows DJI's menus, settings and messages in it, by changing the running stock UI in memory"
+    "adds languages to DJI's language list and shows DJI's menus, settings and messages in them, by changing the running stock UI in memory"
   ],
   "build": {
     "preload": {
@@ -38,7 +38,7 @@
       ]
     },
     "bins": {
-      "dump_request": {
+      "dump_button": {
         "src": [
           "dump_button.c"
         ],
@@ -58,7 +58,7 @@
   "menu": [
     {
       "label": "Export texts for translation",
-      "run": "dump_request",
+      "run": "dump_button",
       "page_label": "Export for translation"
     }
   ],

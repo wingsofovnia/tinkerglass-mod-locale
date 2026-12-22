@@ -17,9 +17,8 @@ English to `strings.tsv` in the mod's data folder (`dump.c`).
 4. Write `<symbol>\t<text>`, sorted by symbol, with `\n`, `\t` and `\\` escaped (the language-file format), to a
    temporary file, and rename it to `strings.tsv`.
 
-## Results on the reference build
+## Results
 
-- **Multi-language:** 3,080 strings, all read, with the UI in an added language; the same file a dump from a UI in
-  English gave. *(live)*
-- **Single-language:** not dumped. The code passes at least 5,445 distinct `XStringRes` to `EwLoadString` (7,476 call
-  sites, 357 with a computed argument). *(static)*
+Every multi-language string reads back, with the UI in an added language too: the file is the same as from a UI in
+English. *(live)* Single-language texts (`XStringRes`) are not exported. Counts per build:
+[reference-builds.md](reference-builds.md).

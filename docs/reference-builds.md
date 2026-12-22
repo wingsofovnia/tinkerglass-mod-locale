@@ -122,8 +122,9 @@ The language global is at 0x4d4cc (`.bss`, reached through the GOT at 0x4bac8). 
 
 - 3,080 `DuStrings*` / `_DuStrings*` pairs; entry counts and language sets in
   [ew-strings.md](ew-strings.md).
-- At least 5,445 distinct `XStringRes` addresses passed to `EwLoadString` directly
-  ([string-extraction.md](string-extraction.md)).
+- At least 5,445 distinct `XStringRes` passed to `EwLoadString` directly (7,476 call sites, 357 with a computed
+  argument). *(static)*
+- The export reads all 3,080 strings. *(live)*
 - Sample string data:
   - `DuStringscapsule_imu_joystick_Illegal_floating_point` (`XVariant`) at 0x6203d58: count 11, `SubVariants` NULL.
   - Its `_DuStrings…` array at 0x6203c50, 0x108 bytes: LangIds `3 5 6 7 8 9 10 11 12 13 0`, first entry's block at

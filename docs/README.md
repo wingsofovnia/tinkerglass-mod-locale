@@ -11,7 +11,7 @@ Strings without a translation stay in English. DJI's own languages are not chang
 ## Overview
 
 The stock UI is an [Embedded Wizard](embedded-wizard.md) application. The mod changes it only in memory, in the running
-UI, by swapping pointers at start ([patching.md](patching.md)); no file on the goggles is modified. It works on the
+UI, by swapping pointers at start ([patching.md](patching.md)); no DJI or system file is modified. It works on the
 reference build *(live, in a tinkerglass session)*, and is expected to work on every goggles model with this UI.
 
 1. **Text.** DJI's UI keeps one entry per language in each translatable string, and three EW language numbers are

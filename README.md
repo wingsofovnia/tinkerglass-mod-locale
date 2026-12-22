@@ -1,8 +1,8 @@
 # Locale, a tinkerglass mod
 
 A [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod that adds languages DJI does not ship to the menus
-of the DJI Goggles N3 and Goggles 3. DJI's own languages are not changed, and nothing on the goggles is written: the mod
-works in memory only.
+of the DJI Goggles N3 and Goggles 3. DJI's own languages are not changed, and no DJI or system file is: the mod works in
+the running UI's memory.
 
 **Status:** alpha, not released yet; tested on the Goggles N3, firmware 01.00.0900, only. Languages: Ukrainian (in
 progress).
@@ -30,13 +30,13 @@ Mods are built with the [tinkerglass](https://github.com/tinkerglass-org/tinkerg
 which packs this repo wherever it is. In the tinkerglass checkout, for the N3 (`zv300`):
 
 ```sh
-pnpm tg dev pack --dir=<this repo>                       # out/tinkerglass-mod-zv300.zip
-pnpm tg dev build --core-only --platform=zv300           # out/tinkerglass-<version>-zv300.zip
-pnpm tg mod apply --bundle=out/tinkerglass-<version>-zv300.zip out/tinkerglass-mod-zv300.zip --allow-untrusted
+tg dev pack --dir=<this repo>                       # out/tinkerglass-mod-zv300.zip
+tg dev build --core-only --platform=zv300           # out/tinkerglass-<version>-zv300.zip
+tg mod apply --bundle=out/tinkerglass-<version>-zv300.zip out/tinkerglass-mod-zv300.zip --allow-untrusted
 ```
 
 For the Goggles 3 the archives have no `-zv300` suffix and `--platform` is left out. `mod apply` shows the plan and asks
-before installing. Follow the mod's log with `pnpm tg logs -f --mod=wingsofovnia_locale`.
+before installing. Follow the mod's log with `tg logs -f --mod=wingsofovnia_locale`.
 
 ## Repository
 

@@ -5,7 +5,7 @@
  * (the format the mod's dump writes, dump.c). Lines without a tab, such as empty ones, are ignored. Keys:
  *   DuStrings<Name>  a string, by its symbol in libew_gls.so; a symbol this build lacks is skipped
  *   _name            the language's name in DJI's language list (required)
- *   _<other>         metadata, ignored unless known
+ *   _<other>         other metadata, ignored
  */
 #include <dirent.h>
 #include <dlfcn.h>
@@ -111,24 +111,28 @@ int lang_load_all(const tg_host *host, const char *dir, lang *out, int max) {
     H = host;
     DIR *d = opendir(dir);
     if (!d) return 0;
-    char *names[LANG_MAX];
+    char *names[64]; /* every .tsv, then sorted: the rows follow the file names */
     int n = 0;
     struct dirent *e;
-    while ((e = readdir(d)) && n < LANG_MAX) {
+    while ((e = readdir(d))) {
         size_t len = strlen(e->d_name);
-        if (len > 4 && len - 4 < sizeof out->code && !strcmp(e->d_name + len - 4, ".tsv")) names[n++] = strdup(e->d_name);
+        if (len <= 4 || len - 4 >= sizeof out->code || strcmp(e->d_name + len - 4, ".tsv")) continue;
+        if (n == (int)(sizeof names / sizeof names[0])) break;
+        if ((names[n] = strdup(e->d_name))) n++;
     }
     closedir(d);
     qsort(names, (size_t)n, sizeof *names, by_name);
     int loaded = 0;
     for (int i = 0; i < n; i++) {
-        lang *l = &out[loaded];
         if (loaded < max) {
+            lang *l = &out[loaded];
             char path[512];
             snprintf(path, sizeof path, "%s/%s", dir, names[i]);
             memset(l, 0, sizeof *l);
             memcpy(l->code, names[i], strlen(names[i]) - 4);
             if (load(path, l) == 0) loaded++;
+        } else {
+            TG_LOG(H, TG_WARN, "%s: more than %d languages; skipped", names[i], max);
         }
         free(names[i]);
     }

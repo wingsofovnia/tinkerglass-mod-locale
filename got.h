@@ -32,14 +32,38 @@ typedef struct {
     int dry;         /* only check: done = the slot holds expect */
 } got_patch_q;
 
-/* Stores value in a pointer slot behind RELRO if it holds expect. 1 = stored. */
+typedef struct {
+    uintptr_t addr;
+    int in;
+} got_relro_q;
+
+static inline int got_relro_cb(struct dl_phdr_info *info, size_t size, void *data) {
+    (void)size;
+    got_relro_q *q = data;
+    for (unsigned i = 0; i < info->dlpi_phnum; i++) {
+        const ElfW(Phdr) *ph = &info->dlpi_phdr[i];
+        uintptr_t lo = (uintptr_t)info->dlpi_addr + ph->p_vaddr;
+        if (ph->p_type == PT_GNU_RELRO && q->addr >= lo && q->addr < lo + ph->p_memsz) q->in = 1;
+    }
+    return q->in;
+}
+
+/* 1 if addr lies in a loaded object's RELRO range: read-only after load, so got_poke may leave
+ * it read-only again. */
+static inline int got_in_relro(const void *addr) {
+    got_relro_q q = { (uintptr_t)addr, 0 };
+    dl_iterate_phdr(got_relro_cb, &q);
+    return q.in;
+}
+
+/* Stores value in a pointer slot in RELRO if it holds expect. 1 = stored. */
 static inline int got_poke(void **slot, void *expect, void *value) {
-    if (*slot != expect) return 0;
+    if (*slot != expect || !got_in_relro(slot)) return 0;
     uintptr_t pg = (uintptr_t)sysconf(_SC_PAGESIZE);
     void *page = (void *)((uintptr_t)slot & ~(pg - 1));
     if (mprotect(page, pg, PROT_READ | PROT_WRITE)) return 0;
     __atomic_store_n(slot, value, __ATOMIC_SEQ_CST);
-    mprotect(page, pg, PROT_READ); /* RELRO: read-only again */
+    mprotect(page, pg, PROT_READ); /* read-only again, as RELRO was */
     return 1;
 }
 

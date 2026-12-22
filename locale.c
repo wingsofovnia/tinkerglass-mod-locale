@@ -31,7 +31,7 @@
 TG_MOD("wingsofovnia_locale");
 
 #define ADDED_EW_LANG 1
-#define FIRST_ROW 11          /* the first row after DJI's 11 */
+#define FIRST_ROW 11          /* after DJI's names: an 11-entry array, the original panics from 11 */
 #define INDEX_OFFSET 0x78     /* DuLanguageLanguageData: the selected row */
 #define VMT_SIZE 0x58         /* __vmt_DuLanguageLanguageSelectorDataSource slots */
 #define VMT_DISPLAY_NAME 0x60
@@ -109,8 +109,9 @@ static void hook_set_index(void *self, int index) {
         int hop = g_cur >= 0 && g_cur != k && ew_get_language() == ADDED_EW_LANG;
         *cur = index;
         choose(k);
-        /* DJI's path would save it as English. EW ignores setting the current language, so a
-         * switch between two added languages goes through EW 2 (unused) to redraw. */
+        /* Not DJI's OnSetIndex: it would save EW 1 to us.db as English. EW ignores setting the
+         * current language, so a switch between two added languages goes through EW 2 (unused)
+         * to redraw. */
         if (hop) real_set_language(2);
         real_set_language(ADDED_EW_LANG);
         return;
@@ -195,10 +196,17 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
     }
     real_size = size;
     real_display_name = display_name;
-    got_patch("libewrte", font_slots());
-    got_patch("libew_gls.so", slots);
-    got_poke(vmt_name, display_name, (void *)hook_display_name); /* before Size: never a row the original panics on */
-    got_poke(vmt_size, size, (void *)hook_size);
+    real_set_language = set_language; /* hook_set_index calls it even if a write below fails */
+    /* A write can still fail (mprotect). Size goes last and only after DisplayNameForIndex, so a
+     * failure never shows a row the original panics on. */
+    int fonts_done = got_patch("libewrte", font_slots()), ui_done = got_patch("libew_gls.so", slots);
+    int picker_done = got_poke(vmt_name, display_name, (void *)hook_display_name) &&
+                      got_poke(vmt_size, size, (void *)hook_size);
+    if (fonts_done != 4 || ui_done != 4 || !picker_done) {
+        TG_LOG(H, TG_ERROR, "partly installed: a write failed (UI %d/4, fonts %d/4, picker %s)", ui_done, fonts_done,
+               picker_done ? "ok" : "not patched");
+        return 0;
+    }
     TG_LOG(H, TG_INFO, "ready: %d language(s), chosen: %s", g_nlang, g_cur >= 0 ? g_lang[g_cur].code : "DJI's");
     return 0;
 }

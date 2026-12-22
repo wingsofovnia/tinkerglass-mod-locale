@@ -36,7 +36,7 @@ typedef struct {   /* XVariantOfString: 24 B per language */
 
 typedef struct {   /* XVariant */
     const variant_of_string *content;
-    uint64_t count; /* read as 32-bit */
+    uint64_t count; /* the runtime reads only the low 32 bits */
     const void *sub;
 } variant;
 
@@ -105,14 +105,16 @@ static void put_escaped(FILE *f, const char *s) {
     }
 }
 
+/* Written whole (a temporary file renamed over it): dump_button.c reads it as soon as it exists. */
 static void result(const char *fmt, int a, int b) {
-    char path[300];
+    char tmp[300], path[300];
+    snprintf(tmp, sizeof tmp, "%s/" RESULT ".tmp", g_dir);
     snprintf(path, sizeof path, "%s/" RESULT, g_dir);
-    FILE *f = fopen(path, "w");
+    FILE *f = fopen(tmp, "w");
     if (!f) return;
     fprintf(f, fmt, a, b);
     fputc('\n', f);
-    fclose(f);
+    if (fclose(f) == 0) rename(tmp, path);
 }
 
 static void run(void *arg) {

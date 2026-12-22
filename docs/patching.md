@@ -1,7 +1,7 @@
 # Patching the stock UI
 
-How the mod changes the running UI: every patch is a pointer swapped in memory, found by name, checked first. No file on
-the goggles is modified.
+How the mod changes the running UI: every patch is a pointer swapped in memory, found by name, checked first. No DJI or
+system file is modified; the mod keeps only its own files (the choice, exports) in its data folder.
 
 ## What is patched
 

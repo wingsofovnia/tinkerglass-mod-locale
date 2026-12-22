@@ -174,8 +174,8 @@ int font_init(const tg_host *host, int (*get_language)(void), int ew_lang) {
     g_ew_lang = ew_lang;
 
     char dir[256], path[320];
-    if (H->path(TG_PATH_KIND_FILES, NULL, dir, sizeof dir) < 0) {
-        TG_LOG(H, TG_WARN, "no files folder; DJI's fonts only");
+    if (H->path(TG_PATH_KIND_FILES, NULL, dir, sizeof dir) <= 0) {
+        TG_LOG(H, TG_WARN, "no files folder");
         return -1;
     }
     snprintf(path, sizeof path, "%s/assets/" FONT_FILE, dir);
@@ -183,7 +183,7 @@ int font_init(const tg_host *host, int (*get_language)(void), int ew_lang) {
     int x0, y0, x1, y1;
     if (!ttf || !stbtt_InitFont(&g_tt, ttf, stbtt_GetFontOffsetForIndex(ttf, 0)) ||
         !stbtt_GetCodepointBox(&g_tt, 'H', &x0, &y0, &x1, &y1) || y1 <= y0) {
-        TG_LOG(H, TG_WARN, "%s: not a usable font; DJI's fonts only", path);
+        TG_LOG(H, TG_WARN, "%s: not a usable font", path);
         free(ttf);
         return -1;
     }
