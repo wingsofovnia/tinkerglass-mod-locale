@@ -20,8 +20,9 @@
 |        9 |   10 |      8 | Português do Brasil |
 |       10 |   11 |      9 | русский             |
 
-- The numbers are *static*: all three tables below were read. The names are the picker's rows, top to bottom *(live)*;
-  stored 8 = Portuguese was also reported on a Goggles 3.
+- The numbers are *static*: all three tables below were read. The names are the picker's rows, top to bottom *(live)*.
+  The Goggles 3 stores the same values
+  ([reference-builds.md](reference-builds.md#dji-goggles-3-zv902-firmware-01001600)).
 - EW 0, 1 and 2 are unused.
 
 Three tables in `libew_gls.so` `.rodata` map between the numbers *(static)*:
