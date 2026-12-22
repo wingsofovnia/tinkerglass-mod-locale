@@ -8,12 +8,12 @@
   "sdk": "^1.0.0",
   "id": "wingsofovnia_locale",
   "name": "Locale",
-  "version": "0.1.0",
-  "summary": "Adds extra system languages to the goggles' native interface.",
+  "version": "0.0.1",
+  "summary": "Translates the goggles' native menus into more languages.",
   "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian), Polski (Polish).",
   "authors": [
     {
-      "name": "Illia Ovchynnikov",
+      "name": "wingsofovnia",
       "github": "https://github.com/wingsofovnia"
     }
   ],
@@ -21,11 +21,10 @@
   "maturity": "alpha",
   "default": false,
   "capabilities": [
-    "adds rows to DJI's native language picker",
-    "answers DJI's menu texts from its language files while one of its languages is picked",
-    "draws the added languages in Open Sans, as DJI's native fonts lack some of their letters",
-    "remembers the picked language across restarts, in its data folder",
-    "for translators, its page can export the English menu texts to its data folder"
+    "adds extra system languages",
+    "lets you pick one in the native Settings → About → Language",
+    "remembers your choice across restarts",
+    "its menu page can export the goggles' English menu texts for translators"
   ],
   "images": ["images/screenshot-custom-languages-native-picker.webp"],
   "build": {
