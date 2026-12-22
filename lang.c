@@ -2,7 +2,7 @@
  * lang — the translation files: lang/<code>.tsv, installed as assets/<code>.tsv.
  *
  * Plain TSV, one record per line: <key>\t<text>. `\n`, `\t` and `\\` in the text are escapes
- * (the format tools/ew-dump writes). Lines without a tab, such as empty ones, are ignored. Keys:
+ * (the format the mod's dump writes, dump.c). Lines without a tab, such as empty ones, are ignored. Keys:
  *   DuStrings<Name>  a string, by its symbol in libew_gls.so; a symbol this build lacks is skipped
  *   _name            the language's name in DJI's language list (required)
  *   _<other>         metadata, ignored unless known

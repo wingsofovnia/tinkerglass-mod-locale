@@ -27,7 +27,8 @@
       "src": [
         "locale.c",
         "font.c",
-        "lang.c"
+        "lang.c",
+        "dump.c"
       ],
       "cflags": [
         "-U_FORTIFY_SOURCE"
@@ -35,6 +36,16 @@
       "libs": [
         "m"
       ]
+    },
+    "bins": {
+      "dump_request": {
+        "src": [
+          "dump_button.c"
+        ],
+        "use": [
+          "ui"
+        ]
+      }
     }
   },
   "assets": [
@@ -43,6 +54,13 @@
     "THIRD-PARTY-NOTICES",
     "NOTICE",
     "LICENSE"
+  ],
+  "menu": [
+    {
+      "label": "Export texts for translation",
+      "run": "dump_request",
+      "page_label": "Export for translation"
+    }
   ],
   "links": {
     "source": "https://github.com/wingsofovnia/tinkerglass-mod-locale",

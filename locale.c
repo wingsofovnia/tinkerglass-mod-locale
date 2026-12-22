@@ -10,6 +10,7 @@
  *   - language list: a row per added language after DJI's 11 (the selector's vtable Size and
  *     DisplayNameForIndex), and the list's index property (OnGetIndex / OnSetIndex, GLOB_DAT
  *     slots) maps EW 1 to the chosen row and the rows to EW 1;
+ *   - the "Export texts for translation" menu entry writes the English source for translators (dump.c);
  *   - persistence: DJI cannot store EW 1, so the chosen code is a file in the mod's data folder, and
  *     EwSetLanguage (PLT) turns DJI's language into EW 1 at start while it is set.
  * Picking a DJI language removes the file and gives DJI back its normal path. DJI's stored
@@ -25,6 +26,7 @@
 #include "got.h"
 #include "font.h"
 #include "lang.h"
+#include "dump.h"
 
 TG_MOD("wingsofovnia_locale");
 
@@ -129,8 +131,13 @@ static void *hook_display_name(void *self, int index) {
     return real_display_name(self, index);
 }
 
+__attribute__((visibility("default"))) void tg_mod_changed(int what) {
+    if (what == TG_CHANGED_DATA) dump_changed();
+}
+
 __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
     H = host;
+    dump_init(H); /* the translators' dump works even where the languages cannot be added */
     ew_get_language = (int (*)(void))tg_sym_lookup("EwGetLanguage", NULL, 0);
     ew_new_string_utf8 = (void *(*)(const unsigned char *, int))tg_sym_lookup("EwNewStringUtf8", NULL, 0);
     void *set_language = tg_sym_lookup("EwSetLanguage", NULL, 0);

@@ -45,7 +45,6 @@ before installing. Follow the mod's log with `pnpm tg logs -f --mod=wingsofovnia
 | [lang/](lang/README.md)                   | the translations, and how to add a language           |
 | [fonts/](fonts/README.md)                 | the font added languages are drawn with               |
 | [docs/](docs/README.md)                   | how DJI's UI handles languages, and how the mod works |
-| [tools/ew-dump/](tools/ew-dump/README.md) | dumps the UI's strings from the goggles               |
 
 Releases are built by CI from a `v<version>` tag. Their Corresponding Source (AGPL §6) is this repository plus
 tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows/ci.yml).
@@ -58,7 +57,6 @@ tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows
   ([language-system.md](docs/language-system.md#open-questions)).
 - **Stale titles after a switch:** rebuild the pages DJI keeps, or restart the UI after a pick
   ([language-system.md](docs/language-system.md#switching-static)).
-- **Translators without the NDK:** ship a prebuilt dumper with `tools/ew-dump`.
 
 ## License
 

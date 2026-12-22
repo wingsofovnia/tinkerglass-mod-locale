@@ -50,7 +50,7 @@ a language away from everyone who uses it.
 | [language-system.md](language-system.md)     | DJI's language numbers, storage, switching, the picker; the mod's picker entries and choice |
 | [fonts.md](fonts.md)                         | The UI's bitmap fonts, the missing letters, and how the mod draws them                      |
 | [patching.md](patching.md)                   | What the mod patches, how slots are found and written, timing in tinkerglass                |
-| [string-extraction.md](string-extraction.md) | Getting the UI text out of a running UI with `tools/ew-dump`                                |
+| [string-extraction.md](string-extraction.md) | The mod's "Export texts for translation" entry: how it reads every UI string in English     |
 | [pitfalls.md](pitfalls.md)                   | Traps                                                                                       |
 | [reference-builds.md](reference-builds.md)   | Per-build hashes, addresses, sizes, counts                                                  |
 

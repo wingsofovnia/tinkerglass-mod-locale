@@ -79,3 +79,7 @@ __pycache__/
 
 ### rumdl ###
 .rumdl_cache/
+
+### Locale ###
+# the English dump from the goggles (lang/README.md): DJI text, never committed
+/strings.tsv

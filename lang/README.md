@@ -10,18 +10,24 @@ starting with `_` carry metadata (`_name`, the language's own name in the list),
 
 ## Adding a language
 
-The repository holds only translations, none of DJI's own texts. You take the texts to translate from your own goggles:
+The repository holds only translations, none of DJI's own texts. You take the English texts to translate from your own
+goggles, with the mod installed:
 
-1. Set the goggles to the language you translate from: English, or whichever of the languages you know best. A string
-   DJI lacks in that language comes out in English.
+1. In the tinkerglass console (main menu → tinkerglass on the N3), open the mod's page and press
+   **Export for translation**, or run `tg dev open wingsofovnia_locale.0`. It writes every UI string in English to the
+   mod's data folder, whatever language the goggles are in.
 
-2. Dump the texts with [tools/ew-dump](../tools/ew-dump/README.md).
-
-3. Start the file, with the language's own name as the list should show it, and `<code>` its ISO 639-1 code (e.g. `uk`):
+2. Pull the file:
 
    ```sh
-   cd "$(git rev-parse --show-toplevel)" &&
-     { printf '_name\t<name>\n\n'; cat tools/ew-dump/out/strings.tsv; } > lang/<code>.tsv
+   tg adb && adb pull /data/tinkerglass/data/wingsofovnia_locale/strings.tsv
+   ```
+
+3. Start the language file, with the language's own name as the list should show it, and `<code>` its ISO 639-1 code
+   (e.g. `uk`):
+
+   ```sh
+   { printf '_name\t<name>\n\n'; cat strings.tsv; } > lang/<code>.tsv
    ```
 
 4. Translate the second column. Keep the rest of each line as it is:
@@ -45,17 +51,15 @@ screen by screen.
 3. Use one glossary. Before you translate, pick one term for each recurring concept (aircraft, goggles, remote
    controller, battery, return to home, and so on) and use it everywhere. Do not rename a term later without asking.
 
-4. Write the way a native speaker would. Do not copy the English phrasing word for word, and do not build phrases
-   from calques of it.
+4. Write the way a native speaker would. Do not copy the English phrasing word for word, and do not build phrases from
+   calques of it.
 
-5. Translate by key, not by text. The same English text under two keys can need two translations, because the
-   screens differ. Check where a key is used before you change it, and do not bulk-replace without reviewing the
-   result.
+5. Translate by key, not by text. The same English text under two keys can need two translations, because the screens
+   differ. Check where a key is used before you change it, and do not bulk-replace without reviewing the result.
 
-6. Fit the screen. The screen has room for about the length of DJI's text, so compare each translation with the line
-   you translated from. A few characters over usually fits. Shorten a label only when its meaning survives. Do not use
-   cryptic abbreviations or drop words just to fit. If a line cannot be shortened without losing meaning, leave it
-   long.
+6. Fit the screen. The screen has room for about the length of DJI's text, so compare each translation with the line you
+   translated from. A few characters over usually fits. Shorten a label only when its meaning survives. Do not use
+   cryptic abbreviations or drop words just to fit. If a line cannot be shortened without losing meaning, leave it long.
 
 ## One file for every model
 

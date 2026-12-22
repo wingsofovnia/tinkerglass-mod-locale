@@ -58,9 +58,9 @@ The files in lang/ name each UI string by its internal identifier. The
 translations are the work of the contributors listed in the repository history
 and are licensed under the same terms as Locale. The repository does not
 contain DJI's own texts: translators extract them from their own goggles with
-tools/ew-dump, for the purpose of interoperability. Rights holders who object
-to any material in this repository can open an issue, and it will be reviewed
-and removed where required.
+the mod's "Export texts for translation" entry, for the purpose of
+interoperability. Rights holders who object to any material in this repository
+can open an issue, and it will be reviewed and removed where required.
 
 No warranty
 Locale is experimental and provided free of charge, without any warranty, as
