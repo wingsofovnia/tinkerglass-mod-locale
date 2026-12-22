@@ -8,10 +8,9 @@
   *(static; live)*
 - **Addresses are base-relative, not file offsets.** In `libew_gls.so` the writable segments are 0x2000 higher in memory
   than in the file. ASLR moves the base on every load.
-- **RELRO is read-only after load** (`BIND_NOW`). `mprotect` the page, write, and protect it again.
 - **SELinux decides where code may load from.** `/data` is mounted `rw,nosuid`, not `noexec`, but under enforcing the
-  UI's domain (`dji_services`) may not map code from it (tinkerglass's checker rule `n3.data-exec`). A UI started from
-  the ADB shell runs in `su` and may.
+  UI's domain (`dji_services`) may not map code from it, which is why tinkerglass installs mods into `/vendor` on the
+  N3.
 - **Under enforcing the ADB shell cannot see other domains' processes:** `pidof` and `ps` return nothing for
   `dji_glasses` or `tgd`, and `getenforce` and `/proc/version` are denied. Ask tinkerglass (`tg status --json`) and init
   (`getprop init.svc.dji_glasses`) instead. *(live)*
@@ -20,11 +19,6 @@
 - **`EwGetLanguage()` is 0 until the UI sets a language.** Never cache it at init, and never use EW 0 as a real
   language.
 - **`EwSetLanguage` ignores the current language:** setting it again redraws nothing.
-- **Unused language slots read back as English** in DJI's storage and highlight.
-- **Many strings lack some languages:** 293 of 3,080; such a language shows English.
 - **EW state changes belong on the UI thread** (`EwSetLanguage`, `EwReconstructObjects`).
 - **tinkerglass installs assets without their folders:** `lang/uk.tsv` becomes `assets/uk.tsv`, so two assets with the
   same file name collide.
-- **Build for Android API 28.** With API 29 or later, clang emits `R_AARCH64_TLSDESC` relocations that the goggles'
-  Android 9 bionic cannot resolve: a `SIGSEGV` on the first `__thread` access.
-  *(unverified here; tinkerglass builds for API 28)*

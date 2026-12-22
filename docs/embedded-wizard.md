@@ -14,19 +14,18 @@ DJI's stock UI, `dji_glasses`, is an EW application *(static)*:
 | the runtime and software renderer (`Ew*` functions) | `libewrte_gfx_soft.11.00.so`  |
 | the host program: starts the UI, settings (`us.db`) | the `dji_glasses` executable  |
 
-The `11.00` in the runtime's name is likely the EW version (**unverified**). Everything this mod changes is in the first
-two, through their exported symbols.
+Everything this mod changes is in the first two, through their exported symbols.
 
 ## Reading `libew_gls.so`
 
 Generated code keeps Chora's names, so the exported symbols read like the original project *(static)*:
 
 - **`<Unit><Class>_<Method>`:** e.g. `DuLanguageLanguageData_OnSetIndex` is unit `DuLanguage`, class `LanguageData`,
-  method `OnSetIndex` (a property setter). `_Init`, `_ReInit` and `_Done` are the constructor, the re-init after a
+  method `OnSetIndex` (a property setter). `__Init`, `__ReInit` and `__Done` are the constructor, the re-init after a
   language change, and the destructor.
 - **Units:** EW's standard ones (`Core`, `Views`, `Effects`, `Resources`, `Graphics`, `Templates`) and DJI's (`Du…` UI,
   `Device…` device interfaces, `Mx…` shared controls, `Uav…`, `Rc…`).
-- **Prefixes:** `__vmt_<Class>` the vtable (1,935 classes), `<Unit>g<Name>` an auto object (a singleton, fetched with
+- **Prefixes:** `__vmt_<Class>` the vtable, `<Unit>g<Name>` an auto object (a singleton, fetched with
   `EwGetAutoObject`), `DuStrings*` / `_DuStrings*` the translatable strings ([ew-strings.md](ew-strings.md)), `DuFont*`
   the fonts ([fonts.md](fonts.md)).
 - **Languages** are an EW feature: a constant can carry one value per language, and `EwSetLanguage` switches all of them

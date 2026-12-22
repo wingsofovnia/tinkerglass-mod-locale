@@ -14,8 +14,8 @@ typedef struct {          /* 16 bytes */
 
 - Read with `EwLoadString(const XStringRes *)`. The code reaches the constant through `adrp` + `add` (a local static).
   *(static)*
-- Mostly debug and trace text, but also some visible text: the language selector's names, at least. Hooks on the
-  multi-language path do not reach it.
+- Mostly debug and trace text, but also some visible text ([below](#not-translated)). Hooks on the multi-language path
+  do not reach it.
 
 ## Multi-language: `XVariant` → `XVariantOfString[]`
 
@@ -90,7 +90,7 @@ static void *hook_get_variant(const void *variant) {
 ```
 
 - **Keys:** the language files name each string by its `DuStrings*` symbol ([lang/README.md](../lang/README.md)). At
-  start the mod resolves each with `dlsym` (about 3,000, a few ms) and sorts the entries by `XVariant` address.
+  start the mod resolves each symbol (about 3,000, a few ms) and sorts the entries by `XVariant` address.
 - **Untranslated strings** fall through to the runtime, which shows the default (English) entry, as above.
 - **DJI's languages** fail the test and pass straight through.
 - **`EwNewStringUtf8`** returns an EW string, the same type as the real function; the runtime owns it.
@@ -104,14 +104,15 @@ only on the Goggles 3 (newer features) and 4 only on the N3. Five strings share 
 translation of them has to be true on both
 ([reference-builds.md](reference-builds.md#dji-goggles-3-zv902-firmware-01001600)). *(live)*
 
-## Open questions
+## Not translated
 
-- Single-language texts: some visible text is `XStringRes`, which the hook does not reach. A survey logged every text
-  `libew_gls.so` loaded through its own `EwLoadString` while the menus were browsed: 1,066 texts, nearly all log
-  messages, object names, menu-tree IDs and enum names. *(live)* The ones that are probably visible:
-  - units in the OSD: `Mbps`, `ms`, `V`, `x`, `°`, `%`, `- m`;
-  - the language names in the picker (each in its own language, as intended);
-  - camera format and codec names (`RAW`, `JPEG`, `H.264`, `H.265`…) and `CH1`…`CH8`, `60 MHz`, `50Hz` / `60Hz`;
-  - a few words: `Screen Recording...`, `Unknown`, `MAX`, `SELinux Error`.
+Visible single-language (`XStringRes`) text stays as DJI compiled it. Logging every text `libew_gls.so` loaded through
+`EwLoadString` while the menus were browsed gave 1,066 texts, nearly all log messages, object names and IDs *(live)*.
+The visible ones:
 
-  Translating them could only be keyed by address, per build.
+- units in the OSD: `Mbps`, `ms`, `V`, `x`, `°`, `%`, `- m`;
+- the language names in the picker (each in its own language, as intended);
+- camera format and codec names (`RAW`, `JPEG`, `H.264`, `H.265`…) and `CH1`…`CH8`, `60 MHz`, `50Hz` / `60Hz`;
+- a few words: `Screen Recording...`, `Unknown`, `MAX`, `SELinux Error`.
+
+They could only be keyed by address, per build.

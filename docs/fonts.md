@@ -29,8 +29,7 @@ Each font `<Name>` is a set of symbols: `<Name>` (the font object, 24 B), `___<N
 `____<Name>` (the glyph pixels, compressed) and `_kc_<Name>` (kerning).
 
 Glyph table: a header entry, one entry per glyph sorted by code point, then a zero entry. The code point is the `u16` at
-`+0`; the last `u32` is the offset into the pixels; the other fields (origin, size, advance) are **unverified**.
-*(static)*
+`+0`; the last `u32` is the offset into the pixels. *(static)*
 
 A font handle, as the engine functions get it, is the font resource: 72 B in `.data.rel.ro`, magic `dtnf` at `+0`, the
 font's name (`char *`) at `+0x40`, never freed or reused. `EwFntGetMetrics` reads ascent, descent and leading at `+4`,
@@ -48,8 +47,9 @@ so their GOT slots can be taken over: *(static; live)*
 | `EwFntLoadGlyph`        | its 8-bit coverage, written to the destination |
 | `EwFntGetKerning`       | the TrueType kerning, not DJI's pairs          |
 
-Everything else passes through to the stock engine. tinkerglass's `osd_fonts` mod does the same for the OSD faces on the
-Goggles 3 (`mods/osd_fonts/goggles_font.c`).
+Everything else passes through to the stock engine. The
+[osd-fonts](https://github.com/tinkerglass-org/tinkerglass-mod-osd-fonts) mod does the same for the OSD faces on the
+Goggles 3.
 
 ## What the mod does
 
@@ -64,7 +64,3 @@ Goggles 3 (`mods/osd_fonts/goggles_font.c`).
 19, 21 and 22 px. Switching between DJI's languages and added ones, both ways, showed nothing wrong.
 
 Rejected: drawing only the missing letters in the added language. Two typefaces in one word look patchy.
-
-## Open questions
-
-- Which faces all menus use.

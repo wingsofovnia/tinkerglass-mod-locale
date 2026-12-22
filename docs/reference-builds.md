@@ -50,13 +50,13 @@ Values: [language-system.md](language-system.md).
 | ---------------------------------------------------------------------------- | --------------------------------- | ---: |
 | `DuLanguageLanguageData__Init`                                               | 0x5fdd030                         |  268 |
 | `DuLanguageLanguageData__ReInit`                                             | 0x5fdd140                         |    4 |
-| `DuLanguageLanguageData__Done`                                               | 0x5fdd150                         |      |
+| `DuLanguageLanguageData__Done`                                               | 0x5fdd150                         |   16 |
 | `DuLanguageLanguageData_OnSetIndex`                                          | 0x5fdd160                         |   24 |
-| `DuLanguageLanguageData_OnGetIndex`                                          | 0x5fdd220                         |      |
+| `DuLanguageLanguageData_OnGetIndex`                                          | 0x5fdd220                         |   64 |
 | `DuLanguageLanguageData_updateLanguage`                                      | 0x5fdd180                         |  156 |
 | `DuLanguageLanguageData_updateIndex`                                         | 0x5fdd260                         |   64 |
 | `DuLanguageLanguageSelectorDataSource__Init` / `__ReInit` / `__Done`         | 0x5fdd300 / 0x5fdd330 / 0x5fdd340 |      |
-| `DuLanguageLanguageSelectorDataSource_Size`                                  | 0x5fdd350                         |      |
+| `DuLanguageLanguageSelectorDataSource_Size`                                  | 0x5fdd350                         |    8 |
 | `DuLanguageLanguageSelectorDataSource_DisplayNameForIndex`                   | 0x5fdd360                         |  152 |
 | `DuLanguageLanguageSelectionMenuDataSource_Size` / `_At` (first-boot dialog) | 0x5fdde50 / 0x5fdde60             |      |
 | `MxBindableMenuItemSelectorDataSource__Size`                                 | 0x60fec50                         |   12 |
@@ -137,5 +137,20 @@ The language global is at 0x4d4cc (`.bss`, reached through the GOT at 0x4bac8). 
 - Five strings have different English on the two builds, among them `stitchcalibration_condition_notice_high`, which has
   a `%@` here. On the N3, the code that shows it (`DuStitchCalibrationStitchCaliStartPage_onCaliAccessErrChanged`)
   passes the text to the label as it is, with no substitution. *(static, N3)*
-- The binaries are not examined yet. One external data point: a tinkerglass issue reports stored 2 = English and 8 =
-  Portuguese in `/data/us.db` on this firmware, the same as on the N3.
+- From a function index of the 01.00.1400 and 01.00.1600 builds (names, addresses, sizes) *(static)*:
+  - `libew_gls.so` (111,954,808 B) has every symbol the mod looks up. `DuLanguageLanguageData_OnGetIndex` (64 B),
+    `_OnSetIndex` (24 B) and `DuLanguageLanguageSelectorDataSource_DisplayNameForIndex` (152 B) are the N3's sizes;
+    `DuLanguageLanguageData_updateLanguage` grew from 156 to 248 B.
+  - Identical functions are folded: `DuLanguageLanguageSelectorDataSource_Size` shares its body with
+    `DuMenuItemsSafetyFrameLeftRightDataSource_Size` (on the N3 both are `return 11`).
+  - Unlike the N3, the library calls `DisplayNameForIndex` and `Size` directly, through the PLT, not only through the
+    vtable. The mod takes over those `JUMP_SLOT`s too.
+  - `libewrte_gfx_soft.11.00.so` is unchanged since 01.00.1400 and a different build from the N3's: the `EwFnt*`
+    functions differ in size, and the runtime still calls them through its own PLT.
+- Other mods that run on this firmware rely on the same layouts as this mod *(unverified here)*:
+  [analog](https://github.com/tinkerglass-org/tinkerglass-mod-analog) patches a picker data source's vtable at +0x58
+  (`Size`) and +0x60, and takes over a property setter's GOT slot;
+  [aircraft-list](https://github.com/tinkerglass-org/tinkerglass-mod-aircraft-list) wraps a data source's `At` by symbol
+  and finds its fields at the N3's offsets; [osd-fonts](https://github.com/tinkerglass-org/tinkerglass-mod-osd-fonts)
+  reads the font resource (`dtnf` at `+0`, name at `+0x40`) and writes the glyph destination as `fonts.md` describes.
+- A tinkerglass issue reports stored 2 = English and 8 = Portuguese in `/data/us.db` on this firmware, as on the N3.

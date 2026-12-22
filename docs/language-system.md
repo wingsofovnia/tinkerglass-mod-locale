@@ -21,8 +21,8 @@
 |       10 |   11 |      9 | Русский   |
 
 - The numbers are *static*: all three tables below were read.
-- The names are **unverified**. They follow DJI's usual order. English = EW 4 / stored 2 is *live*, and stored 8 =
-  Portuguese has been reported on a Goggles 3.
+- English (EW 4, stored 2) is *live*; stored 8 = Portuguese was reported on a Goggles 3. The other names are
+  **unverified**: the picker shows Français directly above Italiano *(live)*, so rows 5–8 may be in another order.
 - EW 0, 1 and 2 are unused.
 
 Three tables in `libew_gls.so` `.rodata` map between the numbers *(static)*:
@@ -49,9 +49,8 @@ The unused slots read back as English (stored 2), and are highlighted as index 2
 2. **`updateLanguage`:**
    - maps the index through T1 and calls `EwSetLanguage`;
    - maps `EwGetLanguage()` through T2;
-   - calls `DeviceUserSettingsLanguage_OnSetValue(EwGetAutoObject(DeviceUserSettingsgLanguage), stored)`.
-
-   `dji_glasses` then writes `us.db` (`gs_set_language_value`); that hop is **unverified**.
+   - calls `DeviceUserSettingsLanguage_OnSetValue(EwGetAutoObject(DeviceUserSettingsgLanguage), stored)`, which ends up
+     in `us.db`.
 
    Because the stored value comes from `EwGetLanguage()`, not from the index, anything that changes `EwSetLanguage`'s
    argument also changes what DJI saves. *(live: forcing EW 1 saved English)*
@@ -59,10 +58,8 @@ The unused slots read back as English (stored 2), and are highlighted as index 2
 3. **`EwSetLanguage(id)`:** returns if `id` is already current. Otherwise it stores `id` and calls
    `EwReconstructObjects`.
 
-4. **`EwReconstructObjects`:** walks the runtime's global object list and calls `vtable[+0x48]` (`_ReInit`) on each
-   object (`node + 8`).
-
-5. **Each `_ReInit`** fetches its strings again. That is EW's generated-code pattern, **unverified** class by class.
+4. **`EwReconstructObjects`:** walks the runtime's global object list and calls `vtable[+0x48]` (`__ReInit`) on each
+   object (`node + 8`), which fetches its strings again.
 
 Not everything follows: some page titles keep the old language until the UI restarts, e.g. Settings → Safety stays
 "Safety" after English → Deutsch. The menu definitions fetch their titles again on every pop-up
@@ -73,9 +70,8 @@ The language global is in the runtime's `.bss`, so `EwGetLanguage()` returns 0 u
 
 ## Boot
 
-`gs_init_language` (in the `dji_glasses` executable) reads `us.db`, and `DeviceUserSettingsLanguageValue_Push` hands the
-value to EW (both **unverified** beyond their names and log strings). `DuOSDView_onLanguageChanged` then maps the stored
-value to an EW language with a jump table and calls `EwSetLanguage`. *(static; live: the `EwSetLanguage(4)` at start)*
+`dji_glasses` reads the stored value from `us.db`, and `DuOSDView_onLanguageChanged` maps it to an EW language with a
+jump table and calls `EwSetLanguage`. *(static; live: the `EwSetLanguage(4)` at start)*
 
 ## Who reads the language
 
@@ -97,7 +93,7 @@ the PLT, and those relocations are in Android's packed format (`DT_ANDROID_RELA`
 
 | Slot                  | Method                                                                                                           |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| +0x40 / +0x48 / +0x50 | `_Init` / `_ReInit` / `_Done`                                                                                    |
+| +0x40 / +0x48 / +0x50 | `__Init` / `__ReInit` / `__Done`                                                                                 |
 | +0x58                 | `DuLanguageLanguageSelectorDataSource_Size`: returns 11                                                          |
 | +0x60                 | `DuLanguageLanguageSelectorDataSource_DisplayNameForIndex`                                                       |
 | +0x68 … +0x88         | inherited `MxBindableMenuItemSelectorDataSource_` `Min`, `Max`, `Enabled`/`Visible`/`ItemStateAttributeForIndex` |
@@ -122,7 +118,7 @@ What fixes the count at 11:
 The mod works around them ([Added languages](#added-languages)).
 
 The first-boot language dialog (`DuLanguageLanguageSelectionDialog`) has its own data source
-(`DuLanguageLanguageSelectionMenuDataSource_Size` / `_At`). *(static)*
+(`DuLanguageLanguageSelectionMenuDataSource_Size` / `_At`), which the mod does not patch. *(static)*
 
 ## Added languages
 
@@ -140,8 +136,8 @@ redraw. *(live)*
 
 ### A row per added language
 
-Added language `k` is row `11 + k`. tinkerglass's `analog` mod adds a row to another stock list the same way
-(`mods/analog/aircraft_switch.c`).
+Added language `k` is row `11 + k`. The [analog](https://github.com/tinkerglass-org/tinkerglass-mod-analog) mod adds a
+row to another stock list the same way.
 
 | Patch     | Where                                                         | Change                                                                                                                                 |
 | --------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -153,7 +149,8 @@ Added language `k` is row `11 + k`. tinkerglass's `analog` mod adds a row to ano
 - **Rows from 11 stay away from stock code:** `updateLanguage` would map them to EW 0 and save English.
 - **Store -1 before a DJI row:** the original `OnSetIndex` skips an index equal to the stored one, which the getter
   keeps current.
-- **Patch `DisplayNameForIndex` before `Size`**, so a failure never shows a row the original would panic on.
+- **Patch `DisplayNameForIndex` before `Size`**, so a failure never shows a row the original would panic on. Where the
+  library also calls the two directly (the Goggles 3), their PLT slots get the same hooks, in the same order.
 
 Verified on the goggles: the rows, the highlight, switching both ways, and "Мова: Українська" in Settings. *(live)*
 
@@ -168,8 +165,3 @@ last DJI language, and the mod keeps its own record:
   own call does the re-apply, on the UI thread.
 
 Verified on the goggles: chosen, power-cycled with tinkerglass starting at boot, came back in it. *(live)*
-
-## Open questions
-
-- The first-boot language dialog still lists only DJI's languages. Likely moot: it appears after setup or a factory
-  reset, when tinkerglass is not running yet (a reset wipes `/data/tinkerglass`; **unverified**).
