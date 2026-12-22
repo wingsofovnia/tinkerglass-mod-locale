@@ -184,6 +184,18 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
         { NULL, NULL, NULL, NULL, 0 },
     };
     void **vmt_size = (void **)(vmt + VMT_SIZE), **vmt_name = (void **)(vmt + VMT_DISPLAY_NAME);
+    /* Direct (PLT) calls skip the vtable. The N3's libew_gls.so has none; the Goggles 3's has one to
+     * each (docs/reference-builds.md). Taken over too where present, or a direct call could ask the
+     * original for an added row and panic. */
+    got_slot direct_name[] = {
+        { "DuLanguageLanguageSelectorDataSource_DisplayNameForIndex", (void *)hook_display_name,
+          (void **)&real_display_name, display_name, 0 },
+        { NULL, NULL, NULL, NULL, 0 },
+    };
+    got_slot direct_size[] = {
+        { "DuLanguageLanguageSelectorDataSource_Size", (void *)hook_size, (void **)&real_size, size, 0 },
+        { NULL, NULL, NULL, NULL, 0 },
+    };
 
     /* All or nothing: a partial set could, say, show a row whose pick reaches DJI's code and saves
      * English. So every slot is checked before any is written. */
@@ -200,13 +212,16 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
     /* A write can still fail (mprotect). Size goes last and only after DisplayNameForIndex, so a
      * failure never shows a row the original panics on. */
     int fonts_done = got_patch("libewrte", font_slots()), ui_done = got_patch("libew_gls.so", slots);
+    int direct = got_patch("libew_gls.so", direct_name);
     int picker_done = got_poke(vmt_name, display_name, (void *)hook_display_name) &&
                       got_poke(vmt_size, size, (void *)hook_size);
+    if (picker_done) direct += got_patch("libew_gls.so", direct_size);
     if (fonts_done != 4 || ui_done != 4 || !picker_done) {
         TG_LOG(H, TG_ERROR, "partly installed: a write failed (UI %d/4, fonts %d/4, picker %s)", ui_done, fonts_done,
                picker_done ? "ok" : "not patched");
         return 0;
     }
-    TG_LOG(H, TG_INFO, "ready: %d language(s), chosen: %s", g_nlang, g_cur >= 0 ? g_lang[g_cur].code : "DJI's");
+    TG_LOG(H, TG_INFO, "ready: %d language(s), chosen: %s, direct picker calls: %d/2", g_nlang,
+           g_cur >= 0 ? g_lang[g_cur].code : "DJI's", direct);
     return 0;
 }
