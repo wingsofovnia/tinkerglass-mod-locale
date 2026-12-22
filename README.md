@@ -10,7 +10,8 @@ the running UI's memory.
 
 The languages the mod adds to the goggles:
 
-- Українська (Ukrainian)
+- Українська (Ukrainian) ![i18n: Refined](https://img.shields.io/badge/i18n-Refined-yellow)
+- Polski (Polish) ![i18n: Draft](https://img.shields.io/badge/i18n-Draft-lightgrey)
 
 To add one, see [lang/README.md](lang/README.md#adding-a-language).
 

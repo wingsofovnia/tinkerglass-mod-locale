@@ -9,7 +9,7 @@
   "name": "Locale",
   "version": "0.1.0",
   "summary": "Adds extra system languages to the goggles' native interface.",
-  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian).",
+  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian), Polski (Polish).",
   "authors": [
     {
       "name": "Illia Ovchynnikov",
