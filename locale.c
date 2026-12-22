@@ -130,7 +130,11 @@ static void hook_set_index(void *self, int index) {
     real_set_index(self, index);
 }
 
-static int hook_size(void *self) { return real_size(self) + g_nlang; }
+/* Added rows start at FIRST_ROW: on a list of any other length they would hide or misname DJI's rows. */
+static int hook_size(void *self) {
+    int n = real_size(self);
+    return n == FIRST_ROW ? n + g_nlang : n;
+}
 
 static void *hook_display_name(void *self, int index) {
     int k = index - FIRST_ROW;
