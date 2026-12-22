@@ -94,8 +94,8 @@ static int load(const char *path, lang *l) {
             else skipped++;
         }
     }
-    if (!l->name) {
-        TG_LOG(H, TG_WARN, "%s: no _name; skipped", path);
+    if (!l->name || !*l->name) {
+        TG_LOG(H, TG_WARN, "%s: no or empty _name; skipped", path);
         free(l->entries);
         free(buf);
         return -1;
