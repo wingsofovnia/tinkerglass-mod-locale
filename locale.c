@@ -175,13 +175,13 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
         return 0;
     }
 
-    /* the string hook first, so no EW 1 fetch can miss it; the language switch last */
+    /* All written here, before EW starts, so their order does not matter. */
     got_slot slots[] = {
-        { "EwGetVariantOfString", (void *)hook_get_variant, (void **)&real_get_variant, get_variant, 0 },
-        { "DuLanguageLanguageData_OnGetIndex", (void *)hook_get_index, (void **)&real_get_index, get_index, 0 },
-        { "DuLanguageLanguageData_OnSetIndex", (void *)hook_set_index, (void **)&real_set_index, set_index, 0 },
-        { "EwSetLanguage", (void *)hook_set_language, (void **)&real_set_language, set_language, 0 },
-        { NULL, NULL, NULL, NULL, 0 },
+        { "EwGetVariantOfString", (void *)hook_get_variant, (void **)&real_get_variant, get_variant, 0, 0 },
+        { "DuLanguageLanguageData_OnGetIndex", (void *)hook_get_index, (void **)&real_get_index, get_index, 0, 0 },
+        { "DuLanguageLanguageData_OnSetIndex", (void *)hook_set_index, (void **)&real_set_index, set_index, 0, 0 },
+        { "EwSetLanguage", (void *)hook_set_language, (void **)&real_set_language, set_language, 0, 0 },
+        { NULL, NULL, NULL, NULL, 0, 0 },
     };
     void **vmt_size = (void **)(vmt + VMT_SIZE), **vmt_name = (void **)(vmt + VMT_DISPLAY_NAME);
     /* Direct (PLT) calls skip the vtable. The N3's libew_gls.so has none; the Goggles 3's has one to
@@ -189,39 +189,47 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
      * original for an added row and panic. */
     got_slot direct_name[] = {
         { "DuLanguageLanguageSelectorDataSource_DisplayNameForIndex", (void *)hook_display_name,
-          (void **)&real_display_name, display_name, 0 },
-        { NULL, NULL, NULL, NULL, 0 },
+          (void **)&real_display_name, display_name, 0, 0 },
+        { NULL, NULL, NULL, NULL, 0, 0 },
     };
     got_slot direct_size[] = {
-        { "DuLanguageLanguageSelectorDataSource_Size", (void *)hook_size, (void **)&real_size, size, 0 },
-        { NULL, NULL, NULL, NULL, 0 },
+        { "DuLanguageLanguageSelectorDataSource_Size", (void *)hook_size, (void **)&real_size, size, 0, 0 },
+        { NULL, NULL, NULL, NULL, 0, 0 },
     };
 
     /* All or nothing: a partial set could, say, show a row whose pick reaches DJI's code and saves
-     * English. So every slot is checked before any is written. */
+     * English. So every slot is checked before any is written, with the test got_poke applies. */
     int ui = got_check("libew_gls.so", slots), fonts = got_check("libewrte", font_slots());
-    int vt = (*vmt_size == size) + (*vmt_name == display_name);
-    if (ui != 4 || fonts != 4 || vt != 2) {
-        TG_LOG(H, TG_ERROR, "not installed: unexpected slots (UI %d/4, fonts %d/4, picker %d/2): other firmware or another mod",
-               ui, fonts, vt);
+    int vt = (*vmt_size == size && got_in_relro(vmt_size)) + (*vmt_name == display_name && got_in_relro(vmt_name));
+    int direct = got_check("libew_gls.so", direct_name) + got_check("libew_gls.so", direct_size);
+    int name_found = got_found(direct_name), size_found = got_found(direct_size), direct_found = name_found + size_found;
+    if (ui != 4 || fonts != 4 || vt != 2 || direct != direct_found) {
+        TG_LOG(H, TG_ERROR,
+               "not installed: unexpected slots (UI %d/4, fonts %d/4, picker %d/2, direct %d/%d): other firmware or another mod",
+               ui, fonts, vt, direct, direct_found);
         return 0;
     }
     real_size = size;
     real_display_name = display_name;
-    real_set_language = set_language; /* hook_set_index calls it even if a write below fails */
-    /* A write can still fail (mprotect). Size goes last and only after DisplayNameForIndex, so a
-     * failure never shows a row the original panics on. */
-    int fonts_done = got_patch("libewrte", font_slots()), ui_done = got_patch("libew_gls.so", slots);
-    int direct = got_patch("libew_gls.so", direct_name);
-    int picker_done = got_poke(vmt_name, display_name, (void *)hook_display_name) &&
-                      got_poke(vmt_size, size, (void *)hook_size);
-    if (picker_done) direct += got_patch("libew_gls.so", direct_size);
-    if (fonts_done != 4 || ui_done != 4 || !picker_done) {
-        TG_LOG(H, TG_ERROR, "partly installed: a write failed (UI %d/4, fonts %d/4, picker %s)", ui_done, fonts_done,
-               picker_done ? "ok" : "not patched");
+    real_set_language = set_language; /* hook_set_index calls it */
+    /* A write can still fail (mprotect). Size goes last and only after every DisplayNameForIndex
+     * slot, so a failure never shows a row the original panics on. */
+    int ok = got_patch("libewrte", font_slots()) == 4 && got_patch("libew_gls.so", slots) == 4 &&
+             got_patch("libew_gls.so", direct_name) == name_found &&
+             got_poke(vmt_name, display_name, (void *)hook_display_name) &&
+             got_poke(vmt_size, size, (void *)hook_size) &&
+             got_patch("libew_gls.so", direct_size) == size_found;
+    if (!ok) { /* undo in reverse, Size first */
+        got_restore("libew_gls.so", direct_size);
+        got_poke(vmt_size, (void *)hook_size, size);
+        got_poke(vmt_name, (void *)hook_display_name, display_name);
+        got_restore("libew_gls.so", direct_name);
+        got_restore("libew_gls.so", slots);
+        got_restore("libewrte", font_slots());
+        TG_LOG(H, TG_ERROR, "not installed: a write failed; the slots written were put back");
         return 0;
     }
     TG_LOG(H, TG_INFO, "ready: %d language(s), chosen: %s, direct picker calls: %d/2", g_nlang,
-           g_cur >= 0 ? g_lang[g_cur].code : "DJI's", direct);
+           g_cur >= 0 ? g_lang[g_cur].code : "DJI's", direct_found);
     return 0;
 }

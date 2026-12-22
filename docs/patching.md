@@ -14,9 +14,10 @@ system file is modified; the mod keeps only its own files (the choice, exports) 
 | `libew_gls.so` | the same two, where the library also calls them directly (not on the N3)             | PLT    | a direct call must not reach the original for an added row        |
 | `libewrte`     | `EwFntIsGlyphAvailable`, `EwFntGetGlyphMetrics`, `EwFntLoadGlyph`, `EwFntGetKerning` | PLT    | [the letters](fonts.md#drawing-other-letters)                     |
 
-Every slot is checked before any is written: it must hold the expected function. If one does not (another mod's wrapper,
-other firmware), the mod patches nothing and logs which group failed. A partial set could misbehave, e.g. show a picker
-row whose pick reaches DJI's code and saves English.
+Every slot is checked before any is written: every relocation of a symbol must hold the expected function, in RELRO. If
+one does not (another mod's wrapper, other firmware), the mod patches nothing and logs which group failed. If a write
+fails later, the slots already written are put back. A partial set could misbehave, e.g. show a picker row whose pick
+reaches DJI's code and saves English.
 
 ## Finding slots
 

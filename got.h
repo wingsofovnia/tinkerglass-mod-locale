@@ -6,7 +6,8 @@
  *
  * Adapted from tinkerglass device/core/display/doubletap.h (Copyright (c) 2026 Zuim,
  * AGPL-3.0-or-later, https://github.com/tinkerglass-org/tinkerglass).
- * Modified by Illia Ovchynnikov, 2026: GLOB_DAT and packed relocations, slot checks, got_poke.
+ * Modified by Illia Ovchynnikov, 2026: GLOB_DAT and packed relocations, slot checks, got_poke,
+ * restore.
  */
 #ifndef LOCALE_GOT_H
 #define LOCALE_GOT_H
@@ -21,15 +22,18 @@
 typedef struct {
     const char *sym;
     void *hook;
-    void **real;   /* receives the function the slot held */
-    void *expect;  /* the function the slot must hold */
-    int done;
+    void **real;   /* receives expect before any write, so a hook can call it at once */
+    void *expect;  /* the function every slot of sym must hold */
+    int done;      /* relocations of sym that passed (check) or were written (patch, restore) */
+    int found;     /* relocations of sym */
 } got_slot;
+
+enum { GOT_CHECK, GOT_PATCH, GOT_RESTORE };
 
 typedef struct {
     const char *lib; /* the start of the object's file name, e.g. "libew_gls.so" */
     got_slot *slots; /* ends with a NULL sym */
-    int dry;         /* only check: done = the slot holds expect */
+    int mode;
 } got_patch_q;
 
 typedef struct {
@@ -67,20 +71,19 @@ static inline int got_poke(void **slot, void *expect, void *value) {
     return 1;
 }
 
-/* One relocation: patch it if it is a JUMP_SLOT / GLOB_DAT of a symbol in the list. */
-static inline void got_visit(uintptr_t base, const ElfW(Sym) *symtab, const char *strtab, got_slot *slots, int dry,
+/* One relocation: if it is a JUMP_SLOT / GLOB_DAT of a symbol in the list, check, patch or restore it. */
+static inline void got_visit(uintptr_t base, const ElfW(Sym) *symtab, const char *strtab, got_slot *slots, int mode,
                              uint64_t r_offset, uint64_t r_info) {
     unsigned type = ELF64_R_TYPE(r_info);
     if (type != R_AARCH64_JUMP_SLOT && type != R_AARCH64_GLOB_DAT) return;
     const char *s = strtab + symtab[ELF64_R_SYM(r_info)].st_name;
     for (got_slot *sl = slots; sl->sym; sl++) {
         if (strcmp(s, sl->sym)) continue; /* every slot of the symbol */
-        if (dry) {
-            if (*(void **)(base + r_offset) == sl->expect) sl->done = 1;
-        } else if (got_poke((void **)(base + r_offset), sl->expect, sl->hook)) {
-            *sl->real = sl->expect;
-            sl->done = 1;
-        }
+        void **slot = (void **)(base + r_offset);
+        sl->found++;
+        if (mode == GOT_CHECK) sl->done += *slot == sl->expect && got_in_relro(slot); /* what got_poke needs */
+        else if (mode == GOT_PATCH) sl->done += got_poke(slot, sl->expect, sl->hook);
+        else sl->done += got_poke(slot, sl->hook, sl->expect);
         return;
     }
 }
@@ -102,7 +105,7 @@ static inline int64_t got_sleb(const uint8_t **p, const uint8_t *end) {
 /* Android's packed relocations (DT_ANDROID_RELA, "APS2"; bionic linker/linker_reloc_iterators.h):
  * SLEB128 groups of relocations sharing an offset delta, info or addend. */
 static inline void got_visit_aps2(uintptr_t base, const ElfW(Sym) *symtab, const char *strtab, got_slot *slots,
-                                  int dry, const uint8_t *p, size_t size) {
+                                  int mode, const uint8_t *p, size_t size) {
     enum { BY_INFO = 1, BY_OFFSET_DELTA = 2, BY_ADDEND = 4, HAS_ADDEND = 8 };
     const uint8_t *end = p + size;
     if (size < 4 || memcmp(p, "APS2", 4)) return;
@@ -119,7 +122,7 @@ static inline void got_visit_aps2(uintptr_t base, const ElfW(Sym) *symtab, const
             offset += (flags & BY_OFFSET_DELTA) ? (uint64_t)delta : (uint64_t)got_sleb(&p, end);
             if (!(flags & BY_INFO)) info = (uint64_t)got_sleb(&p, end);
             if ((flags & HAS_ADDEND) && !(flags & BY_ADDEND)) got_sleb(&p, end);
-            got_visit(base, symtab, strtab, slots, dry, offset, info);
+            got_visit(base, symtab, strtab, slots, mode, offset, info);
         }
     }
 }
@@ -154,25 +157,39 @@ static inline int got_patch_cb(struct dl_phdr_info *info, size_t size, void *dat
     if (!symtab || !strtab) return 1;
     /* PLT calls (JUMP_SLOT) and function addresses taken through the GOT (GLOB_DAT) */
     uintptr_t b = (uintptr_t)info->dlpi_addr;
-    for (size_t r = 0; jmprel && r < pltrelsz / sizeof *jmprel; r++) got_visit(b, symtab, strtab, q->slots, q->dry, jmprel[r].r_offset, jmprel[r].r_info);
-    for (size_t r = 0; rela && r < relasz / sizeof *rela; r++) got_visit(b, symtab, strtab, q->slots, q->dry, rela[r].r_offset, rela[r].r_info);
-    if (packed) got_visit_aps2(b, symtab, strtab, q->slots, q->dry, packed, packedsz);
+    for (size_t r = 0; jmprel && r < pltrelsz / sizeof *jmprel; r++) got_visit(b, symtab, strtab, q->slots, q->mode, jmprel[r].r_offset, jmprel[r].r_info);
+    for (size_t r = 0; rela && r < relasz / sizeof *rela; r++) got_visit(b, symtab, strtab, q->slots, q->mode, rela[r].r_offset, rela[r].r_info);
+    if (packed) got_visit_aps2(b, symtab, strtab, q->slots, q->mode, packed, packedsz);
     return 1;
 }
 
-static inline int got_run(const char *lib, got_slot *slots, int dry) {
-    got_patch_q q = { lib, slots, dry };
+/* The number of symbols with at least one relocation, all of which passed. */
+static inline int got_run(const char *lib, got_slot *slots, int mode) {
+    got_patch_q q = { lib, slots, mode };
     int n = 0;
-    for (got_slot *sl = slots; sl->sym; sl++) sl->done = 0;
+    for (got_slot *sl = slots; sl->sym; sl++) {
+        sl->done = sl->found = 0;
+        if (mode == GOT_PATCH) *sl->real = sl->expect;
+    }
     dl_iterate_phdr(got_patch_cb, &q);
-    for (got_slot *sl = slots; sl->sym; sl++) n += sl->done;
+    for (got_slot *sl = slots; sl->sym; sl++) n += sl->found && sl->done == sl->found;
     return n;
 }
 
-/* The number of slots found holding their expected function; nothing is written. */
-static inline int got_check(const char *lib, got_slot *slots) { return got_run(lib, slots, 1); }
+/* Symbols whose every slot holds expect, in RELRO; nothing is written. */
+static inline int got_check(const char *lib, got_slot *slots) { return got_run(lib, slots, GOT_CHECK); }
 
-/* Returns the number of slots patched. */
-static inline int got_patch(const char *lib, got_slot *slots) { return got_run(lib, slots, 0); }
+/* Symbols whose every slot was patched. */
+static inline int got_patch(const char *lib, got_slot *slots) { return got_run(lib, slots, GOT_PATCH); }
+
+/* Puts expect back in every slot that holds the hook. */
+static inline void got_restore(const char *lib, got_slot *slots) { got_run(lib, slots, GOT_RESTORE); }
+
+/* Symbols with at least one slot, after a check, patch or restore. */
+static inline int got_found(const got_slot *slots) {
+    int n = 0;
+    for (; slots->sym; slots++) n += slots->found > 0;
+    return n;
+}
 
 #endif

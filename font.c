@@ -190,11 +190,11 @@ int font_init(const tg_host *host, int (*get_language)(void), int ew_lang) {
     g_tt_cap = y1 - y0;
 
     got_slot slots[] = {
-        { "EwFntIsGlyphAvailable", (void *)hook_available, (void **)&real_available, tg_sym_lookup("EwFntIsGlyphAvailable", NULL, 0), 0 },
-        { "EwFntGetGlyphMetrics", (void *)hook_metrics, (void **)&real_metrics, tg_sym_lookup("EwFntGetGlyphMetrics", NULL, 0), 0 },
-        { "EwFntLoadGlyph", (void *)hook_load, (void **)&real_load, tg_sym_lookup("EwFntLoadGlyph", NULL, 0), 0 },
-        { "EwFntGetKerning", (void *)hook_kerning, (void **)&real_kerning, tg_sym_lookup("EwFntGetKerning", NULL, 0), 0 },
-        { NULL, NULL, NULL, NULL, 0 },
+        { "EwFntIsGlyphAvailable", (void *)hook_available, (void **)&real_available, tg_sym_lookup("EwFntIsGlyphAvailable", NULL, 0), 0, 0 },
+        { "EwFntGetGlyphMetrics", (void *)hook_metrics, (void **)&real_metrics, tg_sym_lookup("EwFntGetGlyphMetrics", NULL, 0), 0, 0 },
+        { "EwFntLoadGlyph", (void *)hook_load, (void **)&real_load, tg_sym_lookup("EwFntLoadGlyph", NULL, 0), 0, 0 },
+        { "EwFntGetKerning", (void *)hook_kerning, (void **)&real_kerning, tg_sym_lookup("EwFntGetKerning", NULL, 0), 0, 0 },
+        { NULL, NULL, NULL, NULL, 0, 0 },
     };
     memcpy(g_slots, slots, sizeof slots);
     TG_LOG(H, TG_INFO, "font: %s", path);
