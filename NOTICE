@@ -1,3 +1,15 @@
+Locale (wingsofovnia_locale): a tinkerglass mod that adds languages to the
+stock user interface of DJI FPV goggles
+Copyright (c) 2026 Illia Ovchynnikov
+
+Licensed under the GNU Affero General Public License v3.0 or later. See LICENSE.
+Third-party code and fonts (Open Sans, stb_truetype) and their licenses are
+listed in THIRD-PARTY-NOTICES.
+
+Locale contains code from tinkerglass (https://github.com/tinkerglass-org/tinkerglass)
+and is built against its mod SDK. The tinkerglass NOTICE follows unchanged:
+
+===============================================================================
 tinkerglass — mod platform for DJI Goggles 3
 Copyright (c) 2026 Zuim
 
@@ -25,3 +37,36 @@ Licensed under the GNU Affero General Public License v3.0 or later. See LICENSE.
 
 Not affiliated with, authorized, or endorsed by DJI. DJI, Goggles 3, and related
 product names are trademarks of SZ DJI Technology Co., Ltd.
+===============================================================================
+
+Independent project
+Locale is an unofficial, non-commercial hobby project. It is not affiliated
+with, authorized, sponsored or endorsed by SZ DJI Technology Co., Ltd. ("DJI")
+or TARA Systems GmbH. DJI, DJI Goggles 3, DJI Goggles N3 and related names are
+trademarks of SZ DJI Technology Co., Ltd. Embedded Wizard is a product of
+TARA Systems GmbH. These names are used only to say which products the mod
+works with.
+
+What the mod does and does not contain
+No DJI software, firmware, files, fonts or images are included in or
+distributed with Locale. On the user's own goggles it changes, while it runs,
+only the memory of the running stock UI process, to let that UI show added
+languages. It does not modify any DJI file on the goggles.
+
+Texts and translations
+The files in lang/ name each UI string by its internal identifier. The
+translations are the work of the contributors listed in the repository history
+and are licensed under the same terms as Locale. The repository does not
+contain DJI's own texts: translators extract them from their own goggles with
+tools/ew-dump, for the purpose of interoperability. Rights holders who object
+to any material in this repository can open an issue, and it will be reviewed
+and removed where required.
+
+No warranty
+Locale is experimental and provided free of charge, without any warranty, as
+set out in sections 15 and 16 of the license. Use it at your own risk. Where
+the applicable law does not allow liability to be excluded (for example for
+intent, gross negligence or injury to life, body or health), liability is
+limited to the extent that law allows. Translations can be incomplete or
+wrong: for safety-relevant messages, check DJI's English text and official
+documentation. Using mods may affect DJI's manufacturer warranty or support.
