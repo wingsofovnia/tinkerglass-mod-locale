@@ -37,6 +37,9 @@ goggles, with the mod installed:
 
 5. Delete the lines you did not translate before you commit, so that no DJI text enters the repository.
 
+6. Add the language, as its own name and in English, to the list in [README.md](../README.md#languages) and to the
+   `Languages:` sentence at the end of `description` in [mod.json](../mod.json).
+
 A translation does not have to be complete: any string the file lacks shows DJI's English text, so a language can grow
 screen by screen.
 

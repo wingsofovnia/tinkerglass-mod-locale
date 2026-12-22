@@ -8,8 +8,8 @@
   "id": "wingsofovnia_locale",
   "name": "Locale",
   "version": "0.1.0",
-  "summary": "The goggles' own DJI menus in languages DJI doesn't ship.",
-  "description": "Translates the text of DJI's stock menus, settings and messages on the goggles into languages the factory firmware does not offer. Text without a translation stays in the goggles' own language. The translation is applied in the running UI; nothing on the goggles' system partitions is changed.",
+  "summary": "Adds extra system languages to the goggles' native interface.",
+  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian).",
   "authors": [
     {
       "name": "Illia Ovchynnikov",
@@ -20,7 +20,11 @@
   "maturity": "alpha",
   "default": false,
   "capabilities": [
-    "adds languages to DJI's language list and shows DJI's menus, settings and messages in them, by changing the running stock UI in memory"
+    "adds rows to DJI's native language picker",
+    "answers DJI's menu texts from its language files while one of its languages is picked",
+    "draws the added languages in Open Sans, as DJI's native fonts lack some of their letters",
+    "remembers the picked language across restarts, in its data folder",
+    "for translators, its page can export the English menu texts to its data folder"
   ],
   "build": {
     "preload": {

@@ -4,8 +4,15 @@ A [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod that adds la
 of the DJI Goggles N3 and Goggles 3. DJI's own languages are not changed, and no DJI or system file is: the mod works in
 the running UI's memory.
 
-**Status:** alpha, not released yet; tested on the Goggles N3, firmware 01.00.0900, only. Languages: Ukrainian (in
-progress).
+**Status:** alpha, not released yet; tested on the Goggles N3, firmware 01.00.0900, only.
+
+## Languages
+
+The languages the mod adds to the goggles:
+
+- Українська (Ukrainian)
+
+To add one, see [lang/README.md](lang/README.md#adding-a-language).
 
 ## Use
 
