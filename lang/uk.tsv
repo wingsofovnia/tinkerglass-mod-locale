@@ -61,9 +61,9 @@ DuStringsfpv_about_dynamic_drone_update_none_checklist_wa520	Динамічна 
 DuStringsfpv_about_dynamic_drone_update_none_dialog_content_wa520	Динамічна база даних безпеки дрона недоступна. Підключіть окуляри до DJI Fly на мобільному пристрої й оновіть
 DuStringsfpv_about_dynamic_googles_safedata_content	Дані безпеки окулярів
 DuStringsfpv_about_dynamic_googles_update_low_capsule	Версія динамічної бази даних безпеки окулярів застаріла
-DuStringsfpv_about_dynamic_googles_update_low_checklist	Версія динамічної бази даних безпеки окулярів застаріла. Щоб оновити, перейдіть у «Налаштування» > «Про пристрій»
+DuStringsfpv_about_dynamic_googles_update_low_checklist	Версія динамічної бази даних безпеки окулярів застаріла. Щоб оновити, перейдіть у Налаштування > Про пристрій
 DuStringsfpv_about_dynamic_googles_update_none_capsule	Динамічна база даних безпеки окулярів недоступна
-DuStringsfpv_about_dynamic_googles_update_none_checklist	Динамічна база даних безпеки окулярів недоступна. Щоб оновити, перейдіть у «Налаштування» > «Про пристрій»
+DuStringsfpv_about_dynamic_googles_update_none_checklist	Динамічна база даних безпеки окулярів недоступна. Щоб оновити, перейдіть у Налаштування > Про пристрій
 DuStringsfpv_about_dynamic_safedata_check_updates_btn	Пошук оновлень
 DuStringsfpv_about_dynamic_safedata_download_dialog_content	Доступне оновлення динамічної бази даних безпеки. Завантажити з дрона?
 DuStringsfpv_about_dynamic_safedata_latest_version_dialog_content	Динамічна база безпеки актуальна
@@ -118,7 +118,7 @@ DuStringsfpv_activetrack_not_change_fov	FocusTrack лише для FOV %@
 DuStringsfpv_air_uint_overheated_hibernation_dialog_content	Air Unit перегрівся й переходить у режим сну. Зачекайте, поки він охолоне
 DuStringsfpv_air_unit__temperature_too_high_toast	Енергоощадний режим Air Unit вимкнено. Air Unit перегріється, якщо дрон довго не запускатиме гвинти
 DuStringsfpv_airunit_auto_low_power_capsule	Air Unit: енергоощадність
-DuStringsfpv_airunit_auto_low_power_checklist	Air Unit в енергоощадному режимі. Запис відео неможливий. Запустіть гвинти або вимкніть енергоощадний режим у розділі «Керування»
+DuStringsfpv_airunit_auto_low_power_checklist	Air Unit в енергоощадному режимі. Запис відео неможливий. Запустіть гвинти або вимкніть енергоощадний режим у розділі "Керування"
 DuStringsfpv_airunit_basic_flight_chips_temperature_dangerous_landing_dialogue_content	Air Unit перегрівся. Автоматична посадка...
 DuStringsfpv_airunit_basic_flight_chips_temperature_dangerous_poweroff_dialogue_content	Air Unit довго простоює. Автоматичне вимкнення для охолодження...
 DuStringsfpv_airunit_basic_flight_chips_temperature_warning_rth_dialogue_content	Air Unit перегрівся. Зменшення споживання енергії й автоматичне повернення додому...
@@ -262,7 +262,7 @@ DuStringsfpv_checklist_geo_awareness_degrade_database_load_fail_wa520	Не вд�
 DuStringsfpv_checklist_geo_awareness_degrade_database_query_fail	Не вдалося запитати динамічні дані безпеки. Функцію геообізнаності погіршено
 DuStringsfpv_checklist_geo_awareness_degrade_gps_signal_weak	Слабкий сигнал супутникового позиціонування. Функцію геообізнаності погіршено. Літайте обережно
 DuStringsfpv_checklist_gimbal_collision_need_initiation	Скидання гімбала. Тримайте дрон нерухомо
-DuStringsfpv_checklist_glass_cn_oid_need_network	Очікується передавання даних у мережу. Підключіть окуляри до телефона для доступу до інтернету або перейдіть у «Налаштування» > «Безпека» > «Передавання ідентифікації оператора дрона», щоб підключити дрон у DJI Fly
+DuStringsfpv_checklist_glass_cn_oid_need_network	Очікується передавання даних у мережу. Підключіть окуляри до телефона для доступу до інтернету або перейдіть у Налаштування > Безпека > Передавання ідентифікації оператора дрона, щоб підключити дрон у DJI Fly
 DuStringsfpv_checklist_goggles_sdcard_space_full	Карта microSD окулярів заповнена. Замініть карту або видаліть файли
 DuStringsfpv_checklist_switch_aircraft_dialog_cancel_btn	Скасувати
 DuStringsfpv_checklist_switch_aircraft_dialog_confirm_btn	Перемкнути
@@ -312,17 +312,17 @@ DuStringsfpv_environment_complex_content	Попереду складне сер�
 DuStringsfpv_environment_complex_content_cancel_btn	Скасувати
 DuStringsfpv_firmware_version_low_drone_capsule	Версія дрона застаріла
 DuStringsfpv_firmware_version_low_drone_checklist	Версія прошивки дрона застаріла. Деякі функції недоступні. Підключіться до DJI Fly, щоб оновити прошивку
-DuStringsfpv_firmware_version_low_drone_dialog_content	Вимкніть окуляри. Підключіть телефон до апаратури DJI RC-N1. Відкрийте DJI Fly, торкніться «Посібник із підключення» й виконайте інструкції для оновлення прошивки
+DuStringsfpv_firmware_version_low_drone_dialog_content	Вимкніть окуляри. Підключіть телефон до апаратури DJI RC-N1. Відкрийте DJI Fly, торкніться "Посібник із підключення" й виконайте інструкції для оновлення прошивки
 DuStringsfpv_firmware_version_low_drone_dialog_title	Версія прошивки дрона застаріла. Функції обмежено
 DuStringsfpv_firmware_version_low_goggles_capsule	Версія окулярів застаріла
 DuStringsfpv_firmware_version_low_goggles_checklist	Версія прошивки окулярів застаріла. Деякі функції недоступні. Підключіться до DJI Fly, щоб оновити прошивку
-DuStringsfpv_firmware_version_low_goggles_dialog_content	Підключіть окуляри до телефона. Відкрийте DJI Fly, торкніться «Посібник із підключення» й виконайте інструкції для оновлення прошивки
+DuStringsfpv_firmware_version_low_goggles_dialog_content	Підключіть окуляри до телефона. Відкрийте DJI Fly, торкніться "Посібник із підключення" й виконайте інструкції для оновлення прошивки
 DuStringsfpv_firmware_version_low_goggles_dialog_title	Версія прошивки окулярів застаріла. Функції обмежено
 DuStringsfpv_firmware_version_low_mc_capsule	Версія апаратури застаріла
 DuStringsfpv_firmware_version_low_mc_checklist	Версія прошивки контролера руху застаріла. Деякі функції недоступні. Підключіться до DJI Fly, щоб оновити прошивку
-DuStringsfpv_firmware_version_low_mc_dialog_content	Підключіть окуляри до телефона. Відкрийте DJI Fly, торкніться «Посібник із підключення» й виконайте інструкції для оновлення прошивки
+DuStringsfpv_firmware_version_low_mc_dialog_content	Підключіть окуляри до телефона. Відкрийте DJI Fly, торкніться "Посібник із підключення" й виконайте інструкції для оновлення прошивки
 DuStringsfpv_firmware_version_low_mc_dialog_title	Версія прошивки контролера руху застаріла. Функції обмежено
-DuStringsfpv_firmware_version_low_rc_dialog_content	Вимкніть окуляри. Підключіть телефон до апаратури DJI RC-N1. Відкрийте DJI Fly, торкніться «Посібник із підключення» й виконайте інструкції для оновлення прошивки
+DuStringsfpv_firmware_version_low_rc_dialog_content	Вимкніть окуляри. Підключіть телефон до апаратури DJI RC-N1. Відкрийте DJI Fly, торкніться "Посібник із підключення" й виконайте інструкції для оновлення прошивки
 DuStringsfpv_firmware_version_low_rc_dialog_title	Версія прошивки апаратури застаріла. Функції обмежено
 DuStringsfpv_glasses_not_support_4g_transmission_dialog_content	DJI Cellular Dongle не підтримується. Вимкніть розширене передавання перед зміною налаштувань на окулярах
 DuStringsfpv_glasses_not_support_4g_transmission_dialog_ok_btn	Без розширеної передачі
@@ -355,7 +355,7 @@ DuStringsfpv_goggles_landing_laser_pointer_unable_use_dialog_content	Дрон п
 DuStringsfpv_goggles_rc_unsupported__dialog_content	Не вдалося підключити поточну апаратуру до окулярів. Скористайтеся підтримуваною апаратурою й повторіть спробу
 DuStringsfpv_goggles_rc_unsupported__dialog_title	Апаратуру не підтримано
 DuStringsfpv_goggles_rth_laser_pointer_unable_use_dialog_content	Дрон повертається додому. Керувати окулярами за допомогою контролера руху неможливо
-DuStringsfpv_goggles_touchpad_tutorials_back_title_zv901	Натисніть кнопку «Назад», щоб повернутися до попереднього меню або вийти
+DuStringsfpv_goggles_touchpad_tutorials_back_title_zv901	Натисніть кнопку Назад, щоб повернутися до попереднього меню або вийти
 DuStringsfpv_goggles_touchpad_tutorials_camera_panel_description_list_zv901	Відхиліть кнопку 5D уперед, щоб відкрити налаштування камери
 DuStringsfpv_goggles_touchpad_tutorials_camera_panel_title	Камера
 DuStringsfpv_goggles_touchpad_tutorials_deep_sleep_title	Гібернація окулярів
@@ -376,7 +376,7 @@ DuStringsfpv_goggles_touchpad_tutorials_qs_panel_description_list_zv901	Відх
 DuStringsfpv_goggles_touchpad_tutorials_qs_panel_title	Меню швидких дій
 DuStringsfpv_goggles_touchpad_tutorials_reverse_btn	Настанови з користування
 DuStringsfpv_goggles_touchpad_tutorials_reverse_description_list	Тримайте палець на сенсорній панелі й проводьте пальцем, щоб випробувати жести. Також можна інвертувати горизонтальний свайп за власним уподобанням
-DuStringsfpv_goggles_touchpad_tutorials_reverse_setting_description_list	Щоб змінити налаштування, перейдіть у «Налаштування» > «Керування»
+DuStringsfpv_goggles_touchpad_tutorials_reverse_setting_description_list	Щоб змінити налаштування, перейдіть у Налаштування > Керування
 DuStringsfpv_goggles_touchpad_tutorials_reverse_setting_title	Інвертувати горизонтальний свайп
 DuStringsfpv_goggles_touchpad_tutorials_reverse_title	Налаштування горизонтального свайпу
 DuStringsfpv_goggles_touchpad_tutorials_see_through_content	Ця функція дає змогу бачити навколишнє середовище в реальному часі. Щоб перейти до реального вигляду, міцно двічі торкніться кінчиком пальця правого боку окулярів
@@ -384,7 +384,7 @@ DuStringsfpv_goggles_touchpad_tutorials_see_through_horizontal_adjustment_title	
 DuStringsfpv_goggles_touchpad_tutorials_see_through_title	Реальний вигляд на окулярах
 DuStringsfpv_goggles_touchpad_tutorials_setting_description_list_zv901	Натисніть або відхиліть кнопку 5D праворуч, щоб відкрити меню
 DuStringsfpv_goggles_touchpad_tutorials_setting_title	Меню
-DuStringsfpv_goggles_touchpad_tutorials_success_dialog_content	Навчання завершено. Щоб переглянути навчання знову, перейдіть у «Налаштування» > «Керування»
+DuStringsfpv_goggles_touchpad_tutorials_success_dialog_content	Навчання завершено. Щоб переглянути навчання знову, перейдіть у Налаштування > Керування
 DuStringsfpv_goggles_touchpad_tutorials_sunlight_content	Захищайте лінзи від сонячного світла, коли користуєтеся окулярами просто неба
 DuStringsfpv_goggles_touchpad_tutorials_sunlight_title	Не наводьте лінзи окулярів на сонце
 DuStringsfpv_goggles_touchpad_tutorials_toast	Функції в навчанні призначені лише для демонстрації
@@ -434,9 +434,9 @@ DuStringsfpv_mc_flight_tutorial_environment_instruction_content_all4	Перег�
 DuStringsfpv_mc_flight_tutorial_environment_instruction_distance_content	Переконайтеся, що дрон розташовано щонайменше за 3 м від вас і спрямовано від вас
 DuStringsfpv_mc_flight_tutorial_environment_instruction_title1	Про політ (1/2)
 DuStringsfpv_mc_flight_tutorial_environment_instruction_title2	Про політ (2/2)
-DuStringsfpv_mc_flight_tutorial_error_exit_window_title	Навчання несподівано завершилося. Щоб переглянути навчання знову, перейдіть у «Налаштування» > «Керування»
+DuStringsfpv_mc_flight_tutorial_error_exit_window_title	Навчання несподівано завершилося. Щоб переглянути навчання знову, перейдіть у Налаштування > Керування
 DuStringsfpv_mc_flight_tutorial_finished	Завершити
-DuStringsfpv_mc_flight_tutorial_finished_content	Відточуйте навички в «Академії» DJI Fly, де можна навчитися дрейфу, перевороту й інших складних трюків. \nЩоб переглянути навчання польоту знову, перейдіть у «Налаштування» > «Керування»
+DuStringsfpv_mc_flight_tutorial_finished_content	Відточуйте навички в "Академії" DJI Fly, де можна навчитися дрейфу, перевороту й інших складних трюків. \nЩоб переглянути навчання польоту знову, перейдіть у Налаштування > Керування
 DuStringsfpv_mc_flight_tutorial_landing	Посадка
 DuStringsfpv_mc_flight_tutorial_landing_content	Натисніть і втримуйте кнопку блокування або відхиліть джойстик униз, щоб приземлити дрон
 DuStringsfpv_mc_flight_tutorial_overview_button	Натисніть кнопку 5D, щоб почати
@@ -444,7 +444,7 @@ DuStringsfpv_mc_flight_tutorial_overview_comment	Прибл. 10 хв
 DuStringsfpv_mc_flight_tutorial_overview_content1	Рекомендовано злітати просто неба на відкритих місцях понад 5 м × 5 м, подалі від натовпу
 DuStringsfpv_mc_flight_tutorial_overview_content2	Навчання має дві частини: керування контролером руху й політ просто неба
 DuStringsfpv_mc_flight_tutorial_overview_content3	Заряд акумулятора дрона перевищує 40%%. Заряд окулярів і апаратури перевищує 20%%
-DuStringsfpv_mc_flight_tutorial_overview_content4	Натисніть кнопку «Назад», щоб вийти з навчання
+DuStringsfpv_mc_flight_tutorial_overview_content4	Натисніть кнопку Назад, щоб вийти з навчання
 DuStringsfpv_mc_flight_tutorial_overview_dissatisfied_gps_content1	Дрон може не втримуватися в повітрі в приміщенні через слабкий сигнал. Перейдіть на відкрите місце й зачекайте, поки супутниковий сигнал посилиться
 DuStringsfpv_mc_flight_tutorial_overview_dissatisfied_gps_content3	Заряд акумулятора дрона має бути понад 40%%
 DuStringsfpv_mc_flight_tutorial_overview_dissatisfied_gps_content4	Заряд акумулятора окулярів має бути понад 20%%
@@ -459,7 +459,7 @@ DuStringsfpv_mc_flight_tutorial_overview_title	Навчання польоту �
 DuStringsfpv_mc_flight_tutorial_pass_window_button1	Скасувати
 DuStringsfpv_mc_flight_tutorial_pass_window_button2	Вийти
 DuStringsfpv_mc_flight_tutorial_pass_window_content	Більше не показувати навчання
-DuStringsfpv_mc_flight_tutorial_pass_window_title	Щоб переглянути навчання польоту знову, перейдіть у «Налаштування» > «Керування»
+DuStringsfpv_mc_flight_tutorial_pass_window_title	Щоб переглянути навчання польоту знову, перейдіть у Налаштування > Керування
 DuStringsfpv_mc_flight_tutorial_photo_video_switch	Перемкнути фото/відео
 DuStringsfpv_mc_flight_tutorial_photo_video_switch_content	Натисніть і втримуйте для перемикання між фото й відео
 DuStringsfpv_mc_flight_tutorial_returning	Повернення додому
@@ -482,7 +482,7 @@ DuStringsfpv_mc_seethrough_error_exit_toast	Вийдіть із реальног
 DuStringsfpv_mc_seethrough_exit_toast	Щоб вийти з реального вигляду, двічі натисніть коліщатко ліворуч на контролері руху
 DuStringsfpv_mc_tutorial_camera_parameters_description_list_rm220	Натисніть коліщатко, щоб відкрити налаштування камери\nНатисніть і обертайте коліщатко, щоб змінювати параметри камери\nНатисніть і втримуйте коліщатко, щоб повернутися до попереднього меню
 DuStringsfpv_mc_tutorial_camera_parameters_title_rm220	Камера
-DuStringsfpv_mc_tutorial_complete_description_list	Щоб переглянути інструкції, перейдіть у «Налаштування» > «Керування» > «Контролер руху»
+DuStringsfpv_mc_tutorial_complete_description_list	Щоб переглянути інструкції, перейдіть у Налаштування > Керування > Контролер руху
 DuStringsfpv_mc_tutorial_complete_learn_again_btn	Переглянути знову
 DuStringsfpv_mc_tutorial_complete_ok_btn	Готово
 DuStringsfpv_mc_tutorial_control_goggles_cursor_content	Повертайте або нахиляйте контролер руху, щоб рухати курсор\nНатисніть акселератор для підтвердження й відхиліть акселератор уперед, щоб скасувати або повернутися до попереднього меню
@@ -495,11 +495,11 @@ DuStringsfpv_mc_tutorial_control_goggles_seethrough_skip_dialog_content	Проп
 DuStringsfpv_mc_tutorial_control_goggles_seethrough_skip_dialog_ok_btn	Пропустити
 DuStringsfpv_mc_tutorial_control_goggles_seethrough_title	Реальний вигляд на окулярах
 DuStringsfpv_mc_tutorial_control_goggles_title	Керування окулярами за допомогою контролера руху
-DuStringsfpv_mc_tutorial_control_goggles_usual_hand_switching_instruction_list	Щоб змінити налаштування, перейдіть у «Налаштування» > «Керування» > «Контролер руху»
+DuStringsfpv_mc_tutorial_control_goggles_usual_hand_switching_instruction_list	Щоб змінити налаштування, перейдіть у Налаштування > Керування > Контролер руху
 DuStringsfpv_mc_tutorial_control_goggles_usual_hand_switching_left_list	Ліва рука
 DuStringsfpv_mc_tutorial_control_goggles_usual_hand_switching_right_list	Права рука
 DuStringsfpv_mc_tutorial_control_goggles_usual_hand_switching_title	Змінити провідну руку
-DuStringsfpv_mc_tutorial_description1_list	Після натискання «Почати» дрон не реагуватиме на контролер руху
+DuStringsfpv_mc_tutorial_description1_list	Після натискання "Почати" дрон не реагуватиме на контролер руху
 DuStringsfpv_mc_tutorial_description2_list	Інструкції містять підготовку до польоту, функції кнопок і навчання для вдосконалення навичок польоту
 DuStringsfpv_mc_tutorial_device_not_connected_quit_toast	Пристрій не підключено. Вихід із навчального першого польоту
 DuStringsfpv_mc_tutorial_dialog_exit_btn	Вийти
@@ -528,8 +528,8 @@ DuStringsfpv_mc_tutorial_head_tracking_note	Примітка: швидко вм�
 DuStringsfpv_mc_tutorial_immersive_flying_or_creative_shooting_description	Увімкнути відстеження голови: повертайте голову, щоб оглядати довкілля, не змінюючи напрямок польоту. Підходить для польоту з повним зануренням\nВимкнути відстеження голови: рухи голови не впливають на вигляд з камери. Підходить для точного керування зйомкою
 DuStringsfpv_mc_tutorial_joystick_control_description_list_rm220	Відхиляйте джойстик угору, униз, ліворуч або праворуч, щоб дрон піднімався, знижувався, летів ліворуч або праворуч відповідно
 DuStringsfpv_mc_tutorial_joystick_control_horizontal_title_rm220	Керування джойстиком — тримайте контролер руху вертикально
-DuStringsfpv_mc_tutorial_learn_description_list	Перейдіть в «Академію» в DJI Fly або DJI Virtual Flight, щоб відточити навички польоту
-DuStringsfpv_mc_tutorial_learn_description_list_mc220	Перейдіть в «Академію» в застосунку DJI Fly і вивчайте техніки польоту, щоб стати майстром-пілотом
+DuStringsfpv_mc_tutorial_learn_description_list	Перейдіть в "Академію" в DJI Fly або DJI Virtual Flight, щоб відточити навички польоту
+DuStringsfpv_mc_tutorial_learn_description_list_mc220	Перейдіть в "Академію" в застосунку DJI Fly і вивчайте техніки польоту, щоб стати майстром-пілотом
 DuStringsfpv_mc_tutorial_learn_title	Тренування навичок і симулятор польоту
 DuStringsfpv_mc_tutorial_left_button_camera_description_list	Одне натискання: зробити фото або почати/зупинити запис\nНатискання й утримання: перемикання між режимами фото й відео
 DuStringsfpv_mc_tutorial_left_button_camera_list	Кнопка затвора/запису
@@ -643,7 +643,7 @@ DuStringsfpv_sd_card_recommend_to_reformatted_goggles_toast	Збій SD-карт
 DuStringsfpv_see_through_exit_toast	Щоб вийти з реального вигляду, двічі торкніться правого боку окулярів
 DuStringsfpv_select_language_description1_title	Натисніть кнопку 5D для підтвердження
 DuStringsfpv_select_language_description2_title	Перемикайте кнопку 5D, щоб вибирати між варіантами
-DuStringsfpv_select_language_description3_title	Натисніть кнопку «Назад», щоб повернутися
+DuStringsfpv_select_language_description3_title	Натисніть кнопку Назад, щоб повернутися
 DuStringsfpv_select_language_title	Вибрати мову
 DuStringsfpv_select_language_zv900_next_btn	Далі
 DuStringsfpv_setting_about_clear_data_aircraft	Очистити дані дрона
@@ -693,7 +693,7 @@ DuStringsfpv_setting_album_manage_select_delete_dialogue_delete_btn	Видали
 DuStringsfpv_setting_album_manage_select_items_top_bar_title	Вибрано: %@
 DuStringsfpv_setting_album_no_photos_or_videos	Немає фото й відео
 DuStringsfpv_setting_album_photos_cannot_dialog_content	Фото не підтримується. Відкрити неможливо
-DuStringsfpv_setting_album_quicktransfer_content	1. Відкрийте застосунок DJI Fly\n2. Увімкніть дрон і переконайтеся, що гвинти зупинені\n3. Відкрийте «Галерея» і торкніться значка блискавки у верхньому правому куті, щоб перейти до QuickTransfer
+DuStringsfpv_setting_album_quicktransfer_content	1. Відкрийте застосунок DJI Fly\n2. Увімкніть дрон і переконайтеся, що гвинти зупинені\n3. Відкрийте "Галерея" і торкніться значка блискавки у верхньому правому куті, щоб перейти до QuickTransfer
 DuStringsfpv_setting_album_quicktransfer_ok_btn	OK %@ с
 DuStringsfpv_setting_album_quicktransfer_title	Використайте QuickTransfer, щоб переглянути файли дрона
 DuStringsfpv_setting_album_shortcut_panel_pano_preview_camera	FOV камери
@@ -814,7 +814,7 @@ DuStringsfpv_setting_catalogue_camera_lens_specifications_wide_list	Широки
 DuStringsfpv_setting_catalogue_camera_low_latency_cant_4k_toast	Запис відео 4K не підтримується за низької затримки передавання зображення
 DuStringsfpv_setting_catalogue_camera_low_latency_list	Низька затримка
 DuStringsfpv_setting_catalogue_camera_parameters_eis_list_liveview	Стабілізація трансляції
-DuStringsfpv_setting_catalogue_camera_parameters_eis_off_imu_dialog_content	Якщо вимкнено, дані гіроскопа записуватимуться у відеофайл, коли поле зору камери встановлено на «Широке»
+DuStringsfpv_setting_catalogue_camera_parameters_eis_off_imu_dialog_content	Якщо вимкнено, дані гіроскопа записуватимуться у відеофайл, коли поле зору камери встановлено на "Широке"
 DuStringsfpv_setting_catalogue_camera_parameters_list	Параметри камери
 DuStringsfpv_setting_catalogue_camera_parameters_mode_aperture_auto_list	Авто
 DuStringsfpv_setting_catalogue_camera_parameters_mode_aperture_list	Діафрагма
@@ -869,12 +869,12 @@ DuStringsfpv_setting_catalogue_camera_video_profile_list	Якість відео
 DuStringsfpv_setting_catalogue_camera_video_subtitles_list	Субтитри відео
 DuStringsfpv_setting_catalogue_control_airunit_auto_low_power_list	Енергоощадний режим Air Unit
 DuStringsfpv_setting_catalogue_control_beginner_mode_capsule	Режим початківця
-DuStringsfpv_setting_catalogue_control_beginner_mode_checklist	Швидкість обмежено в режимі початківця. Вимкніть режим у «Налаштування» > «Керування»
+DuStringsfpv_setting_catalogue_control_beginner_mode_checklist	Швидкість обмежено в режимі початківця. Вимкніть режим у Налаштування > Керування
 DuStringsfpv_setting_catalogue_control_beginner_mode_dialog_cancel_btn	Скасувати
 DuStringsfpv_setting_catalogue_control_beginner_mode_dialog_close_btn	Вимк.
 DuStringsfpv_setting_catalogue_control_beginner_mode_dialog_content	Вимкнення режиму початківця збільшить максимальну швидкість польоту. Літайте обережно
 DuStringsfpv_setting_catalogue_control_beginner_mode_list	Режим початківця
-DuStringsfpv_setting_catalogue_control_beginner_mode_tips	Швидкість обмежено в режимі початківця. Вимкніть режим у «Налаштування» > «Керування»
+DuStringsfpv_setting_catalogue_control_beginner_mode_tips	Швидкість обмежено в режимі початківця. Вимкніть режим у Налаштування > Керування
 DuStringsfpv_setting_catalogue_control_feel_list	Gain/Expo
 DuStringsfpv_setting_catalogue_control_gimbal_calibration_automatic_calibration_btn	Почати
 DuStringsfpv_setting_catalogue_control_gimbal_calibration_description1_list	Розмістіть дрон на рівній поверхні
@@ -906,7 +906,7 @@ DuStringsfpv_setting_catalogue_control_led_settings_list	Налаштуванн�
 DuStringsfpv_setting_catalogue_control_list_btn	Керування
 DuStringsfpv_setting_catalogue_control_mc_flight_tutorial	Навчання польоту з контролером руху
 DuStringsfpv_setting_catalogue_control_mc_flight_tutorial_capsule	Навчання польоту з контролером руху
-DuStringsfpv_setting_catalogue_control_mc_flight_tutorial_checklist	Якщо вийти з навчання, перейдіть у «Налаштування» > «Керування», щоб повернутися до нього
+DuStringsfpv_setting_catalogue_control_mc_flight_tutorial_checklist	Якщо вийти з навчання, перейдіть у Налаштування > Керування, щоб повернутися до нього
 DuStringsfpv_setting_catalogue_control_mc_flight_tutorial_turn_page_bubble	Керуючи AR-курсором контролера руху, переміщуйтеся меню джойстиком
 DuStringsfpv_setting_catalogue_control_mc_settings_control_feel_back_flight_speed_list	Макс. швидкість назад
 DuStringsfpv_setting_catalogue_control_mc_settings_control_feel_beginner_mode_dialog_cancel_btn	Скасувати
@@ -927,7 +927,7 @@ DuStringsfpv_setting_catalogue_control_mc_settings_flight_controls_speed_limit_c
 DuStringsfpv_setting_catalogue_control_mc_settings_flight_controls_speed_limit_dialog_cancel_btn	Скасувати
 DuStringsfpv_setting_catalogue_control_mc_settings_flight_controls_speed_limit_dialog_content	Зняття обмеження швидкості для початківця дозволяє перемикати режими польоту й збільшує максимальну швидкість польоту. Знімайте обережно
 DuStringsfpv_setting_catalogue_control_mc_settings_flight_controls_speed_limit_list	Обмеження швидкості для початківця
-DuStringsfpv_setting_catalogue_control_mc_settings_flight_controls_speed_limit_toast	Швидкість дрона обмежено. Перейдіть у «Налаштування» > «Керування» > «Контролер руху», щоб вимкнути обмеження швидкості
+DuStringsfpv_setting_catalogue_control_mc_settings_flight_controls_speed_limit_toast	Швидкість дрона обмежено. Перейдіть у Налаштування > Керування > Контролер руху, щоб вимкнути обмеження швидкості
 DuStringsfpv_setting_catalogue_control_mc_settings_flight_controls_stick_display_list	Відображення руху КР
 DuStringsfpv_setting_catalogue_control_motion_controller_settings_compass_calibration_description1_list	Тримайтеся подалі від металу й заряджених предметів і переконайтеся, що контролер руху розташований приблизно на 1,5 м над землею
 DuStringsfpv_setting_catalogue_control_motion_controller_settings_compass_calibration_description2_list	Увімкніть дрон. Під час калібрування двигуни не запускатимуться
@@ -965,11 +965,11 @@ DuStringsfpv_setting_catalogue_control_motion_controller_settings_throttle_calib
 DuStringsfpv_setting_catalogue_control_motion_controller_settings_throttle_calibration_success_ok_btn	Готово
 DuStringsfpv_setting_catalogue_control_motion_controller_settings_throttle_calibration_throttle_list	Вхід акселератора
 DuStringsfpv_setting_catalogue_control_motion_controller_settings_throttle_calibration_try_list	Стисніть акселератор, повністю натисніть до кінця, потім відпустіть. Повторіть кілька разів
-DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_dont_need_toast	Режим «Черепаха» не потрібен
-DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_fail_toast	Не вдалося ввімкнути режим «Черепаха»
-DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_list	Режим «Черепаха»
-DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_success_toast	Режим «Черепаха» увімкнено
-DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_toast	Режим «Черепаха» увімкнено
+DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_dont_need_toast	Режим "Черепаха" не потрібен
+DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_fail_toast	Не вдалося ввімкнути режим "Черепаха"
+DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_list	Режим "Черепаха"
+DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_success_toast	Режим "Черепаха" увімкнено
+DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anti_toast	Режим "Черепаха" увімкнено
 DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_anting_toast	Дрон перевертається...
 DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_arm_led_color_list	Колір діодів
 DuStringsfpv_setting_catalogue_control_rc_settings_custom_key_arm_led_color_toast	Колір діодів змінено
@@ -1034,7 +1034,7 @@ DuStringsfpv_setting_catalogue_control_rc_settings_mode_american_list	Режим
 DuStringsfpv_setting_catalogue_control_rc_settings_mode_chinese_list	Режим 3
 DuStringsfpv_setting_catalogue_control_rc_settings_mode_japanese_list	Режим 1
 DuStringsfpv_setting_catalogue_control_rc_settings_mode_list	Режим стиків
-DuStringsfpv_setting_catalogue_control_rc_settings_rc_calibration_description1_list	Перед натисканням «Почати» переконайтеся, що стики керування в центрі.
+DuStringsfpv_setting_catalogue_control_rc_settings_rc_calibration_description1_list	Перед натисканням "Почати" переконайтеся, що стики керування в центрі.
 DuStringsfpv_setting_catalogue_control_rc_settings_rc_calibration_description2_list	Увімкніть дрон. Під час калібрування двигуни не запускатимуться
 DuStringsfpv_setting_catalogue_control_rc_settings_rc_calibration_description_list	Кілька разів відхиліть стики керування й поверніть коліщатко до максимуму в усіх напрямках.
 DuStringsfpv_setting_catalogue_control_rc_settings_rc_calibration_failure_connect_drone_dialogue	Увімкніть дрон. Під час калібрування двигуни не запускатимуться
@@ -1279,9 +1279,9 @@ DuStringsfpv_setting_transmitter_racing_mode_window_btn1	Увімк.
 DuStringsfpv_setting_transmitter_racing_mode_window_btn2	Скасувати
 DuStringsfpv_setting_transmitter_ratio_list	Формат кадру
 DuStringsfpv_setting_transmitter_refresh_btn	Оновити
-DuStringsfpv_setting_turtle_mode_motor_turn_up_dont_need_toast	Гвинти використовуються. Режим «Черепаха» недоступний
-DuStringsfpv_setting_turtle_mode_window_content	Виявлено переворот дрона. Використайте режим «Черепаха», щоб перевернути дрон назад
-DuStringsfpv_setting_turtle_mode_window_content_button1	Режим «Черепаха»
+DuStringsfpv_setting_turtle_mode_motor_turn_up_dont_need_toast	Гвинти використовуються. Режим "Черепаха" недоступний
+DuStringsfpv_setting_turtle_mode_window_content	Виявлено переворот дрона. Використайте режим "Черепаха", щоб перевернути дрон назад
+DuStringsfpv_setting_turtle_mode_window_content_button1	Режим "Черепаха"
 DuStringsfpv_setting_turtle_mode_window_content_button2	Скасувати
 DuStringsfpv_settings_multi_gimbal_calibration_process_content_one	Розмістіть дрон, як показано на ілюстрації, і тримайте нерухомо
 DuStringsfpv_settings_multi_gimbal_calibration_process_content_two	Не обмежуйте рух гімбала під час калібрування
@@ -1290,7 +1290,7 @@ DuStringsfpv_shortcut_panel_acrobatic_unavailable_tips_content	Перейдіт�
 DuStringsfpv_shortcut_panel_free_perspective_teaching_tips_content	Під час польоту повертайте голову, щоб змінювати ракурс, не впливаючи на напрямок польоту
 DuStringsfpv_shortcut_panel_tracking_hover_instruction	Камера може автоматично наводитися на вибраний об’єкт під час польоту
 DuStringsfpv_shortcut_panel_tracking_hover_instruction_for_thumbwheel	У режимі без вказівника натисніть і втримуйте коліщатко, щоб швидко ввімкнути або вимкнути FocusTrack
-DuStringsfpv_shortcut_panel_tracking_on_instruction_content1	Торкніться знака «плюс» або скористайтеся вказівником, щоб обвести об’єкт
+DuStringsfpv_shortcut_panel_tracking_on_instruction_content1	Торкніться знака "плюс" або скористайтеся вказівником, щоб обвести об’єкт
 DuStringsfpv_shortcut_panel_tracking_on_instruction_content2	Після виходу з режиму вказівника натисніть коліщатко
 DuStringsfpv_shortcut_panel_tracking_on_instruction_title	Вибрати об’єкт FocusTrack
 DuStringsfpv_shortcut_panel_tracking_on_instruction_title1	Використати вказівник
@@ -1303,8 +1303,8 @@ DuStringsfpv_smart_eye_error_video_format_restrict_toast	FocusTrack не під�
 DuStringsfpv_smart_eye_error_zoom_in_measure_distance_toast	Вимірювання відстані. Масштабування неможливе
 DuStringsfpv_smart_eye_target_too_fast_to_switch_direction_toast	Об’єкт рухається надто швидко. Дрон змінить позицію й перейде на інший напрямок зйомки, щоб слідувати за об’єктом
 DuStringsfpv_smart_eye_zoom_in_stuck_proper_range_toast	Відстеження об’єкта. Переконайтеся, що об’єкт не закриває надто багато вигляду з камери
-DuStringsfpv_switch_and_link_dialog_content	Перейдіть у «Налаштування» > «Стан», щоб змінити модель дрона. Підключіть окуляри до телефона. Відкрийте DJI Fly, торкніться «Посібник із підключення» й виконайте інструкції
-DuStringsfpv_switch_and_link_timeout_toast	Не вдалося підключитися. Спробуйте прив’язати окуляри до дрона або перейдіть у «Меню» > «Стан», щоб змінити модель дрона
+DuStringsfpv_switch_and_link_dialog_content	Перейдіть у Налаштування > Стан, щоб змінити модель дрона. Підключіть окуляри до телефона. Відкрийте DJI Fly, торкніться "Посібник із підключення" й виконайте інструкції
+DuStringsfpv_switch_and_link_timeout_toast	Не вдалося підключитися. Спробуйте прив’язати окуляри до дрона або перейдіть у Меню > Стан, щоб змінити модель дрона
 DuStringsfpv_tips_before_return_slam_disable_cannot_rth	Точка дому недоступна. Повернення до точки зльоту неможливе. Точку дому буде оновлено після відновлення сигналу супутникового позиціонування
 DuStringsfpv_tips_camera_drone_video_failed	Не вдалося записати вигляд з камери дрона
 DuStringsfpv_tips_camera_glass_video_failed	Не вдалося записати зображення з екрана окулярів
@@ -1333,8 +1333,8 @@ DuStringsfpv_tips_home_point_in_altitude_zone_reduce_rth_altitude	Точка д�
 DuStringsfpv_tips_homing_velocity_stuck	Складне середовище. RTH зупинено
 DuStringsfpv_tips_liveview_cant_enter_gls_conn	Окуляри використовуються. Увімкнути Vision Assist неможливо
 DuStringsfpv_tips_liveview_end_gls_conn	Окуляри в роботі. Vision Assist вимк.
-DuStringsfpv_tips_nfz_flying_enter_scenic_demonstration_zone	Дрон у зоні особливої висоти. Ліміт висоти польоту збільшено до %@. Перейдіть у «Налаштування» > «Безпека», щоб змінити максимальну висоту польоту
-DuStringsfpv_tips_nfz_flying_in_scenic_demonstration_zone	Дрон у зоні особливої висоти. Ліміт висоти польоту збільшено до %@. Перейдіть у «Налаштування» > «Безпека», щоб змінити максимальну висоту польоту
+DuStringsfpv_tips_nfz_flying_enter_scenic_demonstration_zone	Дрон у зоні особливої висоти. Ліміт висоти польоту збільшено до %@. Перейдіть у Налаштування > Безпека, щоб змінити максимальну висоту польоту
+DuStringsfpv_tips_nfz_flying_in_scenic_demonstration_zone	Дрон у зоні особливої висоти. Ліміт висоти польоту збільшено до %@. Перейдіть у Налаштування > Безпека, щоб змінити максимальну висоту польоту
 DuStringsfpv_tips_nfz_flying_leave_scenic_demonstration_zone	Дрон поза зоною особливої висоти. Висоту польоту обмежено до %@
 DuStringsfpv_tips_nfz_flying_reach_inner_edge_scenic_demonstration_zone	Дрон наближається до краю зони особливої висоти. Поточна висота перевищує %@. Вийти із зони особливої висоти неможливо
 DuStringsfpv_tips_no_gnss_suggest_wait_signal	Для точного RTH рекомендовано дочекатися, поки індикатор сигналу супутників GNSS у правому нижньому куті стане білим, і лише потім летіти
@@ -1375,7 +1375,7 @@ DuStringsfpv_toast_no_gps_exit_rth	Низька точність супутни�
 DuStringsfpv_toast_no_gps_flying_touch_height_limit_zone	Немає сигналу супутникового позиціонування. Досягнуто максимальної висоти польоту
 DuStringsfpv_toast_no_gps_night_flying_touch_height_limit_zone	Дрон летить уночі. Сигналу супутникового позиціонування немає. Досягнуто максимальної висоти польоту
 DuStringsfpv_tracking_conflict_focus_360	Перейдіть у режим лінзи 360° перед увімкненням FocusTrack
-DuStringsfpv_tracking_conflict_focus_rth_landing	Скасуйте «Повернення й посадка» перед увімкненням FocusTrack
+DuStringsfpv_tracking_conflict_focus_rth_landing	Скасуйте "Повернення й посадка" перед увімкненням FocusTrack
 DuStringsfpv_tracking_fly_screen_toast	Вигляд уперед
 DuStringsfpv_tracking_guide_select_tracking_on	Обведіть об’єкт
 DuStringsfpv_tracking_guide_tip_cancel	Скасувати
@@ -1389,7 +1389,7 @@ DuStringsfpv_version_esc_not_same_checklist_list	Версії прошивки �
 DuStringsfpv_version_esc_not_same_checklist_update_btn	Оновити
 DuStringsfpv_version_esc_not_same_dialog_cancel_btn	Скасувати
 DuStringsfpv_version_esc_not_same_dialog_confirm_btn	Підтвердити
-DuStringsfpv_version_esc_not_same_dialog_content	Версії прошивки акумулятора не збігаються. Безпека польоту під загрозою. Торкніться «Підтвердити», щоб оновити до останньої версії (близько 1 хвилини)
+DuStringsfpv_version_esc_not_same_dialog_content	Версії прошивки акумулятора не збігаються. Безпека польоту під загрозою. Торкніться "Підтвердити", щоб оновити до останньої версії (близько 1 хвилини)
 DuStringsfpv_version_esc_not_same_low_power_dialog_content	Заряд акумулятора нижче 45%%. Оновлення неможливе
 DuStringsfpv_version_esc_not_same_updating_dialog_content	Оновлення прошивки. Переконайтеся, що дрон й окуляри залишаються ввімкненими
 DuStringsfpv_version_esc_not_same_updating_fail_dialog_content	Не вдалося оновити. Перезапустіть усі пристрої й повторіть спробу.
@@ -2306,7 +2306,7 @@ DuStringshms_checklist_camera_ssd_unformatted	Створіть резервну 
 DuStringshms_checklist_camera_storage_initializing	Підготовка...
 DuStringshms_checklist_camera_storage_slow_stop_record	Низька швидкість запису в пам’ять. Запис незабаром зупиниться
 DuStringshms_checklist_camera_storage_write_slow_speed_content	Повільний запис камери
-DuStringshms_checklist_camera_system_environment_too_dark_low_frame_rate	Навколишнього світла замало. Записуйте з 50/60 кадр/с і виберіть «Висока» якість передавання зображення
+DuStringshms_checklist_camera_system_environment_too_dark_low_frame_rate	Навколишнього світла замало. Записуйте з 50/60 кадр/с і виберіть "Висока" якість передавання зображення
 DuStringshms_checklist_camera_system_write_to_sd_card_slow	Низька швидкість читання й запису SD-карти дрона. Замініть карту
 DuStringshms_checklist_camera_video_write_fail_stop_record	Не вдалося записати відео в пам’ять. Запис незабаром зупиниться
 DuStringshms_checklist_cannot_fly_defalut	Зліт неможливий
@@ -2765,8 +2765,8 @@ DuStringshms_checklist_sot_bat_alert_ground	Акумулятор перегрі�
 DuStringshms_checklist_sot_bat_alert_sky	Акумулятор перегрівся. Негайно додому або на посадку. Зачекайте, поки акумулятор охолоне
 DuStringshms_checklist_sot_mos_alert_ground	Акумулятор перегрівся. Зачекайте, поки акумулятор охолоне. Якщо проблема не зникає, зверніться до підтримки DJI
 DuStringshms_checklist_sot_mos_alert_sky	Акумулятор перегрівся. Негайно додому або на посадку. Зачекайте, поки акумулятор охолоне
-DuStringshms_checklist_takeoff_failure_app_lock_fw_upgrade	Зліт неможливий. Потрібне оновлення прошивки. Щоб оновити прошивку, перейдіть у «Налаштування» > «Про пристрій»
-DuStringshms_checklist_takeoff_failure_app_lock_nfz_upgrade	Зліт неможливий. Базу даних Fly Safe потрібно оновити. Щоб оновити прошивку, перейдіть у «Налаштування» > «Про пристрій»
+DuStringshms_checklist_takeoff_failure_app_lock_fw_upgrade	Зліт неможливий. Потрібне оновлення прошивки. Щоб оновити прошивку, перейдіть у Налаштування > Про пристрій
+DuStringshms_checklist_takeoff_failure_app_lock_nfz_upgrade	Зліт неможливий. Базу даних Fly Safe потрібно оновити. Щоб оновити прошивку, перейдіть у Налаштування > Про пристрій
 DuStringshms_checklist_takeoff_failure_battery_communicate_error	Збій зв’язку з акумулятором. Встановіть акумулятор знову. Якщо проблема не зникає, зверніться до підтримки DJI
 DuStringshms_checklist_takeoff_failure_battery_loader	Потрібне оновлення версії акумулятора. Зліт неможливий
 DuStringshms_checklist_takeoff_failure_bsp_error	Збій системи керування польотом. Якщо проблема не зникає, зверніться до підтримки DJI
@@ -2889,7 +2889,7 @@ DuStringspassword_reset_failure_restart	Не вдалося скинути на�
 DuStringspassword_reset_forgot_password	Забули пароль?
 DuStringspassword_reset_processing	Скидання...
 DuStringspassword_reset_success_restart	Скидання успішне. Окуляри незабаром перезапустяться
-DuStringspassword_reset_success_restart_tip	Щоб заблокувати екран паролем, перезапустіть пристрій і перейдіть у «Налаштування» > «Про пристрій» > «Блокування екрана», щоб встановити пароль
+DuStringspassword_reset_success_restart_tip	Щоб заблокувати екран паролем, перезапустіть пристрій і перейдіть у Налаштування > Про пристрій > Блокування екрана, щоб встановити пароль
 DuStringspassword_reset_warning	Скидання пароля очистить дані окулярів. Якщо ви стикнулися з помилкою польоту або проблемами з пристроєм, зверніться до підтримки DJI для визначення відповідальності перед скиданням пароля. Інакше обслуговування може бути порушено
 DuStringspassword_setup_enter	Новий пароль
 DuStringspassword_setup_failure	Не вдалося налаштувати
