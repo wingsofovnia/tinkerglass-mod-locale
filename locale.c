@@ -54,15 +54,21 @@ static void *(*real_display_name)(void *self, int index);
 
 static void *new_string(const char *s) { return ew_new_string_utf8((const unsigned char *)s, (int)strlen(s)); }
 
+/* Written whole (a synced temporary file renamed over it), so a power cut leaves the old or the new choice. */
 static void choose(int k) {
-    if (g_cur == k) return;
     g_cur = k;
     if (!*g_choice) return;
     if (k >= 0) {
-        int fd = open(g_choice, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        char tmp[sizeof g_choice + 4];
+        snprintf(tmp, sizeof tmp, "%s.tmp", g_choice);
+        int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0644);
         size_t len = strlen(g_lang[k].code);
-        if (fd < 0 || write(fd, g_lang[k].code, len) != (ssize_t)len) TG_LOG(H, TG_WARN, "cannot write %s; the choice lasts until restart", g_choice);
-        if (fd >= 0) close(fd);
+        int ok = fd >= 0 && write(fd, g_lang[k].code, len) == (ssize_t)len && fsync(fd) == 0;
+        if (fd >= 0 && close(fd)) ok = 0;
+        if (!ok || rename(tmp, g_choice)) {
+            unlink(tmp);
+            TG_LOG(H, TG_WARN, "cannot write %s; the choice lasts until restart", g_choice);
+        }
     } else if (unlink(g_choice) && access(g_choice, F_OK) == 0) {
         TG_LOG(H, TG_WARN, "cannot remove %s", g_choice);
     }
