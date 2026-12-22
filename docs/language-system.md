@@ -150,7 +150,7 @@ row to another stock list the same way.
 - **Store -1 before a DJI row:** the original `OnSetIndex` skips an index equal to the stored one, which the getter
   keeps current.
 - **Patch `DisplayNameForIndex` before `Size`**, so a failure never shows a row the original would panic on. Where the
-  library also calls the two directly (the Goggles 3), their PLT slots get the same hooks, in the same order.
+  library has PLT slots for the two (the Goggles 3), they get the same hooks, in the same order.
 
 Verified on the goggles: the rows, the highlight, switching both ways, and "Мова: Українська" in Settings. *(live)*
 

@@ -143,8 +143,8 @@ The language global is at 0x4d4cc (`.bss`, reached through the GOT at 0x4bac8). 
     `DuLanguageLanguageData_updateLanguage` grew from 156 to 248 B.
   - Identical functions are folded: `DuLanguageLanguageSelectorDataSource_Size` shares its body with
     `DuMenuItemsSafetyFrameLeftRightDataSource_Size` (on the N3 both are `return 11`).
-  - Unlike the N3, the library calls `DisplayNameForIndex` and `Size` directly, through the PLT, not only through the
-    vtable. The mod takes over those `JUMP_SLOT`s too.
+  - Unlike the N3, the library has PLT slots for `DisplayNameForIndex` and `Size`. 01.00.1400 has no caller of either
+    (below); the mod takes them over anyway.
   - `libewrte_gfx_soft.11.00.so` is unchanged since 01.00.1400 and a different build from the N3's: the `EwFnt*`
     functions differ in size, and the runtime still calls them through its own PLT.
 - Other mods that run on this firmware rely on the same layouts as this mod *(unverified here)*:
@@ -154,3 +154,30 @@ The language global is at 0x4d4cc (`.bss`, reached through the GOT at 0x4bac8). 
   and finds its fields at the N3's offsets; [osd-fonts](https://github.com/tinkerglass-org/tinkerglass-mod-osd-fonts)
   reads the font resource (`dtnf` at `+0`, name at `+0x40`) and writes the glyph destination as `fonts.md` describes.
 - A tinkerglass issue reports stored 2 = English and 8 = Portuguese in `/data/us.db` on this firmware, as on the N3.
+
+## DJI Goggles 3 (`zv902`), firmware 01.00.1400
+
+From the public update package `V01.00.1400_zv902_dji_system.bin` (SHA-256 `D52F3ED1…3E9E`); its system module is
+signed, not encrypted. *(static)*
+
+| Library                                    |          Size | SHA-256 (start)    |
+| ------------------------------------------ | ------------: | ------------------ |
+| `/system/lib64/libew_gls.so`               | 109,202,184 B | `47f03ef4cc7ad310` |
+| `/system/lib64/libewrte_gfx_soft.11.00.so` |     330,944 B | `b2ea86e651b8e78d` |
+
+`libewrte_gfx_soft.11.00.so` is the one 01.00.1600 ships.
+
+- `libew_gls.so`: `BIND_NOW`; `GNU_RELRO` 0x6886b90–0x6a40000.
+  - Every symbol the mod looks up is exported. `DuLanguageLanguageSelectorDataSource_Size` (0x7d83f8) shares its address
+    with two other data sources' `Size`: `return 11`.
+  - `DisplayNameForIndex` (0x7d8400), `OnSetIndex` (0x7d81e8) and `OnGetIndex` (0x7d82f8, index at `+0x78`) are the N3's
+    code. `updateLanguage` maps the index through a jump table instead of T1; the mapping is the same.
+  - T1 `12 13 4 3 5 8 9 6 7 10 11`, T3 (0x239ff10) and T2 (0x239ff50) are the N3's values.
+  - Slots: `__vmt_DuLanguageLanguageSelectorDataSource` (0x68ccef8) `+0x58` / `+0x60` are `ABS64` to `Size` /
+    `DisplayNameForIndex`; `GLOB_DAT` `OnGetIndex` 0x6a16980, `OnSetIndex` 0x6a16988; `JUMP_SLOT` `EwGetVariantOfString`
+    0x6a2ea98, `EwSetLanguage` 0x6a33178, `Size` 0x6a332f0, `DisplayNameForIndex` 0x6a332f8. All in RELRO, one
+    relocation each.
+  - No code calls the `Size` or `DisplayNameForIndex` PLT entries, or takes their address.
+- `libewrte_gfx_soft.11.00.so`: `BIND_NOW`; plain `DT_RELA`, ending where `DT_JMPREL` starts. `JUMP_SLOT`s
+  `EwFntGetKerning` 0x5fc50, `EwFntIsGlyphAvailable` 0x5fc60, `EwFntGetGlyphMetrics` 0x5fc70, `EwFntLoadGlyph` 0x5fc80,
+  in RELRO (0x5ecd0–0x60000).

@@ -198,9 +198,9 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
         { NULL, NULL, NULL, NULL, 0, 0 },
     };
     void **vmt_size = (void **)(vmt + VMT_SIZE), **vmt_name = (void **)(vmt + VMT_DISPLAY_NAME);
-    /* Direct (PLT) calls skip the vtable. The N3's libew_gls.so has none; the Goggles 3's has one to
-     * each (docs/reference-builds.md). Taken over too where present, or a direct call could ask the
-     * original for an added row and panic. */
+    /* PLT slots skip the vtable. The N3's libew_gls.so has none; the Goggles 3's has one for each, with
+     * no caller in 01.00.1400 (docs/reference-builds.md). Taken over too where present, so a direct
+     * call could never ask the original for an added row, which panics. */
     got_slot direct_name[] = {
         { "DuLanguageLanguageSelectorDataSource_DisplayNameForIndex", (void *)hook_display_name,
           (void **)&real_display_name, display_name, 0, 0 },

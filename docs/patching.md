@@ -11,7 +11,7 @@ system file is modified; the mod keeps only its own files (the choice, exports) 
 | `libew_gls.so` | `EwSetLanguage`                                                                      | PLT    | [the choice at start](language-system.md#remembering-the-choice)  |
 | `libew_gls.so` | `DuLanguageLanguageData_OnGetIndex` / `_OnSetIndex`                                  | GOT    | [the rows](language-system.md#a-row-per-added-language)           |
 | `libew_gls.so` | `DuLanguageLanguageSelectorDataSource` `Size`, `DisplayNameForIndex`                 | vtable | [the rows](language-system.md#a-row-per-added-language)           |
-| `libew_gls.so` | the same two, where the library also calls them directly (not on the N3)             | PLT    | a direct call must not reach the original for an added row        |
+| `libew_gls.so` | the same two, where the library has PLT slots for them (not on the N3)               | PLT    | a direct call must not reach the original for an added row        |
 | `libewrte`     | `EwFntIsGlyphAvailable`, `EwFntGetGlyphMetrics`, `EwFntLoadGlyph`, `EwFntGetKerning` | PLT    | [the letters](fonts.md#drawing-other-letters)                     |
 
 Every slot is checked before any is written: every relocation of a symbol must hold the expected function, in RELRO. If
