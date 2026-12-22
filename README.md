@@ -1,99 +1,75 @@
-# Template (`template`)
+# Locale, a tinkerglass mod
 
-A minimal standalone [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod to use as a starting point for
-your own mods.
+A [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) mod that adds languages DJI does not ship to the menus
+of the DJI Goggles N3 and Goggles 3. DJI's own languages are not changed, and nothing on the goggles is written: the mod
+works in memory only.
 
-It demonstrates:
+**Status:** alpha, not released yet; tested on the Goggles N3, firmware 01.00.0900, only. Languages: Ukrainian (in
+progress).
 
-- reading a setting from `config/<id>.conf` (`watch_opens`),
-- interposing a libc function (`open`) safely inside `dji_glasses`,
-- adding a menu entry with a C callback via `core.menu`,
-- publishing live status to the goggles' Home screen and mod page (`home`, `page`, `tg_status_store`).
+## Use
 
-## Starting a new mod
+The mod has no settings. It adds every language it ships to DJI's own language picker, next to DJI's eleven: pick one in
+**Settings → About → Language**, and the menus switch to it. The goggles come back in it after a restart. To go back,
+pick one of DJI's languages.
 
-1. Create your own GitHub repository from this template (**Use this template** → **Create a new repository**). Naming it
-   `tinkerglass-mod-<name>` is a convention; the mod ID comes from `mod.json`.
-2. Update [`mod.json`](mod.json) and [`template.c`](template.c):
-   - Set `"id"` (2–32 lowercase characters `[a-z0-9_]`; use `<owner>_<name>` for third-party mods to avoid ID
-     collisions) and update `TG_MOD("<id>")` in `template.c` to match.
-   - Update `"name"`, `"version"` (e.g. `"0.1.0"`), `"summary"`, `"description"`, `"authors"`, `"capabilities"`,
-     `"maturity"` (`"alpha"`, `"beta"`, or `"stable"`), and `"links"`.
-   - Set `"platforms"` to the DJI platform IDs and SemVer firmware ranges your mod supports (without leading zeros, e.g.
-     `"zv902": "1.0.1600"` for `01.00.1600`).
-   - Add `"images"` (relative screenshot paths) or `"web": { "panel": "web/Panel.svelte" }` if your mod ships
-     screenshots or a custom web panel.
-   - Replace or update `LICENSE`, `NOTICE`, and `THIRD-PARTY-NOTICES` for your own project and dependencies.
+Translations can be incomplete or wrong: for safety messages, check DJI's English text and documentation.
 
-## Developing and testing locally
+## Install
 
-Clone the [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) platform repository (requires Node ≥ 24, pnpm,
-and Android NDK r25+) and place your mod checkout under `mods-external/`:
+### From a release
+
+Install it from the tinkerglass web app's mod list. Until tinkerglass attests a release, turn on
+**Developer mode → Show and install untrusted mods** to see it.
+
+### From source
+
+Mods are built with the [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) CLI in a tinkerglass checkout,
+which packs this repo wherever it is. In the tinkerglass checkout, for the N3 (`zv300`):
 
 ```sh
-git clone https://github.com/tinkerglass-org/tinkerglass
-git clone https://github.com/<owner>/<your-mod-repo> tinkerglass/mods-external/<your_id>
-cd tinkerglass && pnpm install
+pnpm tg dev pack --dir=<this repo>                       # out/tinkerglass-mod-zv300.zip
+pnpm tg dev build --core-only --platform=zv300           # out/tinkerglass-<version>-zv300.zip
+pnpm tg mod apply --bundle=out/tinkerglass-<version>-zv300.zip out/tinkerglass-mod-zv300.zip --allow-untrusted
 ```
 
-External checkouts in `mods-external/` are picked up automatically regardless of `maturity`:
+For the Goggles 3 the archives have no `-zv300` suffix and `--platform` is left out. `mod apply` shows the plan and asks
+before installing. Follow the mod's log with `pnpm tg logs -f --mod=wingsofovnia_locale`.
 
-```sh
-./tg dev build                     # compile platform + local mods in mods-external/
-./tg dev push <your_id>            # RAM install on the goggles (gone after a reboot)
-./tg logs -f --mod <your_id>       # follow your mod's logs
-./tg web                           # local web app with live rebuilds of mods-external/
-```
+## Future work
 
-To build a standalone marketplace release archive (`out/tinkerglass-mod.zip`) locally:
+- **Goggles 3:** dump its strings, confirm the names match the N3's, and add it to `platforms`
+  ([ew-strings.md](docs/ew-strings.md#open-questions)).
+- **Single-language texts:** find which visible texts bypass the translation hook
+  ([ew-strings.md](docs/ew-strings.md#open-questions)).
+- **Fit:** check for text that no longer fits with longer translations and Open Sans
+  ([fonts.md](docs/fonts.md#open-questions)).
+- **Language number:** survey code that branches on it ([language-system.md](docs/language-system.md#open-questions)).
+- **First-boot dialog:** add the languages there too, if it can ever run with tinkerglass
+  ([language-system.md](docs/language-system.md#open-questions)).
+- **SELinux enforcing:** confirm the patching works there ([patching.md](docs/patching.md#writing)).
+- **Partial patches:** undo the patches already made when a later one fails.
+- **Translators without the NDK:** ship a prebuilt dumper with `tools/ew-dump`.
 
-```sh
-./tg dev pack --dir=mods-external/<your_id>
-# if your mod has a web panel:
-./tg dev panel --dir=mods-external/<your_id>
-./tg dev pack --dir=mods-external/<your_id> --panel="$PWD/out/panels/<your_id>"
-```
+## Repository
 
-## Publishing to the marketplace
+| Folder                                    | What                                                  |
+| ----------------------------------------- | ----------------------------------------------------- |
+| [lang/](lang/README.md)                   | the translations, and how to add a language           |
+| [fonts/](fonts/README.md)                 | the font added languages are drawn with               |
+| [docs/](docs/README.md)                   | how DJI's UI handles languages, and how the mod works |
+| [tools/ew-dump/](tools/ew-dump/README.md) | dumps the UI's strings from the goggles               |
 
-1. **Add the repository topic:** in your GitHub repository's **About** settings, add the topic `tinkerglass-mod`. The
-   mod proxy and CLI reject repositories without it.
+Releases are built by CI from a `v<version>` tag. Their Corresponding Source (AGPL §6) is this repository plus
+tinkerglass at the commit pinned in [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
-2. **Keep [`.github/workflows/ci.yml`](.github/workflows/ci.yml):** it runs tinkerglass's reusable `mod-build.yaml` on
-   pushes/PRs and `mod-release.yml` on `v*` tags (pinned to a `tinkerglass-org/tinkerglass` commit SHA).
+## License
 
-3. **Tag a release:** set `"version"` in `mod.json` to a plain SemVer version (no prerelease suffix), commit, and push a
-   matching `v<version>` tag:
+AGPL-3.0-or-later ([LICENSE](LICENSE), [NOTICE](NOTICE)); third-party code and fonts in
+[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
 
-   ```sh
-   git tag v0.1.0
-   git push origin main v0.1.0
-   ```
+## Disclaimer
 
-   CI validates `mod.json`, builds `tinkerglass-mod.zip` (including any `web.panel`), attaches a GitHub Actions
-   build-provenance attestation, publishes the GitHub release, and announces it to `https://api.tinkerglass.org`.
-
-4. **Get listed:** open a
-   [Mod review](https://github.com/tinkerglass-org/tinkerglass-mods/issues/new?template=mod-review.yml) issue in
-   tinkerglass-mods with the release link.
-
-### Trust and visibility
-
-By default, the tinkerglass web app and CLI only list and install mods built in `tinkerglass-org` or attested by
-tinkerglass maintainers.
-
-- Anyone can test or install third-party mods immediately by enabling
-  **Developer mode → Show and install untrusted mods** in the web app (or passing `--allow-untrusted` to `./tg mod`).
-- A maintainer attests a release after reviewing it; request that in
-  [tinkerglass-mods](https://github.com/tinkerglass-org/tinkerglass-mods).
-- Mods can also be added to the [`tinkerglass-org`](https://github.com/tinkerglass-org) GitHub organization on request
-  so their releases are trusted by default.
-
-## Further reading
-
-- [Writing a mod (`docs/mods.md`)](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/mods.md) — `mod.json`
-  schema, rules for code inside `dji_glasses`, web panels, contracts, and the hub
-- [Home and status files (`docs/mods.md#home`)](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/mods.md#home)
-  — cards, pills, footer, and logs
-- [Local mod development (`docs/dev.md#local-mod-checkouts`)](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/dev.md#local-mod-checkouts)
-  — toolchain setup, live web panels, and testing
+An unofficial, non-commercial hobby project, not affiliated with or endorsed by DJI or TARA Systems, and provided
+without warranty: use it at your own risk. Trademarks, what the mod does and does not contain, and how to ask for
+removal of material: [NOTICE](NOTICE).
