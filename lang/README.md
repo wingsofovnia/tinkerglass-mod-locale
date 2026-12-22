@@ -34,6 +34,29 @@ The repository holds only translations, none of DJI's own texts. You take the te
 A translation does not have to be complete: any string the file lacks shows DJI's English text, so a language can grow
 screen by screen.
 
+## Rules for translating
+
+1. Keep every placeholder the English text has. Each `%@` and `%%` in the English must appear in the translation, and
+   the escapes (`\n`, `\t`, `\\`) stay as they are.
+
+2. Do not translate product and feature names: `DJI Fly`, `Air Unit`, `ActiveTrack`, `FocusTrack`, `Easy ACRO`, model
+   names, and codec or format names.
+
+3. Use one glossary. Before you translate, pick one term for each recurring concept (aircraft, goggles, remote
+   controller, battery, return to home, and so on) and use it everywhere. Do not rename a term later without asking.
+
+4. Write the way a native speaker would. Do not copy the English phrasing word for word, and do not build phrases
+   from calques of it.
+
+5. Translate by key, not by text. The same English text under two keys can need two translations, because the
+   screens differ. Check where a key is used before you change it, and do not bulk-replace without reviewing the
+   result.
+
+6. Fit the screen. The screen has room for about the length of DJI's text, so compare each translation with the line
+   you translated from. A few characters over usually fits. Shorten a label only when its meaning survives. Do not use
+   cryptic abbreviations or drop words just to fit. If a line cannot be shortened without losing meaning, leave it
+   long.
+
 ## One file for every model
 
 The keys are the strings' names inside DJI's UI, not their addresses. Addresses change with every firmware and goggles
