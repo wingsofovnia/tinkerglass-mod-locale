@@ -5,7 +5,7 @@
     "zv902": "1.0.1600",
     "zv300": "1.0.900"
   },
-  "sdk": "^1.0.0",
+  "sdk": "^1.5.0",
   "id": "wingsofovnia_locale",
   "name": "Locale",
   "version": "0.0.2",

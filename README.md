@@ -30,11 +30,11 @@ Translations can be incomplete or wrong: for safety messages, check DJI's Englis
 
 ### From a release
 
-In the tinkerglass web app, turn on **Developer mode → Show and install untrusted mods**, then add this repository by
-its URL, `https://github.com/wingsofovnia/tinkerglass-mod-locale`. The app picks the latest release for your goggles.
+The mod needs tinkerglass SDK 1.5 or newer. Until tinkerglass.org ships it, use the web app at
+[dev.tinkerglass.org](https://dev.tinkerglass.org).
 
-Untrusted only means no tinkerglass maintainer has vouched for a release yet. Once one does, the mod shows in the mod
-list without the setting.
+In the web app, turn on **Developer mode → Show and install untrusted mods** to see Locale in the mod list. Untrusted
+only means no tinkerglass maintainer has vouched for a release yet; once one does, the setting is not needed.
 
 ### From source
 
