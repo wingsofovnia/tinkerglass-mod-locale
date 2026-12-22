@@ -162,7 +162,6 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
         TG_LOG(H, TG_WARN, "no data folder; the choice lasts until restart");
     }
 
-    /* fonts before text: EW 1 is never set without them */
     if (font_init(H, ew_get_language, ADDED_EW_LANG) != 0) {
         TG_LOG(H, TG_ERROR, "no font; not installed");
         return 0;
@@ -176,17 +175,23 @@ __attribute__((visibility("default"))) int tg_mod_init(const tg_host *host) {
         { "EwSetLanguage", (void *)hook_set_language, (void **)&real_set_language, set_language, 0 },
         { NULL, NULL, NULL, NULL, 0 },
     };
-    real_set_language = set_language; /* hook_set_index calls it even if its slot is not patched */
-    real_size = size;
-    real_display_name = display_name;
-    int n = got_patch("libew_gls.so", slots);
-    int vmt_ok = got_poke((void **)(vmt + VMT_DISPLAY_NAME), display_name, (void *)hook_display_name) &&
-                 got_poke((void **)(vmt + VMT_SIZE), size, (void *)hook_size);
-    if (n != 4 || !vmt_ok) {
-        /* shortcut: a partial patch is logged, not undone (PoC) */
-        TG_LOG(H, TG_ERROR, "partly installed: %d/4 GOT slots, vtable %s", n, vmt_ok ? "ok" : "not patched");
+    void **vmt_size = (void **)(vmt + VMT_SIZE), **vmt_name = (void **)(vmt + VMT_DISPLAY_NAME);
+
+    /* All or nothing: a partial set could, say, show a row whose pick reaches DJI's code and saves
+     * English. So every slot is checked before any is written. */
+    int ui = got_check("libew_gls.so", slots), fonts = got_check("libewrte", font_slots());
+    int vt = (*vmt_size == size) + (*vmt_name == display_name);
+    if (ui != 4 || fonts != 4 || vt != 2) {
+        TG_LOG(H, TG_ERROR, "not installed: unexpected slots (UI %d/4, fonts %d/4, picker %d/2): other firmware or another mod",
+               ui, fonts, vt);
         return 0;
     }
+    real_size = size;
+    real_display_name = display_name;
+    got_patch("libewrte", font_slots());
+    got_patch("libew_gls.so", slots);
+    got_poke(vmt_name, display_name, (void *)hook_display_name); /* before Size: never a row the original panics on */
+    got_poke(vmt_size, size, (void *)hook_size);
     TG_LOG(H, TG_INFO, "ready: %d language(s), chosen: %s", g_nlang, g_cur >= 0 ? g_lang[g_cur].code : "DJI's");
     return 0;
 }

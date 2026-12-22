@@ -13,8 +13,9 @@ the goggles is modified.
 | `libew_gls.so` | `DuLanguageLanguageSelectorDataSource` `Size`, `DisplayNameForIndex`                 | vtable | [the rows](language-system.md#a-row-per-added-language)           |
 | `libewrte`     | `EwFntIsGlyphAvailable`, `EwFntGetGlyphMetrics`, `EwFntLoadGlyph`, `EwFntGetKerning` | PLT    | [the letters](fonts.md#drawing-other-letters)                     |
 
-A slot that does not hold the expected function (another mod's wrapper, other firmware) is left alone, and the mod logs
-it.
+Every slot is checked before any is written: it must hold the expected function. If one does not (another mod's wrapper,
+other firmware), the mod patches nothing and logs which group failed. A partial set could misbehave, e.g. show a picker
+row whose pick reaches DJI's code and saves English.
 
 ## Finding slots
 
@@ -27,8 +28,8 @@ it.
 ## Writing
 
 The GOT and the vtables are read-only after load (`BIND_NOW`, `PT_GNU_RELRO`): `mprotect` the page
-`PROT_READ | PROT_WRITE`, store, protect it again. No `PROT_EXEC`, so no SELinux `execmod`. Under SELinux enforcing it
-is **unverified**.
+`PROT_READ | PROT_WRITE`, store, protect it again. No `PROT_EXEC`, so no SELinux `execmod` is needed; tinkerglass's
+`analog` mod writes RELRO the same way on the N3.
 
 ## Timing in tinkerglass
 

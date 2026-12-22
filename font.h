@@ -2,9 +2,13 @@
 #define LOCALE_FONT_H
 
 #include "tg.h"
+#include "got.h"
 
-/* Serves the added language's letters from the mod's TrueType font while EwGetLanguage() is
- * ew_lang (font.c). 0 = installed. */
+/* Loads the mod's TrueType font to serve the added language's letters while EwGetLanguage() is
+ * ew_lang (font.c). 0 = loaded. */
 int font_init(const tg_host *host, int (*get_language)(void), int ew_lang);
+
+/* libewrte's slots for the font hooks, filled by font_init; locale.c patches them. */
+got_slot *font_slots(void);
 
 #endif

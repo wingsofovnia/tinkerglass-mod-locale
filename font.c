@@ -7,7 +7,7 @@
  * each face's size. In DJI's own languages only letters DJI's faces lack are drawn (they would
  * be boxes); other faces and other scripts always go to DJI's engine unchanged.
  *
- * The runtime calls these through libewrte's own PLT, so its GOT slots are taken over:
+ * The runtime calls these through libewrte's own PLT, so locale.c takes over its GOT slots (font_slots):
  *   EwFntIsGlyphAvailable  yes, for our letters
  *   EwFntGetGlyphMetrics   our box, origin and advance
  *   EwFntLoadGlyph         our 8-bit coverage, written to the destination
@@ -54,6 +54,7 @@ static struct {
 } g_face[MAX_FACES];
 static int g_nface;
 static unsigned g_served;
+static got_slot g_slots[5]; /* libewrte's slots, patched by locale.c with the rest */
 
 static int (*real_available)(void *, unsigned short);
 static int (*real_metrics)(void *, unsigned short, int *, int *, int *, int *, int *);
@@ -165,6 +166,8 @@ static unsigned char *read_file(const char *path) {
     return buf;
 }
 
+got_slot *font_slots(void) { return g_slots; }
+
 int font_init(const tg_host *host, int (*get_language)(void), int ew_lang) {
     H = host;
     g_lang = get_language;
@@ -193,12 +196,7 @@ int font_init(const tg_host *host, int (*get_language)(void), int ew_lang) {
         { "EwFntGetKerning", (void *)hook_kerning, (void **)&real_kerning, tg_sym_lookup("EwFntGetKerning", NULL, 0), 0 },
         { NULL, NULL, NULL, NULL, 0 },
     };
-    /* shortcut: all four or the font is half-served; a partial patch is logged, not undone (PoC) */
-    int n = got_patch("libewrte", slots);
-    if (n != 4) {
-        TG_LOG(H, TG_ERROR, "font hooks: %d/4 GOT slots patched", n);
-        return -1;
-    }
+    memcpy(g_slots, slots, sizeof slots);
     TG_LOG(H, TG_INFO, "font: %s", path);
     return 0;
 }
