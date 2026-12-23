@@ -27,21 +27,27 @@ goggles, with the mod installed:
    (e.g. `uk`):
 
    ```sh
-   { printf '_name\t<name>\n\n'; cat strings.tsv; } > lang/<code>.tsv
+   { printf '_name\t<name>\n\n'; LC_ALL=C sort -u strings.tsv; } > lang/<code>.tsv
+   make lang-fmt-fix
    ```
+
+   The second command removes the strings that stay in English in every language, such as `OK` and model names. The file
+   needs the strings of every model, so give `sort` the exports of both the N3 and the Goggles 3. A string it then
+   reports twice has different English on the two: keep one line, and make its translation true on both.
 
 4. Translate the second column. Keep the rest of each line as it is:
    - the first column (the key) and the tab;
    - `\n` (line break), `\t` and `\\`;
    - `%@`, which the UI fills in (a number, a name), and `%%`, a literal `%`.
 
-5. Delete the lines you did not translate before you commit, so that no DJI text enters the repository.
+5. Translate every line: one left in English is DJI's text and must not enter the repository. `make lang-fmt` checks the
+   keys and the number of strings, but it cannot tell that a line is still in English.
 
 6. Add the language, as its own name and in English, to the list in [README.md](../README.md#languages) and to the
    `Languages:` sentence at the end of `description` in [mod.json](../mod.json).
 
-A translation does not have to be complete: any string the file lacks shows DJI's English text, so a language can grow
-screen by screen.
+When a firmware adds strings, add them to every language and raise `LANG_KEY_COUNT` in the [Makefile](../Makefile).
+Until then the goggles show DJI's English text for them.
 
 ## Rules for translating
 
