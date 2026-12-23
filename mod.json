@@ -8,9 +8,9 @@
   "sdk": "^1.5.0",
   "id": "wingsofovnia_locale",
   "name": "Locale",
-  "version": "0.0.2",
-  "summary": "Translates the goggles' native menus into more languages.",
-  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian), Polski (Polish).",
+  "version": "0.0.3",
+  "summary": "Translates the goggles' menus into languages DJI doesn't ship: 🇺🇦 Ukrainian, 🇵🇱 Polish, 🇨🇿 Czech, and counting!",
+  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian), Polski (Polish), Čeština (Czech).",
   "authors": [
     {
       "name": "wingsofovnia",

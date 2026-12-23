@@ -44,7 +44,8 @@ goggles, with the mod installed:
    keys and the number of strings, but it cannot tell that a line is still in English.
 
 6. Add the language, as its own name and in English, to the list in [README.md](../README.md#languages) and to the
-   `Languages:` sentence at the end of `description` in [mod.json](../mod.json).
+   `Languages:` sentence at the end of `description` in [mod.json](../mod.json). Add its flag and English name to
+   `summary` there.
 
 When a firmware adds strings, add them to every language and raise `LANG_KEY_COUNT` in the [Makefile](../Makefile).
 Until then the goggles show DJI's English text for them.
