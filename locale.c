@@ -55,7 +55,8 @@ static void *(*real_display_name)(void *self, int index);
 
 static void *new_string(const char *s) { return ew_new_string_utf8((const unsigned char *)s, (int)strlen(s)); }
 
-/* Written whole (a synced temporary file renamed over it), so a power cut leaves the old or the new choice. */
+/* Written whole (a temporary file renamed over it). No fsync: this is the UI thread. /data is ext4 with
+ * data=ordered (checked on the N3), so a power cut leaves the old or the new choice. */
 static void choose(int k) {
     if (k == g_cur && g_saved) return;
     g_cur = k;
@@ -66,7 +67,7 @@ static void choose(int k) {
         snprintf(tmp, sizeof tmp, "%s.tmp", g_choice);
         int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0644);
         size_t len = strlen(g_lang[k].code);
-        int ok = fd >= 0 && write(fd, g_lang[k].code, len) == (ssize_t)len && fsync(fd) == 0;
+        int ok = fd >= 0 && write(fd, g_lang[k].code, len) == (ssize_t)len;
         if (fd >= 0 && close(fd)) ok = 0;
         if (!ok || rename(tmp, g_choice)) {
             unlink(tmp);
