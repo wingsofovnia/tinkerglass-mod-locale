@@ -14,7 +14,7 @@ md-fmt-fix:
 
 # How many keys each lang/*.tsv must have: every string of the N3 and the Goggles 3, minus LANG_SKIP_KEYS.
 # Raise it when a firmware update adds strings.
-LANG_KEY_COUNT = 2996
+LANG_KEY_COUNT = 2992
 
 # Fail if a language file has a key from LANG_SKIP_KEYS, the same key twice, or not LANG_KEY_COUNT keys.
 # Does not notice a line whose text was never translated.
@@ -44,6 +44,7 @@ lang-fmt-fix:
 export LANG_SKIP_KEYS
 define LANG_SKIP_KEYS
 # OK buttons
+DuStringsfly_uk_daylight_only_flight_dialog_confirm_btn
 DuStringsfpv_about_dynamic_dialog_ok_btn
 DuStringsfpv_air_uint_overheated_hibernation_dialog_ok_btn
 DuStringsfpv_basic_flight_Reducing_power_consumption_upgrade_dialogue_ok_btn
@@ -101,6 +102,7 @@ DuStringsfpv_setting_catalogue_control_rc_settings_rc_calibration_in_the_median_
 DuStringsfpv_setting_catalogue_control_rc_settings_stick_feel_dialogue_confirm_btn
 DuStringsfpv_setting_catalogue_safe_drone_position_ok_btn
 DuStringsfpv_setting_catalogue_safe_goggles_imu_calibration_success_ok_btn
+DuStringsfpv_setting_control_gimbalzero_toast_check
 DuStringsfpv_setting_more_wireless_projection_forget_dialog_ok_btn
 DuStringsfpv_setting_more_wireless_projection_password_incorrect_dialog_ok_btn
 DuStringsfpv_setting_safe_bypass_safety_radical_disclaimer_confirm_btn
@@ -112,6 +114,7 @@ DuStringsfpv_version_esc_not_same_updating_success_dialog_ok_btn
 DuStringsfpv_warning_not_activated_drone_zv900_dialog_ok_btn
 DuStringsfpv_warning_not_activated_goggles_drone_zv900_dialog_ok_btn
 DuStringsfpv_warning_not_activated_goggles_zv900_dialog_ok_btn
+DuStringsinvalid_connection_shielding_page_btn
 DuStringslow_power_consumption_exit_dialog_btn
 DuStringslow_power_consumption_into_dialog_btn
 DuStringspassword_reset_confirm_dialog_btn_confirm
@@ -133,6 +136,7 @@ DuStringsfpv_drone_name_WA520
 DuStringsfpv_drone_name_WA521
 DuStringsfpv_drone_name_dji_fpv_digital_system
 DuStringsfpv_drone_name_wa020
+DuStringsfpv_drone_name_wa030
 DuStringsfpv_drone_name_wa234
 DuStringsfpv_drone_name_wa530
 DuStringsfpv_drone_name_wm162

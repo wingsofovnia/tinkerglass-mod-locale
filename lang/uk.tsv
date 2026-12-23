@@ -50,7 +50,6 @@ DuStringschecklist_imu_joystick_illegal_accelerometer_noisy	Перезапуст
 DuStringschecklist_imu_joystick_posture_quaternion_abnormality	Перезапустіть контролер руху
 DuStringschecklist_remote_control_navigation_system_abnormal	Пристрій DJI відключено. Перевірте й перезапустіть контролер руху
 DuStringschecklist_remote_control_throttle_abnormal	Збій вводу стика газу апаратури. Відпустіть стик газу. Якщо проблема не зникає, відкалібруйте апаратуру
-DuStringsfly_uk_daylight_only_flight_dialog_confirm_btn	OK
 DuStringsfly_uk_daylight_only_flight_dialog_content	На дроні немає світлодіодного індикатора стану. Щоб дотримуватися правил і забезпечити безпеку польоту, не літайте вночі
 DuStringsfly_uk_daylight_only_flight_dialog_title	Не літайте вночі
 DuStringsfpv_about_dynamic_dialog_cancel_btn	Скасувати
@@ -324,7 +323,6 @@ DuStringsfpv_drone_mc_keep_level_toast	Тримайте контролер ру�
 DuStringsfpv_drone_mc_not_suitable_manual_landing_toast	Переконайтеся, що місце під дроном безпечне для посадки. Натисніть і втримуйте кнопку блокування для примусової посадки
 DuStringsfpv_drone_mc_not_suitable_manual_landing_toast_rc221	Місце під дроном непридатне для посадки. Відхиліть джойстик униз для примусової посадки
 DuStringsfpv_drone_mc_take_off_toast	Зліт...
-DuStringsfpv_drone_name_wa030	DJI Neo 3
 DuStringsfpv_drone_normal_checklist	Звичайний
 DuStringsfpv_drone_out_of_control_hover_capsule	Сигнал втрачено. Зависання...
 DuStringsfpv_drone_out_of_control_hover_checklist	Сигнал втрачено. Зависання...
@@ -1226,7 +1224,6 @@ DuStringsfpv_setting_control_gimbalzero_notice_reset	Скинути налашт
 DuStringsfpv_setting_control_gimbalzero_notice_standard1	Добре освітлене місце з однорідним тлом
 DuStringsfpv_setting_control_gimbalzero_notice_standard2	Підніміться вище 2 м
 DuStringsfpv_setting_control_gimbalzero_status_calibrating	Калібрування...
-DuStringsfpv_setting_control_gimbalzero_toast_check	OK
 DuStringsfpv_setting_control_gimbalzero_toast_exit	Вихід із калібрування центру гімбала
 DuStringsfpv_setting_control_gimbalzero_toast_failed	Збій калібрування
 DuStringsfpv_setting_control_gimbalzero_toast_failed1_desc	Місце непридатне для калібрування. Змініть місце й повторіть спробу
@@ -2920,7 +2917,6 @@ DuStringshms_tips_tof_low_visibility	Низька видимість. Літай
 DuStringshms_tips_vision_error_image_difference	Датчики зору закриті. Літайте обережно
 DuStringshms_tips_vision_manual_exposure_dark	Недоекспонування. Система зору й обхід перешкод порушено. Стежте за довкіллям
 DuStringshms_tips_vision_manual_exposure_light	Переекспонування. Система зору й обхід перешкод порушено. Стежте за довкіллям
-DuStringsinvalid_connection_shielding_page_btn	OK
 DuStringsinvalid_connection_shielding_page_subtitle	Сумісні окуляри й апаратуру для дрона дивіться на https://www.dji.com/
 DuStringsinvalid_connection_shielding_page_title	Підключення до цього дрона не підтримується. Змініть окуляри або апаратуру й повторіть спробу
 DuStringslow_power_consumption_exit_dialog_cancel_btn	Скасувати

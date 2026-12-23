@@ -50,7 +50,6 @@ DuStringschecklist_imu_joystick_illegal_accelerometer_noisy	Uruchom kontroler ru
 DuStringschecklist_imu_joystick_posture_quaternion_abnormality	Uruchom kontroler ruchu ponownie
 DuStringschecklist_remote_control_navigation_system_abnormal	Urządzenie DJI rozłączone. Sprawdź kontroler ruchu i uruchom go ponownie
 DuStringschecklist_remote_control_throttle_abnormal	Błąd drążka przepustnicy aparatury. Puść drążek przepustnicy. Jeśli problem się powtarza, skalibruj aparaturę
-DuStringsfly_uk_daylight_only_flight_dialog_confirm_btn	OK
 DuStringsfly_uk_daylight_only_flight_dialog_content	Dron nie ma diody LED stanu. Aby przestrzegać przepisów i zadbać o bezpieczeństwo lotu, nie lataj w nocy
 DuStringsfly_uk_daylight_only_flight_dialog_title	Nie lataj w nocy
 DuStringsfpv_about_dynamic_dialog_cancel_btn	Anuluj
@@ -324,7 +323,6 @@ DuStringsfpv_drone_mc_keep_level_toast	Trzymaj kontroler ruchu poziomo
 DuStringsfpv_drone_mc_not_suitable_manual_landing_toast	Upewnij się, że miejsce pod dronem jest bezpieczne do lądowania. Przytrzymaj przycisk blokady, aby wymusić lądowanie
 DuStringsfpv_drone_mc_not_suitable_manual_landing_toast_rc221	Miejsce pod dronem nie nadaje się do lądowania. Pchnij drążek w dół, aby wymusić lądowanie
 DuStringsfpv_drone_mc_take_off_toast	Startowanie...
-DuStringsfpv_drone_name_wa030	DJI Neo 3
 DuStringsfpv_drone_normal_checklist	Normalny
 DuStringsfpv_drone_out_of_control_hover_capsule	Utracono sygnał. Zawis...
 DuStringsfpv_drone_out_of_control_hover_checklist	Utracono sygnał. Zawis...
@@ -1226,7 +1224,6 @@ DuStringsfpv_setting_control_gimbalzero_notice_reset	Przywrócić domyślne usta
 DuStringsfpv_setting_control_gimbalzero_notice_standard1	Dobrze oświetlone miejsce z jednolitym tłem
 DuStringsfpv_setting_control_gimbalzero_notice_standard2	Wznieś się powyżej 2 m
 DuStringsfpv_setting_control_gimbalzero_status_calibrating	Kalibracja...
-DuStringsfpv_setting_control_gimbalzero_toast_check	OK
 DuStringsfpv_setting_control_gimbalzero_toast_exit	Wyjście z kalibracji środka gimbala
 DuStringsfpv_setting_control_gimbalzero_toast_failed	Kalibracja nieudana
 DuStringsfpv_setting_control_gimbalzero_toast_failed1_desc	Miejsce nie nadaje się do kalibracji. Zmień miejsce i spróbuj ponownie
@@ -2920,7 +2917,6 @@ DuStringshms_tips_tof_low_visibility	Słaba widoczność. Leć ostrożnie
 DuStringshms_tips_vision_error_image_difference	Czujniki wizyjne zasłonięte. Leć ostrożnie
 DuStringshms_tips_vision_manual_exposure_dark	Niedoświetlenie. System wizyjny i omijanie przeszkód ograniczone. Zwracaj uwagę na otoczenie
 DuStringshms_tips_vision_manual_exposure_light	Prześwietlenie. System wizyjny i omijanie przeszkód ograniczone. Zwracaj uwagę na otoczenie
-DuStringsinvalid_connection_shielding_page_btn	OK
 DuStringsinvalid_connection_shielding_page_subtitle	Zgodne gogle i aparatury dla drona sprawdzisz na https://www.dji.com/
 DuStringsinvalid_connection_shielding_page_title	Połączenie z tym dronem nieobsługiwane. Zmień gogle lub aparaturę i spróbuj ponownie
 DuStringslow_power_consumption_exit_dialog_cancel_btn	Anuluj
