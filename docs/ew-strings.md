@@ -90,7 +90,9 @@ static void *hook_get_variant(const void *variant) {
 ```
 
 - **Keys:** the language files name each string by its `DuStrings*` symbol ([lang/README.md](../lang/README.md)). At
-  start the mod resolves each symbol (about 3,000, a few ms) and sorts the entries by `XVariant` address.
+  start the mod resolves each symbol with `dlsym` (about 3,000, some 30 ms on the N3) and sorts the entries by `XVariant`
+  address. Not with `tg_sym_lookup`: for a symbol the build lacks it searches every loaded library, about 50 ms each.
+  *(live)*
 - **Untranslated strings** fall through to the runtime, which shows the default (English) entry, as above.
 - **DJI's languages** fail the test and pass straight through.
 - **`EwNewStringUtf8`** returns an EW string, the same type as the real function; the runtime owns it.

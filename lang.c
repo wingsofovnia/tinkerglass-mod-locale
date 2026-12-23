@@ -17,7 +17,6 @@
 #include <unistd.h>
 
 #include "lang.h"
-#include "tg_sym.h"
 
 static const tg_host *H;
 
@@ -88,8 +87,8 @@ static int load(const char *path, lang *l) {
         if (!strcmp(line, "_name")) {
             l->name = text;
         } else if (line[0] != '_' && *text) {
+            /* Not tg_sym_lookup: it takes about 50 ms per symbol this build lacks. */
             const void *v = dlsym(RTLD_DEFAULT, line);
-            if (!v) v = tg_sym_lookup(line, NULL, 0);
             if (v) l->entries[l->count++] = (lang_entry){ v, text };
             else skipped++;
         }
