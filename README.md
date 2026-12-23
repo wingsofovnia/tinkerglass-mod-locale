@@ -31,10 +31,7 @@ Translations can be incomplete or wrong: for safety messages, check DJI's Englis
 ### From a release
 
 The mod needs tinkerglass SDK 1.5 or newer. Until tinkerglass.org ships it, use the web app at
-[dev.tinkerglass.org](https://dev.tinkerglass.org).
-
-In the web app, turn on **Developer mode → Show and install untrusted mods** to see Locale in the mod list. Untrusted
-only means no tinkerglass maintainer has vouched for a release yet; once one does, the setting is not needed.
+[dev.tinkerglass.org](https://dev.tinkerglass.org). Locale is in its mod list.
 
 ### From source
 
