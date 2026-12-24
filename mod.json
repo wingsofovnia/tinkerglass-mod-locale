@@ -9,8 +9,8 @@
   "id": "wingsofovnia_locale",
   "name": "Locale",
   "version": "0.0.3",
-  "summary": "Translates the goggles' menus into languages DJI doesn't ship: 🇺🇦 Ukrainian, 🇵🇱 Polish, 🇨🇿 Czech, and counting!",
-  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian), Polski (Polish), Čeština (Czech).",
+  "summary": "Translates the goggles' menus into languages DJI doesn't ship: 🇺🇦 Ukrainian, 🇵🇱 Polish, 🇨🇿 Czech, 🇨🇳 Chinese, and counting!",
+  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian), Polski (Polish), Čeština (Czech), 简体中文 (Chinese).",
   "authors": [
     {
       "name": "wingsofovnia",
