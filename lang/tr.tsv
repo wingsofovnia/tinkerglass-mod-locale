@@ -2945,7 +2945,7 @@ DuStringspassword_reset_warning	Parolayı sıfırlamak gözlük verilerini siler
 DuStringspassword_setup_enter	Yeni parolayı girin
 DuStringspassword_setup_failure	Ayarlanamadı
 DuStringspassword_setup_guide_btn_set_password	Parola Ayarla
-DuStringspassword_setup_guide_btn_skip	Şimdi Değil
+DuStringspassword_setup_guide_btn_skip	İptal
 DuStringspassword_setup_guide_content	Cihazı her açtığınızda kilidi açmak için parolayı girin
 DuStringspassword_setup_guide_tip	Parola olmadan normal kullanım sürer. Parolayı unutursanız sıfırlama gerekir ve gözlük verileri silinir
 DuStringspassword_setup_guide_title	Ekran Kilidi
