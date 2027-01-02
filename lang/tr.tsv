@@ -1,4 +1,5 @@
-  _name Türkçe
+_name	Türkçe
+
 DuStringscapsule_imu_joystick_Illegal_floating_point	Hareket kumandası hatası
 DuStringscapsule_imu_joystick_accelerometer_data_stuck	Hareket kumandasını yeniden başlatın
 DuStringscapsule_imu_joystick_accelerometer_device_disconnected	Hareket kumandası hatası
