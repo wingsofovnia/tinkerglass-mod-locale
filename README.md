@@ -10,11 +10,11 @@ translates the goggles' own menus into languages DJI never shipped.
 ## Languages
 The languages the mod adds to the goggles:
 
-- 🇹🇷 Türkçe (Turkish)
 - 🇺🇦 Українська (Ukrainian)
 - 🇵🇱 Polski (Polish)
 - 🇨🇿 Čeština (Czech)
-
+- 🇹🇷 Türkçe (Turkish)
+  
 **Your language 💬 is not here?** You can add it, no coding needed: export the UI texts from your goggles, translate
 them, and open a pull request. [How to add a language →](lang/README.md#adding-a-language)
 
