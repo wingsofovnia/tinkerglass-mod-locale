@@ -1,5 +1,5 @@
 {
-  "$schema": "https://tinkerglass.org/contract/mod.schema.json",
+  "$schema": "https://tinkerglass.org",
   "schema": 3,
   "platforms": {
     "zv902": "1.0.1600",
@@ -8,13 +8,13 @@
   "sdk": "^1.5.0",
   "id": "wingsofovnia_locale",
   "name": "Locale",
-  "version": "0.0.3",
-  "summary": "Translates the goggles' menus into languages DJI doesn't ship: 🇺🇦 Ukrainian, 🇵🇱 Polish, 🇨🇿 Czech, and counting!",
-  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian), Polski (Polish), Čeština (Czech).",
+  "version": "0.0.4",
+  "summary": "Translates the goggles' menus into languages DJI doesn't ship: 🇺🇦 Ukrainian, 🇵🇱 Polish, 🇨🇿 Czech, 🇹🇷 Turkish, and counting!",
+  "description": "Translates the goggles' native DJI menus (Status, Album, Settings, Transmission and their messages) into extra languages. Each one appears in DJI's native language picker (Settings → About → Language), next to the languages the goggles ship with. Languages: Українська (Ukrainian), Polski (Polish), Čeština (Czech), Türkçe (Turkish).",
   "authors": [
     {
       "name": "wingsofovnia",
-      "github": "https://github.com/wingsofovnia"
+      "github": "https://github.com"
     }
   ],
   "license": "AGPL-3.0-or-later",
@@ -68,7 +68,7 @@
     }
   ],
   "links": {
-    "source": "https://github.com/wingsofovnia/tinkerglass-mod-locale",
-    "issues": "https://github.com/wingsofovnia/tinkerglass-mod-locale/issues"
+    "source": "https://github.com",
+    "issues": "https://github.com"
   }
 }
