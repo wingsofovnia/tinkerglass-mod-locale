@@ -8,7 +8,6 @@ Your DJI Goggles 3 or N3, in your language. This [tinkerglass](https://github.co
 translates the goggles' own menus into languages DJI never shipped.
 
 ## Languages
-
 The languages the mod adds to the goggles:
 
 - 🇹🇷 Türkçe (Turkish)
