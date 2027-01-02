@@ -16,7 +16,6 @@ The languages the mod adds to the goggles:
 - 🇵🇱 Polski (Polish)
 - 🇨🇿 Čeština (Czech)
 
-
 **Your language 💬 is not here?** You can add it, no coding needed: export the UI texts from your goggles, translate
 them, and open a pull request. [How to add a language →](lang/README.md#adding-a-language)
 
